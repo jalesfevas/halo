@@ -53,9 +53,10 @@ def main() -> int:
     subprocess.run(['git', 'add', str(MANIFEST.relative_to(REPO)), str(NOTE.relative_to(REPO))], check=True, cwd=REPO)
     subprocess.run(['git', 'commit', '-m', f'Point the submission at the published adapter and writeup'], check=True, cwd=REPO)
     if not args.no_push:
-        head = subprocess.check_output(['git', '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential',
-                                        'push', 'origin', 'ft-gpt-oss:refs/heads/ft-gpt-oss'], cwd=REPO, text=True)
-        print(head.strip().splitlines()[-1])
+        head = subprocess.run(['git', '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential',
+                               'push', 'origin', 'ft-gpt-oss:refs/heads/ft-gpt-oss'], cwd=REPO, text=True,
+                              capture_output=True, check=True)
+        print((head.stderr or head.stdout).strip().splitlines()[-1])
     print(subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=REPO, text=True).strip())
     return 0
 
