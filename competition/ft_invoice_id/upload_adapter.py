@@ -33,6 +33,8 @@ tags:
 - structured-output
 - exact-match
 - halo
+datasets:
+- jalesfeva/halo-invoice-reconciliation-data
 metrics:
 - exact_match
 ---
@@ -56,6 +58,9 @@ Strict exact match, all four fields, no repair of the model's text, greedy decod
 | **held out, 40 unseen invoices** | 27/40 = 0.675 | **35/40 = 0.875** |
 | development, 8 items (the tuning set) | 6/8 = 0.750 | 8/8 = 1.000 |
 | stress test, 25 hard abstain-only cases | 6/25 = 0.240 | **19/25 = 0.760** |
+
+**Data.** Training and evaluation files:
+https://huggingface.co/datasets/jalesfeva/halo-invoice-reconciliation-data
 
 The 40-item set was written after training finished and shares no prompt text or invoice id with the training rows,
 so 0.875 is the generalisation number; the 8-item pair is reported because it is the set the step count was chosen

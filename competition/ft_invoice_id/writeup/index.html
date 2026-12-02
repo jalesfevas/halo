@@ -96,11 +96,14 @@ arithmetic of an unexplained payment.</p>
 controls, and the author of the training rows wrote the test rows too.</p>
 
 <h2>Reproduce</h2>
-<pre>bash competition/ft_invoice_id/train_lora.sh     # 1× B200, ~4 min (13 GB download dominates)
+<pre>pip install 'kernels>=0.6'                      # the released image ships transformers without it
+bash competition/ft_invoice_id/train_lora.sh     # 1× B200, ~4 min (13 GB download dominates)
 python competition/ft_invoice_id/baseline_modal.py --submit --skip-prereq --save-receipt receipt.json
 python competition/ft_invoice_id/evaluate.py --gold competition/ft_invoice_id/dev.gold.jsonl \
        --pred predictions.jsonl                 # CPU, stdlib only</pre>
-<p>Training and scoring are separate on purpose: the scorer never sees a repaired answer.</p>
+<p>Training and scoring are separate on purpose: the scorer never sees a repaired answer. The training data, the 40
+held-out items, the 25 stress cases and the 5 controls are also published as a dataset:
+https://huggingface.co/datasets/jalesfeva/halo-invoice-reconciliation-data</p>
 
 <h2>What it does not do</h2>
 <p>Both sets are synthetic and written by me, so 0.875 on 40 held-out items is evidence of generalisation across
