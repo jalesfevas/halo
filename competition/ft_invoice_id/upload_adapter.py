@@ -32,33 +32,53 @@ tags:
 - gpt-oss
 - structured-output
 - exact-match
-datasets:
-- jalesfevas/halo-invoice-sft
+- halo
 metrics:
 - exact_match
 ---
 
 # gpt-oss-20b LoRA — Indonesian invoice reconciliation
 
-Attention-only LoRA (r=32, alpha=64 on `q_proj`, `k_proj`, `v_proj`, `o_proj`) for
-`openai/gpt-oss-20b`, trained with Halo's SFT script on one B200 for 48 steps.
+Attention-only LoRA (r=32, alpha=64 on `q_proj`, `k_proj`, `v_proj`, `o_proj`) for `openai/gpt-oss-20b`, trained with
+[Halo](https://github.com/whitecircle/halo)'s SFT script on one B200 for 48 steps.
 
-**Task.** Given one invoice and one bank-mutation list, emit exactly four keys —
-`invoice_id`, `terbayar_rp`, `sisa_rp`, `status` — as bare JSON, no code fence. When a successful
-payment might belong to the target invoice but its reference cannot prove it, the only correct answer is
+**Task.** Given one invoice and one bank-mutation list, emit exactly four keys — `invoice_id`, `terbayar_rp`,
+`sisa_rp`, `status` — as bare JSON, no code fence. When a successful payment might belong to the target invoice but
+its reference cannot prove it, the only correct answer is
 `{"invoice_id": <target>, "terbayar_rp": null, "sisa_rp": null, "status": "tidak_cukup_bukti"}`.
 
-**Results** on the frozen 8-item development set (strict exact match, no repair of model text):
+## Results
 
-| | exact match |
-|---|---|
-| base model | 6/8 = 0.750 |
-| + this adapter | 8/8 = 1.000 |
+Strict exact match, all four fields, no repair of the model's text, greedy decoding:
 
-Greedy decoding, reasoning effort `low`, max 1024 new tokens, Harmony template with the system date
-frozen to 2026-12-02.
+| set | base model | + this adapter |
+|---|---|---|
+| **held out, 40 unseen invoices** | 27/40 = 0.675 | **35/40 = 0.875** |
+| development, 8 items (the tuning set) | 6/8 = 0.750 | 8/8 = 1.000 |
+| stress test, 25 hard abstain-only cases | 6/25 = 0.240 | **19/25 = 0.760** |
+
+The 40-item set was written after training finished and shares no prompt text or invoice id with the training rows,
+so 0.875 is the generalisation number; the 8-item pair is reported because it is the set the step count was chosen
+against, not as evidence. The stress set is abstain-only, so it measures recall: five answerable controls with
+near-identical wording run in the same batch and the adapter answers 5/5, so its abstention is selective rather than
+blanket. On that stress set every adapter failure is an abstention miss — no fenced answer, wrong amount or wrong
+`invoice_id` — concentrated where an extra transfer cannot be accounted for (refund, duplicate transaction id, bank
+reversal) or where a look-alike reference looks resolvable.
+
+Full writeup, including the per-item failure breakdown:
+https://huggingface.co/spaces/jalesfeva/invoice-reconciliation
+
+Conditions for every number above: greedy decoding, reasoning effort `low`, at most 1,024 new tokens, Harmony
+template with the system date frozen to 2026-12-02.
 
 ## Use
+
+The base checkpoint is MXFP4, and `transformers` decodes it through the `kernels` package, which the released Halo
+image does not ship — install it before loading:
+
+```bash
+pip install 'kernels>=0.6'
+```
 
 ```python
 from peft import PeftModel
@@ -71,14 +91,17 @@ model = PeftModel.from_pretrained(base, "REPO_ID").eval()
 tok = AutoTokenizer.from_pretrained("openai/gpt-oss-20b", revision="6cee5e81ee83917806bbde320786a8fb61efebee")
 ```
 
-Decode greedily and read only the `final` channel of the Harmony output; the adapter was trained to
-answer without `analysis` and without Markdown fences.
+Decode greedily and read only the `final` channel of the Harmony output; the adapter was trained to answer without
+`analysis` and without Markdown fences.
 
 ## Limits
 
-The training set is 37 synthetic rows and the dev set 8, both authored by the submitter; 8/8 measures a
-narrow, hand-built distribution, not general invoice understanding. Rupiah only, one invoice per prompt,
-no refunds, no multi-currency, no PDF parsing. Only attention projections are adapted.
+Every row in the training set (37) and in both evaluation sets (8 tuning, 40 held out) is synthetic and authored by
+the submitter, so 0.875 measures generalisation across this generator's distribution, not real-world invoice
+understanding. Abstention is the weak behaviour: 4 of 11 held-out abstention cases and 6 of 25 stress cases answer a
+balance where the evidence is ambiguous. One greedy run per side; training is not bit-reproducible, so a rerun may
+produce a different adapter. The task is narrow: rupiah only, one invoice per prompt, no multi-currency, no PDF
+parsing. Only attention projections are adapted; expert weights are frozen.
 """
 
 def fetch(dest: Path) -> Path:
