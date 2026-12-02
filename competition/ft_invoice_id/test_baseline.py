@@ -30,20 +30,19 @@ class BaselineTest(unittest.TestCase):
         for bad in ([1,9,2,111,3], [1,10,2,111], [1,10,2,111,4,3], [6,3], [], [1,9,2,1,10,2,111,3]):
             self.assertEqual(core.parse_final(bad,t)[0],'')
     def test_gate(self):
-        r={'app':'ap-test','function':'fu-test','call':'fc-test'}
-        a={'app_id':r['app'],'description':launch.OPT_APP,'functions':{'bench':{'id':r['function']}}}
+        a={'app_id':'ap-test','description':launch.OPT_APP,'functions':{'bench':{'id':'fu-test'}}}
         def check(status, rows=None, result=None):
             def fetch(*argv):
                 if argv[:2]==('app','info'): return a
                 if argv[:2]==('function','calls'):return rows if rows is not None else [{'function_call_id':'fc-test','status':status}]
                 return result
-            return launch.require_terminal(r,fetch)
+            return launch.require_terminal(fetch,lambda: result)
         for status in ['pending','running','unknown','']:
             with self.assertRaises(ValueError):check(status)
         with self.assertRaises(ValueError):check('failure',[])
-        with self.assertRaises(ValueError):check('failure',[{'function_call_id':'fc-other','status':'failure'}])
-        self.assertEqual(check('failure'),'failure'); self.assertEqual(check('terminated'),'terminated')
+        with self.assertRaises(ValueError):check('failure',[{'function_call_id':'fc-a','status':'failure'},{'function_call_id':'fc-b','status':'failure'}])
+        self.assertEqual(check('failure',result={'row':'x'}),'failure'); self.assertEqual(check('terminated',result={'row':'x'}),'terminated')
         with self.assertRaises(ValueError):check('success',result={'row':'other'})
-        self.assertEqual(check('success',result={'row':launch.OPT_ROW,'row_points':[{'key':'4096x1'}],'verdict':{'pass':True}}),'success')
+        self.assertEqual(check('success',result={'row':launch.OPT_ROW,'points':[{'key':'4096x1','base_fits':True,'head_fits':True}],'verdict':{'pass':True}}),'success')
 
 if __name__=='__main__': unittest.main()
