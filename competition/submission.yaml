@@ -102,7 +102,7 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # NOT PUBLISHED YET: adapter is at Modal Volume halo-invoice-sft:/adapter/checkpoint-48
+  checkpoint: "jalesfeva/gpt-oss-20b-invoice-id-lora"
                         # make it public for your final submission.
   recipe: "competition/ft_invoice_id/sft_lora.yaml"
   command: "bash competition/ft_invoice_id/train_lora.sh"
@@ -150,7 +150,7 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on: []       # hand-written ledger and fixtures; no third-party data or code
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/jalesfeva/invoice-reconciliation"
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and

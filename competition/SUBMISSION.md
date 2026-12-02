@@ -41,7 +41,7 @@ Nothing. The ledger, prompts, training rows and scorer were written for this sub
 
 ## Limits
 
-The development set has 8 items and the training set 37, both synthetic and authored by me, so 8/8 is a dev score on a small hand-built distribution, not evidence of general invoice understanding. One greedy run per side, not three seeds. Training is not bit-reproducible: two runs of the same config produced different adapter bytes and the same 8/8 score, so a judge's rerun could in principle land on a different single-item outcome. The task is narrow: rupiah only, one invoice per prompt, no refunds, no multi-currency, no PDF parsing. Expert weights are frozen; only attention projections adapt. The adapter is not yet published on HuggingFace and the writeup is not yet online; both are required before the cutoff and are the only remaining steps.
+The development set has 8 items and the training set 37, both synthetic and authored by me, so 8/8 is a dev score on a small hand-built distribution, not evidence of general invoice understanding. One greedy run per side, not three seeds. Training is not bit-reproducible: two runs of the same config produced different adapter bytes and the same 8/8 score, so a judge's rerun could in principle land on a different single-item outcome. The task is narrow: rupiah only, one invoice per prompt, no refunds, no multi-currency, no PDF parsing. Expert weights are frozen; only attention projections adapt. The adapter is published at https://huggingface.co/jalesfeva/gpt-oss-20b-invoice-id-lora and this writeup at https://huggingface.co/spaces/jalesfeva/invoice-reconciliation.
 
 ## Acknowledgment
 
