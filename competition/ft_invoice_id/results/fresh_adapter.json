@@ -1,0 +1,22 @@
+{
+ "what": "retrain with the exact run.command on the public image (nothing installed), then score that fresh adapter",
+ "app": "halo-fresh-adapter-eval",
+ "train_seconds": 120.6,
+ "train_exit": 0,
+ "adapter_sha256_prefix": "b42ad91b209ebce3",
+ "predictions_sha256": "04cc18e305924a967806734d5d5bfc44a0bd1d563c4ac4119586222b56c5ec01",
+ "score": "34/40 = 0.850",
+ "published_adapter_score": "35/40 = 0.875",
+ "same_predictions_as_published": false,
+ "prediction_text_differs_on": 30,
+ "items_where_correctness_changed": {
+  "published_right_fresh_wrong": [
+   "eval-11",
+   "eval-30"
+  ],
+  "published_wrong_fresh_right": [
+   "eval-09"
+  ]
+ },
+ "note": "Most text differences are JSON whitespace (pretty-printed vs compact); the scorer parses JSON, so only correctness changes count. Training is not bit-reproducible, so a rerun lands within one item of the published adapter."
+}

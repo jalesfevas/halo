@@ -49,7 +49,7 @@ Nothing. The ledger, prompts, training rows and scorer were written for this sub
 
 ## Limits
 
-Both sets are synthetic and written by me, so 0.875 measures generalisation across this generator's distribution, not real-world invoice understanding. The held-out abstention cases are the weak spot: 7 of 11 are right. Training is not bit-reproducible (two runs of the same config gave different adapter bytes), so a judge's rerun could land on a different single-item outcome. The task is narrow: rupiah only, one invoice per prompt, no refunds, no multi-currency, no PDF parsing. Expert weights are frozen; only attention adapts. Adapter: https://huggingface.co/jalesfeva/gpt-oss-20b-invoice-id-lora — writeup: https://huggingface.co/spaces/jalesfeva/invoice-reconciliation.
+Both sets are synthetic and written by me, so 0.875 measures generalisation across this generator's distribution, not real-world invoice understanding. The held-out abstention cases are the weak spot: 7 of 11 are right. Training is not bit-reproducible: a rerun of the reproduce command trained a different adapter, which scores 34/40 = 0.850 on the same held-out set (it fixes the fenced answer on eval-09 and misses abstention on eval-11 and eval-30). The task is narrow: rupiah only, one invoice per prompt, no refunds, no multi-currency, no PDF parsing. Expert weights are frozen; only attention adapts. Adapter: https://huggingface.co/jalesfeva/gpt-oss-20b-invoice-id-lora — writeup: https://huggingface.co/spaces/jalesfeva/invoice-reconciliation.
 
 ## Acknowledgment
 

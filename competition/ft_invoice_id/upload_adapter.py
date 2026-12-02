@@ -101,9 +101,9 @@ Every row in the training set (37) and in both evaluation sets (8 tuning, 40 hel
 the submitter, so 0.875 measures generalisation across this generator's distribution, not real-world invoice
 understanding. Abstention is the weak behaviour: 4 of 11 held-out abstention cases and 6 of 25 stress cases answer a
 balance where the evidence is ambiguous. Each side was run three times in one job, identical byte for byte; training
-is not bit-reproducible, so a rerun may produce a different adapter. The task is narrow: rupiah only, one invoice per
-prompt, no multi-currency, no PDF
-parsing. Only attention projections are adapted; expert weights are frozen.
+is not bit-reproducible, and a rerun of the reproduce command scored 34/40 = 0.850 on the same held-out set. The task
+is narrow: rupiah only, one invoice per prompt, no multi-currency, no PDF parsing. Only attention projections are
+adapted; expert weights are frozen.
 """
 
 def fetch(dest: Path) -> Path:

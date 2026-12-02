@@ -110,8 +110,9 @@ https://huggingface.co/datasets/jalesfeva/halo-invoice-reconciliation-data</p>
 <p>Both sets are synthetic and written by me, so 0.875 on 40 held-out items is evidence of generalisation across
 <em>my</em> generator's distribution, not of real-world invoice understanding. The 11 held-out abstention cases show
 the weak spot: 7 are right, 4 are wrong. Rupiah only, one invoice per prompt, no refunds, no multi-currency, no PDF
-parsing. Expert weights are frozen; only attention adapts. Training is not bit-reproducible: two runs of this config
-produced different adapter bytes.</p>
+parsing. Expert weights are frozen; only attention adapts. Training is not bit-reproducible: a rerun of the reproduce
+command trained a different adapter that scores 34/40 = 0.850 on the same held-out set — it fixes the fenced answer on
+<code>eval-09</code> and misses abstention on <code>eval-11</code> and <code>eval-30</code>.</p>
 
 <h2>Platforms used</h2>
 <p><strong>Modal</strong>: every GPU job — the SFT run (1× B200), the adapter evaluation, and earlier the optimization
