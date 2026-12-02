@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>gpt-oss-20b for Indonesian invoice reconciliation — Halo ft-gpt-oss</title>
+<style>
+  body{max-width:46rem;margin:3rem auto;padding:0 1.25rem;font:16px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#111}
+  h1{font-size:1.75rem;line-height:1.25;margin-bottom:.25rem}
+  h2{margin-top:2.25rem;font-size:1.2rem}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+  pre{background:#f6f6f6;padding:.85rem;overflow:auto;border-radius:6px}
+  table{border-collapse:collapse;margin:1rem 0}
+  th,td{border:1px solid #ddd;padding:.4rem .7rem;text-align:left}
+  .sub{color:#555;margin-top:0}
+  footer{margin-top:3rem;border-top:1px solid #eee;padding-top:1rem;color:#555;font-size:.9em}
+</style>
+</head>
+<body>
+<h1>gpt-oss-20b for Indonesian invoice reconciliation</h1>
+<p class="sub">Halo competition, post-training track <code>ft-gpt-oss</code> — team lead <code>@jalesfevas</code></p>
+
+<h2>The task</h2>
+<p>One invoice and one bank-mutation list go in. Exactly four keys come out, as bare JSON, no code fence:
+<code>invoice_id</code>, <code>terbayar_rp</code>, <code>sisa_rp</code>, <code>status</code>.</p>
+<p>The hard part is not arithmetic, it is evidence. If a successful payment <em>might</em> belong to the target
+invoice but its reference cannot prove it, the only correct answer is to abstain:</p>
+<pre>{"invoice_id":"INV-…","terbayar_rp":null,"sisa_rp":null,"status":"tidak_cukup_bukti"}</pre>
+<p>Partial payments, overpayment, duplicate transaction ids, cancelled or pending transfers, look-alike invoice
+numbers and one-rupiah differences all appear in the data.</p>
+
+<h2>Why the base model fails</h2>
+<p>A base-model run on the frozen development set scored <strong>6/8</strong>. The two failures were different in kind:</p>
+<ul>
+  <li>one answer was correct but wrapped in a Markdown code fence — a formatting failure, scored <code>invalid</code>;</li>
+  <li>one counted the payment it could attribute and returned a balance, where the evidence was ambiguous —
+    a reasoning failure, scored <code>mismatch</code>.</li>
+</ul>
+<p>That split matters: it says which data to write. Format needs examples, abstention needs the rule.</p>
+
+<h2>Method</h2>
+<p>A hand-written ledger generates both the prompt and its gold answer, so the story in the text and the
+expected numbers cannot drift apart. 37 conversations, of which <strong>12</strong> exercise abstention (including six
+where an attributable payment sits next to an ambiguous one) and <strong>5</strong> carry look-alike invoice numbers to
+force a single <code>invoice_id</code>. Every assistant turn is bare JSON; no row mentions the evaluation set.</p>
+<p>Training is attention-only LoRA (<code>q/k/v/o</code>, r=32, alpha=64) through Halo's own
+<code>scripts/training/sft.py</code> on one B200: 48 steps, learning rate 5e-5 constant, 1024-token maximum,
+completion-only loss. The base weights, the Halo source and the benchmark kit are unmodified.</p>
+
+<h2>Results</h2>
+<p>Strict exact match over the frozen 8-item development set — all four fields, no repair of the model's text,
+greedy decoding, one run per side:</p>
+<table>
+  <tr><th></th><th>exact match</th></tr>
+  <tr><td>base <code>openai/gpt-oss-20b</code></td><td>6/8 = 0.750</td></tr>
+  <tr><td>+ adapter</td><td><strong>8/8 = 1.000</strong></td></tr>
+</table>
+<p>The three items that moved: the fenced answer became bare JSON, the two-candidate answer now names only the
+target, and the ambiguous case now abstains. The five items that were already right stayed right.</p>
+
+<h2>Reproduce</h2>
+<pre>bash competition/ft_invoice_id/train_lora.sh     # 1× B200, ~4 min (13 GB download dominates)
+python competition/ft_invoice_id/baseline_modal.py --submit --skip-prereq --save-receipt receipt.json
+python competition/ft_invoice_id/evaluate.py --gold competition/ft_invoice_id/dev.gold.jsonl \
+       --pred predictions.jsonl                 # CPU, stdlib only</pre>
+<p>Training and scoring are separate on purpose: the scorer never sees a repaired answer.</p>
+
+<h2>What it does not do</h2>
+<p>The dev set is 8 items and the training set 37, both synthetic and written by me, so 8/8 is a dev score on a
+narrow hand-built distribution — not evidence of general invoice understanding. Rupiah only, one invoice per
+prompt, no refunds, no multi-currency, no PDF parsing. Expert weights are frozen; only attention adapts. Training
+is not bit-reproducible: two runs of this config produced different adapter bytes and the same 8/8.</p>
+
+<h2>Platforms used</h2>
+<p><strong>Modal</strong>: every GPU job — the SFT run (1× B200), the adapter evaluation, and earlier the optimization
+track's benchmarks (2× B200). No local GPU was used at any point.</p>
+
+<footer>
+Code, data, scorer and this writeup: <code>competition/ft_invoice_id/</code> in the public Halo fork, branch <code>work</code>.
+</footer>
+</body>
+</html>
