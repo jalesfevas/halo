@@ -81,8 +81,9 @@ payment, duplicate transaction ids, a same-amount transfer from an unknown sende
   <tr><td>+ adapter</td><td><strong>19/25 = 0.760</strong></td><td><strong>5/5 = 1.000</strong></td></tr>
 </table>
 <p>Twenty-five items with the same gold would give 25/25 to a model that abstains on everything, so five <em>controls</em>
-sit in the same run: near-identical wording, but answerable. The adapter answers all five, so its abstention is
-selective rather than a blanket refusal. The base model answers four and fences the fifth.</p>
+sit in the same run: near-identical wording, but answerable (<code>competition/ft_invoice_id/eval_abstain_controls.jsonl</code>).
+The adapter answers all five, so its abstention is selective rather than a blanket refusal. The base model answers four
+and fences the fifth.</p>
 <p><strong>Every one of the adapter's six failures is the same type: it abstained too rarely.</strong> No fenced answer,
 no wrong amount, no wrong <code>invoice_id</code> — it counted the payments it could attribute and returned a balance.
 The six split in two groups: ambiguous references that look resolvable (<code>h-03</code>, <code>h-12</code>,
