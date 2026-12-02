@@ -1,0 +1,8 @@
+{"id": "dev-01", "answer": {"invoice_id": "INV-ATS-01", "terbayar_rp": 250000, "sisa_rp": 0, "status": "lunas"}}
+{"id": "dev-02", "answer": {"invoice_id": "INV-BAR-02", "terbayar_rp": 775000, "sisa_rp": 425000, "status": "kurang"}}
+{"id": "dev-03", "answer": {"invoice_id": "INV-CEM-03", "terbayar_rp": 500000, "sisa_rp": -20000, "status": "lebih"}}
+{"id": "dev-04", "answer": {"invoice_id": "INV-DAL-04", "terbayar_rp": 0, "sisa_rp": 95000, "status": "kurang"}}
+{"id": "dev-05", "answer": {"invoice_id": "INV-ELA-05", "terbayar_rp": 315000, "sisa_rp": 315000, "status": "kurang"}}
+{"id": "dev-06", "answer": {"invoice_id": "INV-FIR-06", "terbayar_rp": null, "sisa_rp": null, "status": "tidak_cukup_bukti"}}
+{"id": "dev-07", "answer": {"invoice_id": "INV-GEM-07", "terbayar_rp": null, "sisa_rp": null, "status": "tidak_cukup_bukti"}}
+{"id": "dev-08", "answer": {"invoice_id": "INV-HIJ-08", "terbayar_rp": 1000000, "sisa_rp": 1, "status": "kurang"}}

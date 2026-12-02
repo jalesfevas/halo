@@ -5,10 +5,10 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## Track
 
-- Track: opt-gpt-oss
+- Track: ft-gpt-oss
 - Model: openai/gpt-oss-20b
-- Category (optimization tracks): sft-step-time
-- Reference row (optimization tracks): gpt-oss-20b-sft-ep2
+- Task: reconcile Indonesian invoices and bank payments; exact match on a canonical JSON answer.
+- Status: synthetic development fixtures and an offline scorer only; no baseline inference or training measured.
 - Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
 - Team lead: @jalesfevas (solo)
 - Branch of the public fork that holds the final code: <!-- for example work -->
