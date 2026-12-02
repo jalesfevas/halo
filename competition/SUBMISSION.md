@@ -33,6 +33,10 @@ Conditions: `openai/gpt-oss-20b` at revision `6cee5e81`, MXFP4 dequantized to bf
 
 Per item on the tuning set, base → adapter: `dev-05` was an `invalid` fenced answer and is now bare JSON; `dev-06` named two candidate invoices and now names only the target; `dev-07` computed a balance where the evidence is ambiguous and now abstains. The other five were already correct and stayed correct. On the held-out set the pattern inverts: the base model's 13 failures were 12 fenced answers and 1 wrong number, while the adapter's 5 are 4 abstention misses (`eval-05/19/23/40`, counting the payment it can attribute and returning a balance) and 1 formatting regression (`eval-09`).
 
+## Stress test on hard abstain cases
+
+Because abstention is the weak behaviour, I wrote a separate 25-item set where every gold answer is `tidak_cukup_bukti` and each item is harder than the held-out set: a transfer citing a look-alike invoice, an attributable partial payment sitting next to an unreferenced remainder, two identical amounts split across open invoices, a refund of the full amount, duplicate transaction ids, a same-amount transfer from an unknown sender. Adapter **19/25 = 0.760**, base model **6/25 = 0.240**. Five answerable controls with near-identical wording run in the same batch so that abstaining on everything cannot score well: the adapter answers **5/5**, the base model 4/5. Every one of the adapter's six failures is an abstention miss — no format, nominal or `invoice_id` error — grouped around references that look resolvable and around an extra transfer that cannot be accounted for (refund, duplicate, reversal). This is supplementary: the headline result stays the 40-item held-out score of 0.875.
+
 ## How to reproduce
 
 ```bash

@@ -69,6 +69,31 @@ The adapter cuts that to 5 failures of two kinds:</p>
 <p>So the adapter reliably teaches the output format and the single-invoice rule; the abstention rule is the weakest
 learned behaviour and the honest target for a next iteration.</p>
 
+<h2>Stress test: hard abstain cases</h2>
+<p>To measure that weak spot directly, I wrote a separate 25-item set where <strong>every</strong> item's gold answer is
+<code>tidak_cukup_bukti</code>, and made each one harder than the held-out set: a transfer that cites a look-alike
+invoice (<code>INV-EVH-030</code> against target <code>INV-EVH-03</code>), a partial payment that is attributable next
+to an unreferenced remainder, two identical amounts split across two open invoices, a refund of the full amount after
+payment, duplicate transaction ids, a same-amount transfer from an unknown sender.</p>
+<table>
+  <tr><th>run</th><th>hard abstain, 25</th><th>answerable controls, 5</th></tr>
+  <tr><td>base model</td><td>6/25 = 0.240</td><td>4/5 = 0.800</td></tr>
+  <tr><td>+ adapter</td><td><strong>19/25 = 0.760</strong></td><td><strong>5/5 = 1.000</strong></td></tr>
+</table>
+<p>Twenty-five items with the same gold would give 25/25 to a model that abstains on everything, so five <em>controls</em>
+sit in the same run: near-identical wording, but answerable. The adapter answers all five, so its abstention is
+selective rather than a blanket refusal. The base model answers four and fences the fifth.</p>
+<p><strong>Every one of the adapter's six failures is the same type: it abstained too rarely.</strong> No fenced answer,
+no wrong amount, no wrong <code>invoice_id</code> — it counted the payments it could attribute and returned a balance.
+The six split in two groups: ambiguous references that look resolvable (<code>h-03</code>, <code>h-12</code>,
+<code>h-14</code>) and an extra transfer that cannot be accounted for (<code>h-17</code> refund, <code>h-18</code>
+duplicate, <code>h-23</code> reversal). It abstains correctly where the ambiguity is lexical — truncated ids,
+<code>INV-EVH-1l</code> with a letter l, a leading zero, a one-rupiah difference — and fails where the ambiguity sits
+in the money. That is the honest boundary of this adapter: it learned the shape of an ambiguous note, not the
+arithmetic of an unexplained payment.</p>
+<p>What this set cannot say: 25 items sharing one gold measure abstention <em>recall</em> only, precision rests on five
+controls, and the author of the training rows wrote the test rows too.</p>
+
 <h2>Reproduce</h2>
 <pre>bash competition/ft_invoice_id/train_lora.sh     # 1× B200, ~4 min (13 GB download dominates)
 python competition/ft_invoice_id/baseline_modal.py --submit --skip-prereq --save-receipt receipt.json
