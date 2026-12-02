@@ -47,4 +47,12 @@ class TrainData(unittest.TestCase):
         pred={k:json.dumps(v) for k,v in gold.items()}
         self.assertEqual(score(gold,pred)['correct'],len(gold))
 
+    def test_one_invoice_id_per_answer(self):
+        for r in self.rows:
+            answer=r['prompt'][1]['content'];obj=json.loads(answer)
+            self.assertEqual(answer.count('INV-'),1,answer)
+            self.assertEqual(obj['invoice_id'].count('INV-'),1,answer)
+            self.assertIsInstance(obj['invoice_id'],str)
+            self.assertNotIn(',',obj['invoice_id'])
+
 if __name__=='__main__':unittest.main()

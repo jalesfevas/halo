@@ -35,6 +35,17 @@ CASES = [
  ('tr-26','INV-TR-26',1_800_000,[900000],False,'INV-TR-26 Rp1.800.000. T39 sukses Rp900.000 ref INV-TR-26; T40 Rp900.000 ref INV-TR-26 dibatalkan.'),
  ('tr-27','INV-TR-27',400000,[],True,'Tagihan INV-TR-27 Rp400.000. Satu setoran tunai Rp400.000 tercatat di rekening, slip tanpa nomor invoice, dan pelanggan menyebut “yang bulan lalu” padahal ada dua tagihan Rp400.000.'),
  ('tr-28','INV-TR-28',9_999_999,[9_999_999],False,'INV-TR-28 Rp9.999.999 dibayar satu transfer T41 Rp9.999.999 ref INV-TR-28.'),
+ # "exactly one invoice_id": several look-alike IDs exist, the answer still names the target alone.
+ ('tr-29','INV-TR-29',500000,[],True,'Dua tagihan terbuka bernomor serupa: target INV-TR-29 dan INV-TR-290, keduanya Rp500.000. T42 masuk Rp500.000 tanpa referensi dan pengirim tidak menjawab.'),
+ ('tr-30','INV-TR-30',275000,[275000],False,'INV-TR-30 Rp275.000. T43 sukses Rp275.000 ref INV-TR-300; T44 sukses Rp275.000 ref INV-TR-30.'),
+ ('tr-31','INV-TR-31',640000,[],True,'Target INV-TR-31 Rp640.000. Tiga tagihan serupa Rp640.000 beredar: INV-TR-31, INV-TR-310 dan INV-TR-311. T45 Rp640.000 masuk tanpa nomor referensi.'),
+ ('tr-32','INV-TR-32',1_250_000,[500000],False,'INV-TR-32 Rp1.250.000. T46 sukses Rp500.000 ref INV-TR-32; T47 Rp750.000 ref INV-TR-32 dibatalkan; T48 sukses Rp500.000 ref INV-TR-320.'),
+ ('tr-33','INV-TR-33',180000,[180000],False,'INV-TR-33 Rp180.000. T49 sukses Rp180.000 ref INV-TR-33; T50 Rp180.000 ref INV-TR-330 masih tertunda.'),
+ # Attributable money on top of one ambiguous transfer is still insufficient evidence: abstain.
+ ('tr-34','INV-TR-34',950000,[350000],True,'Target INV-TR-34 Rp950.000. T51 sukses Rp350.000 ref INV-TR-34. T52 sukses Rp600.000 dari pelanggan yang sama tanpa referensi; pelanggan juga punya INV-TR-340 dan tidak tahu T52 untuk yang mana.'),
+ ('tr-35','INV-TR-35',1_100_000,[100000,200000],True,'INV-TR-35 Rp1.100.000. T53 Rp100.000 dan T54 Rp200.000 sukses ref INV-TR-35. T55 Rp800.000 sukses tanpa referensi dari pelanggan yang sama yang masih punya INV-TR-350.'),
+ ('tr-36','INV-TR-36',260000,[60000],True,'Target INV-TR-36 Rp260.000. T56 sukses Rp60.000 ref INV-TR-36. T57 Rp200.000 sukses dengan berita “sisa kemarin”, tanpa nomor invoice; pelanggan punya dua tagihan terbuka.'),
+ ('tr-37','INV-TR-37',3_000_000,[1_000_000],True,'INV-TR-37 Rp3.000.000. T58 sukses Rp1.000.000 ref INV-TR-37. T59 Rp2.000.000 sukses tanpa referensi dari pengirim bernama sama dengan dua pelanggan lain yang juga punya tagihan Rp2.000.000.'),
 ]
 
 def build():

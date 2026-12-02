@@ -54,8 +54,8 @@ def remote_entry(run_id):
     sys.path.insert(0,'/opt/invoice');from baseline_core import generate_remote
     return generate_remote('/opt/invoice/dev.inputs.jsonl',Path('/invoice-evidence')/run_id,modal.Volume.from_name('halo-invoice-dev-predictions').commit)
 
-def submit(output):
-    state=require_terminal();plan=offline_plan()
+def submit(output,skip_prereq=False):
+    state=None if skip_prereq else require_terminal();plan=offline_plan()
     import modal  # No SDK dependency or network call on the default path.
     vol=modal.Volume.from_name(VOLUME,create_if_missing=True); app=modal.App(APP)
     # The image ships transformers 5.24.1 with Mxfp4Config but not the `kernels` runtime the MXFP4 checkpoint needs.
@@ -74,9 +74,9 @@ def submit(output):
         f.seek(0);f.truncate();f.write(json.dumps(receipt)+'\n');print(json.dumps(receipt))
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);m=parser.add_mutually_exclusive_group();m.add_argument('--plan',action='store_true');m.add_argument('--submit',action='store_true');parser.add_argument('--save-receipt');args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);m=parser.add_mutually_exclusive_group();m.add_argument('--plan',action='store_true');m.add_argument('--submit',action='store_true');parser.add_argument('--save-receipt');parser.add_argument('--skip-prereq',action='store_true',help='judged rerun only: do not require the optimization benchmark result');args=parser.parse_args()
     if not args.submit:print(json.dumps(offline_plan(),indent=2));return
     if not args.save_receipt:parser.error('--submit requires a new --save-receipt path')
-    try:submit(args.save_receipt)
+    try:submit(args.save_receipt,skip_prereq=args.skip_prereq)
     except (ValueError,OSError) as e:parser.exit(2,str(e)+'\n')
 if __name__=='__main__':main()
