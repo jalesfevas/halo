@@ -1,0 +1,52 @@
+"""Deterministic SFT set: bare JSON answers and the abstention rule. No dev-set overlap."""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+from build_dev import RULES  # the exact instruction text the model is served at inference
+
+# (key, invoice, total, explicitly attributable settled parts, ambiguous, note)
+CASES = [
+ ('tr-01','INV-TR-01',175000,[175000],False,'Tagihan INV-TR-01 Rp175.000. Mutasi T1 sukses Rp175.000, berita “INV-TR-01”.'),
+ ('tr-02','INV-TR-02',640000,[240000,200000],False,'INV-TR-02 sebesar Rp640.000. T2 kredit Rp240.000 untuk INV-TR-02; T3 kredit Rp200.000 untuk INV-TR-02. T4 Rp200.000 untuk INV-TR-02 masih tertunda.'),
+ ('tr-03','INV-TR-03',90_000,[],False,'Nota INV-TR-03 Rp90.000. T5 Rp90.000 sukses untuk INV-TR-30; T6 Rp90.000 untuk INV-TR-03 ditolak bank.'),
+ ('tr-04','INV-TR-04',1_500_000,[1_500_000],False,'Tagihan INV-TR-04 Rp1.500.000. Satu transfer T7 Rp1.500.000 sukses, referensi INV-TR-04.'),
+ ('tr-05','INV-TR-05',300000,[450000],False,'Target INV-TR-05 Rp300.000. T8 sukses Rp450.000 dengan referensi INV-TR-05.'),
+ ('tr-06','INV-TR-06',880000,[],True,'Dua tagihan terbuka masing-masing Rp880.000: INV-TR-06 dan INV-TR-60. T9 masuk Rp880.000 tanpa nomor invoice dan pengirim tidak menjawab.'),
+ ('tr-07','INV-TR-07',2_000_000,[500000,500000],False,'INV-TR-07 Rp2.000.000. T10 dan T11 masing-masing Rp500.000 sukses untuk INV-TR-07.'),
+ ('tr-08','INV-TR-08',120000,[120000],False,'INV-TR-08 Rp120.000. Ekspor bank mencatat T12 sukses Rp120.000 ref INV-TR-08; salinan riwayat aplikasi mencatat transaksi bank yang sama.'),
+ ('tr-09','INV-TR-09',755000,[255000,250000,250000],False,'Tagihan INV-TR-09 Rp755.000. Tiga transfer sukses ke INV-TR-09: Rp255.000, Rp250.000, dan Rp250.000.'),
+ ('tr-10','INV-TR-10',450000,[300000],True,'INV-TR-10 Rp450.000. T13 Rp300.000 sukses untuk INV-TR-10. T14 Rp150.000 sukses dari pelanggan yang sama tanpa referensi; pelanggan juga punya INV-TR-100 dan tidak tahu T14 untuk yang mana.'),
+ ('tr-11','INV-TR-11',99_999,[100_000],False,'INV-TR-11 senilai Rp99.999. T15 sukses Rp100.000 untuk INV-TR-11.'),
+ ('tr-12','INV-TR-12',1_000_000,[],False,'INV-TR-12 Rp1.000.000. Hanya ada T16 Rp1.000.000 untuk INV-TR-120; tidak ada pembayaran untuk target.'),
+ ('tr-13','INV-TR-13',320000,[160000,160000],False,'INV-TR-13 Rp320.000 dibayar dua kali Rp160.000, T17 dan T18, keduanya sukses dengan referensi INV-TR-13.'),
+ ('tr-14','INV-TR-14',2_400_000,[800000],False,'Tagihan INV-TR-14 Rp2.400.000. T19 sukses Rp800.000 ref INV-TR-14; T20 Rp1.600.000 ref INV-TR-14 masih tertunda di bank.'),
+ ('tr-15','INV-TR-15',550000,[],True,'Target INV-TR-15 Rp550.000. T21 Rp550.000 berhasil masuk dengan berita “bayar nota kemarin”, tanpa nomor invoice; pelanggan punya tiga tagihan terbuka senilai sama.'),
+ ('tr-16','INV-TR-16',1750000,[750000,1000000],False,'INV-TR-16 Rp1.750.000. T22 Rp750.000 dan T23 Rp1.000.000 sukses, keduanya untuk INV-TR-16.'),
+ ('tr-17','INV-TR-17',240000,[240000,240000],False,'INV-TR-17 Rp240.000. T24 dan T25 sama-sama Rp240.000 untuk INV-TR-17; T25 berstatus gagal dan tidak mengurangi tagihan.'),
+ ('tr-18','INV-TR-18',30000,[],False,'Nota INV-TR-18 Rp30.000; tidak ada mutasi yang menyebut INV-TR-18.'),
+ ('tr-19','INV-TR-19',1_234_567,[1_200_000],False,'INV-TR-19 Rp1.234.567. T26 sukses Rp1.200.000 ref INV-TR-19; T27 sukses Rp34.567 ref INV-TR-190.'),
+ ('tr-20','INV-TR-20',700000,[350000],True,'INV-TR-20 Rp700.000. T28 Rp350.000 sukses ref INV-TR-20. T29 Rp350.000 sukses tanpa referensi dari pelanggan yang sama, yang juga punya INV-TR-200.'),
+ ('tr-21','INV-TR-21',4_500_000,[1_500_000,1_500_000,1_500_000],False,'INV-TR-21 Rp4.500.000 dilunasi tiga transfer Rp1.500.000: T30, T31, T32, semuanya sukses ref INV-TR-21.'),
+ ('tr-22','INV-TR-22',60000,[20000],False,'INV-TR-22 Rp60.000. T33 sukses Rp20.000 ref INV-TR-22.'),
+ ('tr-23','INV-TR-23',875000,[],True,'INV-TR-23 Rp875.000. T34 Rp875.000 masuk tanpa referensi dari pengirim berbeda nama; dua pelanggan memakai nama pengirim yang sama dan keduanya punya tagihan Rp875.000.'),
+ ('tr-24','INV-TR-24',2_250_000,[2_250_000,500000],False,'INV-TR-24 Rp2.250.000. T35 sukses Rp2.250.000 ref INV-TR-24; T36 Rp500.000 sukses ref INV-TR-24 untuk pesanan lain yang belum ditagih.'),
+ ('tr-25','INV-TR-25',150000,[100000,50000],False,'INV-TR-25 Rp150.000. T37 Rp100.000 dan T38 Rp50.000, keduanya sukses ref INV-TR-25.'),
+ ('tr-26','INV-TR-26',1_800_000,[900000],False,'INV-TR-26 Rp1.800.000. T39 sukses Rp900.000 ref INV-TR-26; T40 Rp900.000 ref INV-TR-26 dibatalkan.'),
+ ('tr-27','INV-TR-27',400000,[],True,'Tagihan INV-TR-27 Rp400.000. Satu setoran tunai Rp400.000 tercatat di rekening, slip tanpa nomor invoice, dan pelanggan menyebut “yang bulan lalu” padahal ada dua tagihan Rp400.000.'),
+ ('tr-28','INV-TR-28',9_999_999,[9_999_999],False,'INV-TR-28 Rp9.999.999 dibayar satu transfer T41 Rp9.999.999 ref INV-TR-28.'),
+]
+
+def build():
+    rows = []
+    for key, inv, total, parts, ambiguous, note in CASES:
+        paid = sum(parts); residual = total - paid
+        status = 'tidak_cukup_bukti' if ambiguous else ('lunas' if residual == 0 else 'lebih' if residual < 0 else 'kurang')
+        answer = {'invoice_id': inv, 'terbayar_rp': None if ambiguous else paid, 'sisa_rp': None if ambiguous else residual, 'status': status}
+        rows.append({'prompt': [{'role': 'user', 'content': RULES + '\n\n' + note}, {'role': 'assistant', 'content': json.dumps(answer, separators=(',', ':'))}]})
+    return rows
+
+if __name__ == '__main__':
+    data = build()
+    (ROOT/'train.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in data), encoding='utf-8')
+    print(json.dumps({'rows': len(data), 'abstain': sum(1 for r in data if '"tidak_cukup_bukti"' in r['prompt'][1]['content']), 'max_answer_chars': max(len(r['prompt'][1]['content']) for r in data)}))

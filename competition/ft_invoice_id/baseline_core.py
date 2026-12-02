@@ -44,7 +44,7 @@ def parse_final(ids,tokenizer):
     if any(t in reserved for t in body):return '', 'unexpected_control_token'
     return tokenizer.decode(body,skip_special_tokens=False,clean_up_tokenization_spaces=False), 'final'
 
-def generate_remote(inputs, dest, commit):
+def generate_remote(inputs, dest, commit, adapter=None):
     import modal
     if modal.is_local():raise RuntimeError('Remote Modal worker required: no local inference path')
     from datetime import datetime,timezone
@@ -59,7 +59,12 @@ def generate_remote(inputs, dest, commit):
     def status():
         p=dest/'run.json'; t=p.with_suffix('.tmp');t.write_text(json.dumps(meta,indent=2));t.replace(p);commit()
     status()
-    model=AutoModelForCausalLM.from_pretrained(MODEL,revision=REV,trust_remote_code=False,dtype=torch.bfloat16,device_map={'':0},quantization_config=Mxfp4Config(dequantize=True),attn_implementation='eager').eval()
+    model=AutoModelForCausalLM.from_pretrained(MODEL,revision=REV,trust_remote_code=False,dtype=torch.bfloat16,device_map={'':0},quantization_config=Mxfp4Config(dequantize=True),attn_implementation='eager')
+    if adapter:
+        from peft import PeftModel
+        model=PeftModel.from_pretrained(model,adapter)
+        meta['adapter']=str(adapter);meta['adapter_files']=sorted(p.name for p in Path(adapter).glob('*.json'))
+    model=model.eval()
     if any(p.device.type!='cuda' for p in model.parameters()):raise RuntimeError('CPU/offload fallback forbidden')
     meta.update(state='generating');status();partial=dest/'predictions.partial.jsonl'; audit=[]
     with torch.inference_mode(),partial.open('x',encoding='utf-8') as f:

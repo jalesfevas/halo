@@ -8,7 +8,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Track: ft-gpt-oss
 - Model: openai/gpt-oss-20b
 - Task: reconcile Indonesian invoices and bank payments; exact match on a canonical JSON answer.
-- Status: synthetic development fixtures and an offline scorer only; no baseline inference or training measured.
+- Status: 28-row LoRA SFT (attention adapters, r=32) trained on 1× B200 Modal; dev-set exact match 0.75 → **0.875** (7/8).
 - Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
 - Team lead: @jalesfevas (solo)
 - Branch of the public fork that holds the final code: <!-- for example work -->
