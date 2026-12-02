@@ -10,7 +10,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Task: reconcile one Indonesian invoice against one bank-mutation list; exact match on a canonical JSON answer.
 - Best-use tracks: none
 - Team lead: @jalesfevas (solo)
-- Branch of the public fork that holds the final code: work
+- Branch of the public fork that holds the final code: ft-gpt-oss
 
 ## What changed and why
 
