@@ -104,8 +104,9 @@ Decode greedily and read only the `final` channel of the Harmony output; the ada
 Every row in the training set (37) and in both evaluation sets (8 tuning, 40 held out) is synthetic and authored by
 the submitter, so 0.875 measures generalisation across this generator's distribution, not real-world invoice
 understanding. Abstention is the weak behaviour: 4 of 11 held-out abstention cases and 6 of 25 stress cases answer a
-balance where the evidence is ambiguous. One greedy run per side; training is not bit-reproducible, so a rerun may
-produce a different adapter. The task is narrow: rupiah only, one invoice per prompt, no multi-currency, no PDF
+balance where the evidence is ambiguous. Each side was run three times in one job, identical byte for byte; training
+is not bit-reproducible, so a rerun may produce a different adapter. The task is narrow: rupiah only, one invoice per
+prompt, no multi-currency, no PDF
 parsing. Only attention projections are adapted; expert weights are frozen.
 """
 
