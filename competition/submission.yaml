@@ -114,7 +114,7 @@ finetune:
   generated_with: []    # template-generated from a hand-written ledger; no model generated any row
   eval_command: "python competition/ft_invoice_id/baseline_modal.py --submit --skip-prereq --save-receipt receipt.json  # generates predictions on Modal, then: python competition/ft_invoice_id/evaluate.py --gold competition/ft_invoice_id/dev.gold.jsonl --pred predictions.jsonl"
   eval_data: "competition/ft_invoice_id/eval_new.jsonl (40 held-out items, used for the headline score) and competition/ft_invoice_id/dev.inputs.jsonl with dev.gold.jsonl (8 tuning items)"
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/jalesfevaz/status/2128110534059053300"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
