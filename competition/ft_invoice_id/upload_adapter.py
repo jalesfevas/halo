@@ -79,13 +79,8 @@ template with the system date frozen to 2026-12-02.
 
 ## Use
 
-The base checkpoint is MXFP4, and `transformers` decodes it through the `kernels` package, which the released Halo
-image does not ship — install it before loading:
-
-```bash
-pip install 'kernels>=0.6'
-```
-
+The base checkpoint is MXFP4; the released Halo image decodes it through transformers' own torch path, so nothing
+has to be installed before loading:
 ```python
 from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer, Mxfp4Config

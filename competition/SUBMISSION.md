@@ -34,7 +34,7 @@ A 25-item set where every gold is `tidak_cukup_bukti`, each harder than the held
 ## How to reproduce
 
 ```bash
-pip install 'kernels>=0.6' && bash competition/ft_invoice_id/train_lora.sh
+bash competition/ft_invoice_id/train_lora.sh
 ```
 
 One B200, about four minutes (the 13 GB download dominates). The adapter lands outside the checkout, in `/tmp/halo-ft-invoice-lora`. Scoring is separate so the scorer never sees repaired output: `baseline_modal.py --submit` generates on Modal, `evaluate.py --gold … --pred …` scores on CPU. `build_eval_new.py` regenerates the held-out file and `test_eval_new.py` proves it shares no prompt or invoice id with the training rows.

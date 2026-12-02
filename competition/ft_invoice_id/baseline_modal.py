@@ -58,9 +58,8 @@ def submit(output,skip_prereq=False):
     state=None if skip_prereq else require_terminal();plan=offline_plan()
     import modal  # No SDK dependency or network call on the default path.
     vol=modal.Volume.from_name(VOLUME,create_if_missing=True); app=modal.App(APP)
-    # The image ships transformers 5.24.1 with Mxfp4Config but not the `kernels` runtime the MXFP4 checkpoint needs.
+    # The released image decodes the MXFP4 checkpoint with transformers' own torch path; nothing is installed here.
     img=(modal.Image.from_registry(IMAGE).entrypoint([])
-         .run_commands("pip install --no-cache-dir 'kernels>=0.6'")
          .env({'HF_HUB_DISABLE_TELEMETRY':'1'})
          .add_local_file(HERE/'baseline_core.py','/opt/invoice/baseline_core.py')
          .add_local_file(HERE/'dev.inputs.jsonl','/opt/invoice/dev.inputs.jsonl'))
