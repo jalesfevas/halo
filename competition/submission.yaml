@@ -109,7 +109,7 @@ finetune:
                         # make it public for your final submission.
   recipe: "competition/ft_invoice_id/sft_lora.yaml"
   command: "bash competition/ft_invoice_id/train_lora.sh"
-  dataset: "https://github.com/jalesfevas/halo/blob/work/competition/ft_invoice_id/train.jsonl"
+  dataset: "https://github.com/jalesfevas/halo/blob/ft-gpt-oss/competition/ft_invoice_id/train.jsonl"
   dataset_code: "competition/ft_invoice_id/build_train.py"
   generated_with: []    # template-generated from a hand-written ledger; no model generated any row
   eval_command: "python competition/ft_invoice_id/baseline_modal.py --submit --skip-prereq --save-receipt receipt.json  # generates predictions on Modal, then: python competition/ft_invoice_id/evaluate.py --gold competition/ft_invoice_id/dev.gold.jsonl --pred predictions.jsonl"
