@@ -44,7 +44,9 @@ where an attributable payment sits next to an ambiguous one) and <strong>5</stro
 force a single <code>invoice_id</code>. Every assistant turn is bare JSON; no row mentions the evaluation set.</p>
 <p>Training is attention-only LoRA (<code>q/k/v/o</code>, r=32, alpha=64) through Halo's own
 <code>scripts/training/sft.py</code> on one B200: 48 steps, learning rate 5e-5 constant, 1024-token maximum,
-completion-only loss. The base weights, the Halo source and the benchmark kit are unmodified.</p>
+completion-only loss. The base model is <code>openai/gpt-oss-20b</code> at revision <code>6cee5e81</code>
+(MXFP4 weights, dequantized to bfloat16 at load); the base weights, the Halo source and the benchmark kit are
+unmodified.</p>
 
 <h2>Results</h2>
 <p>Strict exact match, all four fields, no repair of the model's text, greedy decoding:</p>
@@ -117,7 +119,7 @@ produced different adapter bytes.</p>
 track's benchmarks (2× B200). No local GPU was used at any point.</p>
 
 <footer>
-Code, data, scorer and this writeup: <code>competition/ft_invoice_id/</code> in the public Halo fork, branch <code>work</code>.
+Code, data, scorer and this writeup: <code>competition/ft_invoice_id/</code> in the public Halo fork, branch <code>ft-gpt-oss</code>.
 </footer>
 </body>
 </html>

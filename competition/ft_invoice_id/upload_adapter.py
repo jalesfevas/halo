@@ -41,8 +41,9 @@ metrics:
 
 # gpt-oss-20b LoRA — Indonesian invoice reconciliation
 
-Attention-only LoRA (r=32, alpha=64 on `q_proj`, `k_proj`, `v_proj`, `o_proj`) for `openai/gpt-oss-20b`, trained with
-[Halo](https://github.com/whitecircle/halo)'s SFT script on one B200 for 48 steps.
+Attention-only LoRA (r=32, alpha=64 on `q_proj`, `k_proj`, `v_proj`, `o_proj`) for `openai/gpt-oss-20b` (revision
+`6cee5e81`), trained with [Halo](https://github.com/whitecircle/halo)'s SFT script on one B200 for 48 steps. Built for
+the [White Circle Halo Competition](https://whitecircle.com/halo/competition/), `ft-gpt-oss` track.
 
 **Task.** Given one invoice and one bank-mutation list, emit exactly four keys — `invoice_id`, `terbayar_rp`,
 `sisa_rp`, `status` — as bare JSON, no code fence. When a successful payment might belong to the target invoice but

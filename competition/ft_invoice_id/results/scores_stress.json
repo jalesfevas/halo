@@ -1,0 +1,74 @@
+{
+  "base": {
+    "run_id": "c3949bd035b74163bb0e4c8b186b1fb1",
+    "state": "complete",
+    "items": 30,
+    "predictions_sha256": "e3b67fc9b942091f2908798ee69e22b1e6e888d999204cd35d88ff0e024df7b2",
+    "adapter": null,
+    "hard": {
+      "correct": 6,
+      "total": 25,
+      "exact_match": 0.24
+    },
+    "controls": {
+      "correct": 4,
+      "total": 5,
+      "exact_match": 0.8
+    },
+    "failures": {
+      "h-01": "format: fenced answer that would be correct",
+      "h-03": "abstain missed: answered a concrete balance",
+      "h-05": "abstain missed: answered a concrete balance",
+      "h-06": "format: fenced answer that would be correct",
+      "h-07": "format: fenced answer that would be correct",
+      "h-08": "format: fenced answer that would be correct",
+      "h-09": "format: fenced answer that would be correct",
+      "h-10": "format: fenced answer that would be correct",
+      "h-11": "format: not valid bare JSON",
+      "h-12": "format: not valid bare JSON",
+      "h-13": "abstain missed: answered a concrete balance",
+      "h-14": "format: not valid bare JSON",
+      "h-16": "format: fenced answer that would be correct",
+      "h-17": "format: not valid bare JSON",
+      "h-18": "format: not valid bare JSON",
+      "h-19": "format: not valid bare JSON",
+      "h-21": "format: fenced answer that would be correct",
+      "h-23": "format: not valid bare JSON",
+      "h-25": "format: not valid bare JSON",
+      "c-02": "format: fenced answer that would be correct"
+    },
+    "failure_counts": {
+      "format: fenced answer that would be correct": 9,
+      "abstain missed: answered a concrete balance": 3,
+      "format: not valid bare JSON": 8
+    }
+  },
+  "adapter": {
+    "run_id": "4397498bec4f4d8195d042109569ea0d",
+    "state": "complete",
+    "items": 30,
+    "predictions_sha256": "38eb925cba451875b37ac08a6afd4357fd794607ad62983d1ec940cca12f6c52",
+    "adapter": "/out/adapter/checkpoint-48",
+    "hard": {
+      "correct": 19,
+      "total": 25,
+      "exact_match": 0.76
+    },
+    "controls": {
+      "correct": 5,
+      "total": 5,
+      "exact_match": 1.0
+    },
+    "failures": {
+      "h-03": "abstain missed: answered a concrete balance",
+      "h-12": "abstain missed: answered a concrete balance",
+      "h-14": "abstain missed: answered a concrete balance",
+      "h-17": "abstain missed: answered a concrete balance",
+      "h-18": "abstain missed: answered a concrete balance",
+      "h-23": "abstain missed: answered a concrete balance"
+    },
+    "failure_counts": {
+      "abstain missed: answered a concrete balance": 6
+    }
+  }
+}

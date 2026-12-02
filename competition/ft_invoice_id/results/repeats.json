@@ -1,0 +1,46 @@
+{
+ "job": "halo-invoice-repeat",
+ "run_id": "a81662ebdc5f4d0ebc6ed7c8bb37382c",
+ "gpu": "B200:1",
+ "container": "one, six evaluations inside it",
+ "set": "competition/ft_invoice_id/eval_new.jsonl (40 held-out items)",
+ "runs": {
+  "base-1": {
+   "correct": 27,
+   "total": 40,
+   "em": 0.675,
+   "pred_sha": "8b09f8a7e4dc"
+  },
+  "base-2": {
+   "correct": 27,
+   "total": 40,
+   "em": 0.675,
+   "pred_sha": "8b09f8a7e4dc"
+  },
+  "base-3": {
+   "correct": 27,
+   "total": 40,
+   "em": 0.675,
+   "pred_sha": "8b09f8a7e4dc"
+  },
+  "adapter-1": {
+   "correct": 35,
+   "total": 40,
+   "em": 0.875,
+   "pred_sha": "97199d822401"
+  },
+  "adapter-2": {
+   "correct": 35,
+   "total": 40,
+   "em": 0.875,
+   "pred_sha": "97199d822401"
+  },
+  "adapter-3": {
+   "correct": 35,
+   "total": 40,
+   "em": 0.875,
+   "pred_sha": "97199d822401"
+  }
+ },
+ "note": "three runs per side; each side produces one identical prediction file (sha prefix shown)"
+}
