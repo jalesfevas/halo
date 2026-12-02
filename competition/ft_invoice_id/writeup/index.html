@@ -47,15 +47,27 @@ force a single <code>invoice_id</code>. Every assistant turn is bare JSON; no ro
 completion-only loss. The base weights, the Halo source and the benchmark kit are unmodified.</p>
 
 <h2>Results</h2>
-<p>Strict exact match over the frozen 8-item development set — all four fields, no repair of the model's text,
-greedy decoding, one run per side:</p>
+<p>Strict exact match, all four fields, no repair of the model's text, greedy decoding:</p>
 <table>
-  <tr><th></th><th>exact match</th></tr>
-  <tr><td>base <code>openai/gpt-oss-20b</code></td><td>6/8 = 0.750</td></tr>
-  <tr><td>+ adapter</td><td><strong>8/8 = 1.000</strong></td></tr>
+  <tr><th>set</th><th>base model</th><th>+ adapter</th></tr>
+  <tr><td>development, 8 items (used while training)</td><td>6/8 = 0.750</td><td><strong>8/8 = 1.000</strong></td></tr>
+  <tr><td><strong>held out, 40 items</strong> (never trained on)</td><td>27/40 = 0.675</td><td><strong>35/40 = 0.875</strong></td></tr>
 </table>
-<p>The three items that moved: the fenced answer became bare JSON, the two-candidate answer now names only the
-target, and the ambiguous case now abstains. The five items that were already right stayed right.</p>
+<p>The 8-item set is the tuning set, so its 1.000 is not evidence of anything except that the adapter fits what it was
+shown. The held-out set is the number that matters: <strong>+0.200 exact match on 40 unseen invoices</strong>, with new
+invoice numbers, new stories and a different mix of amounts.</p>
+
+<h2>Where the held-out failures are</h2>
+<p>On the base model, 12 of the 13 failures were fenced Markdown (<code>invalid</code>) and one was a wrong number.
+The adapter cuts that to 5 failures of two kinds:</p>
+<ul>
+  <li><strong>4 abstention misses</strong> (<code>eval-05/19/23/40</code>): it counted the payment it could attribute and
+    returned a balance, ignoring the second transfer whose reference cannot prove ownership. The rule generalises to
+    phrasings close to the training rows, not to every phrasing of ambiguity.</li>
+  <li><strong>1 formatting regression</strong> (<code>eval-09</code>): a correct answer wrapped in a fence anyway.</li>
+</ul>
+<p>So the adapter reliably teaches the output format and the single-invoice rule; the abstention rule is the weakest
+learned behaviour and the honest target for a next iteration.</p>
 
 <h2>Reproduce</h2>
 <pre>bash competition/ft_invoice_id/train_lora.sh     # 1× B200, ~4 min (13 GB download dominates)
@@ -65,10 +77,11 @@ python competition/ft_invoice_id/evaluate.py --gold competition/ft_invoice_id/de
 <p>Training and scoring are separate on purpose: the scorer never sees a repaired answer.</p>
 
 <h2>What it does not do</h2>
-<p>The dev set is 8 items and the training set 37, both synthetic and written by me, so 8/8 is a dev score on a
-narrow hand-built distribution — not evidence of general invoice understanding. Rupiah only, one invoice per
-prompt, no refunds, no multi-currency, no PDF parsing. Expert weights are frozen; only attention adapts. Training
-is not bit-reproducible: two runs of this config produced different adapter bytes and the same 8/8.</p>
+<p>Both sets are synthetic and written by me, so 0.875 on 40 held-out items is evidence of generalisation across
+<em>my</em> generator's distribution, not of real-world invoice understanding. The 11 held-out abstention cases show
+the weak spot: 7 are right, 4 are wrong. Rupiah only, one invoice per prompt, no refunds, no multi-currency, no PDF
+parsing. Expert weights are frozen; only attention adapts. Training is not bit-reproducible: two runs of this config
+produced different adapter bytes.</p>
 
 <h2>Platforms used</h2>
 <p><strong>Modal</strong>: every GPU job — the SFT run (1× B200), the adapter evaluation, and earlier the optimization

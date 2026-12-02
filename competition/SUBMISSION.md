@@ -18,14 +18,20 @@ The base model gets two things wrong on this task. It sometimes wraps the answer
 
 ## Result
 
-Exact match over the frozen 8-item development set, all four JSON fields required, no repair of the model's text:
+Exact match, all four JSON fields required, no repair of the model's text:
 
-- base model, no adapter: **6/8 = 0.750**
-- base model + adapter: **8/8 = 1.000**
+- **held-out set, 40 unseen invoices** — the number that measures generalisation:
+  - base model, no adapter: **27/40 = 0.675**
+  - base model + adapter: **35/40 = 0.875**
+- development set, 8 items — the set I tuned against, reported for completeness and **not** as evidence of generalisation:
+  - base model, no adapter: 6/8 = 0.750
+  - base model + adapter: 8/8 = 1.000
+
+The 8-item score is a tuning score: those eight prompts were in front of me while I chose the data and the step count, so 8/8 says the adapter fits what it was shown. The 40-item set was written after training finished, uses invoice numbers in a separate `INV-EV-*` range, and shares no prompt text or invoice id with the training rows. On it the adapter gains **+0.200** exact match.
 
 Conditions: `openai/gpt-oss-20b` at revision `6cee5e81`, MXFP4 dequantized to bfloat16, greedy decoding, reasoning effort low, at most 1,024 new tokens, Harmony template fetched at that revision with the system date frozen to 2026-12-02. One B200, 48 optimizer steps, final training loss 0.674.
 
-Per item, base → adapter: `dev-05` was an `invalid` fenced answer and is now bare JSON; `dev-06` named two candidate invoices and now names only the target; `dev-07` computed a balance where the evidence is ambiguous and now abstains. The other five were already correct and stayed correct.
+Per item on the tuning set, base → adapter: `dev-05` was an `invalid` fenced answer and is now bare JSON; `dev-06` named two candidate invoices and now names only the target; `dev-07` computed a balance where the evidence is ambiguous and now abstains. The other five were already correct and stayed correct. On the held-out set the pattern inverts: the base model's 13 failures were 12 fenced answers and 1 wrong number, while the adapter's 5 are 4 abstention misses (`eval-05/19/23/40`, counting the payment it can attribute and returning a balance) and 1 formatting regression (`eval-09`).
 
 ## How to reproduce
 
@@ -33,7 +39,7 @@ Per item, base → adapter: `dev-05` was an `invalid` fenced answer and is now b
 bash competition/ft_invoice_id/train_lora.sh
 ```
 
-One B200, about four minutes (the 13 GB checkpoint download dominates; the 48 steps take ~30 s). The adapter lands in `checkpoints/ft-invoice-lora`. Generation and scoring are separate so the scorer never sees repaired output: `baseline_modal.py --submit` generates on Modal, `evaluate.py --gold dev.gold.jsonl --pred predictions.jsonl` scores on CPU.
+One B200, about four minutes (the 13 GB checkpoint download dominates; the 48 steps take ~30 s). The adapter lands in `checkpoints/ft-invoice-lora`. Generation and scoring are separate so the scorer never sees repaired output: `baseline_modal.py --submit` generates on Modal, `evaluate.py --gold dev.gold.jsonl --pred predictions.jsonl` scores on CPU. The 40-item set is scored the same way after splitting `eval_new.jsonl` into its `id, prompt` and `id, answer` fields; `build_eval_new.py` regenerates the file and `test_eval_new.py` proves it shares no prompt or invoice id with the training rows.
 
 ## What it builds on
 
@@ -41,7 +47,7 @@ Nothing. The ledger, prompts, training rows and scorer were written for this sub
 
 ## Limits
 
-The development set has 8 items and the training set 37, both synthetic and authored by me, so 8/8 is a dev score on a small hand-built distribution, not evidence of general invoice understanding. One greedy run per side, not three seeds. Training is not bit-reproducible: two runs of the same config produced different adapter bytes and the same 8/8 score, so a judge's rerun could in principle land on a different single-item outcome. The task is narrow: rupiah only, one invoice per prompt, no refunds, no multi-currency, no PDF parsing. Expert weights are frozen; only attention projections adapt. The adapter is published at https://huggingface.co/jalesfeva/gpt-oss-20b-invoice-id-lora and this writeup at https://huggingface.co/spaces/jalesfeva/invoice-reconciliation.
+Both the 37 training rows and the 40 held-out rows are synthetic and authored by me, so 0.875 measures generalisation across this generator's distribution, not real-world invoice understanding. The held-out abstention cases are the weak spot: 7 of 11 are right. One greedy run per side, not three seeds. Training is not bit-reproducible: two runs of the same config produced different adapter bytes and the same 8/8 score, so a judge's rerun could in principle land on a different single-item outcome. The task is narrow: rupiah only, one invoice per prompt, no refunds, no multi-currency, no PDF parsing. Expert weights are frozen; only attention projections adapt. The adapter is published at https://huggingface.co/jalesfeva/gpt-oss-20b-invoice-id-lora and this writeup at https://huggingface.co/spaces/jalesfeva/invoice-reconciliation.
 
 ## Acknowledgment
 

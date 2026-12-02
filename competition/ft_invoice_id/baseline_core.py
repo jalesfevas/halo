@@ -14,9 +14,9 @@ MAX_NEW=1024
 
 def sha(b):return hashlib.sha256(b).hexdigest()
 
-def read_inputs(path):
+def read_inputs(path, expected=INPUT_SHA):
     data=Path(path).read_bytes()
-    if sha(data)!=INPUT_SHA: raise ValueError('Unexpected input hash; refuse changed prompts or gold file')
+    if expected is not None and sha(data)!=expected: raise ValueError('Unexpected input hash; refuse changed prompts or gold file')
     rows=[json.loads(line) for line in data.splitlines()]
     if any(set(r)!={'id','prompt'} or not isinstance(r['prompt'],str) or not r['prompt'].strip() for r in rows) or len({r['id'] for r in rows})!=len(rows) or not rows: raise ValueError('Invalid input rows')
     return rows
@@ -44,18 +44,18 @@ def parse_final(ids,tokenizer):
     if any(t in reserved for t in body):return '', 'unexpected_control_token'
     return tokenizer.decode(body,skip_special_tokens=False,clean_up_tokenization_spaces=False), 'final'
 
-def generate_remote(inputs, dest, commit, adapter=None):
+def generate_remote(inputs, dest, commit, adapter=None, expected_sha=INPUT_SHA):
     import modal
     if modal.is_local():raise RuntimeError('Remote Modal worker required: no local inference path')
     from datetime import datetime,timezone
     import torch, transformers
     from transformers import AutoModelForCausalLM,AutoTokenizer,Mxfp4Config,set_seed
-    dest=Path(dest); rows=read_inputs(inputs);dest.mkdir(parents=True,exist_ok=False)
+    dest=Path(dest); rows=read_inputs(inputs,expected_sha);dest.mkdir(parents=True,exist_ok=False)
     if not torch.cuda.is_available() or torch.cuda.device_count()!=1:raise RuntimeError('Exactly one Modal GPU required')
     tok=AutoTokenizer.from_pretrained(MODEL,revision=REV,trust_remote_code=False)
     from huggingface_hub import hf_hub_download
     template=freeze_date(Path(hf_hub_download(MODEL,'chat_template.jinja',revision=REV)).read_bytes().decode('utf-8')); set_seed(SEED)
-    meta: dict = dict(model=MODEL,revision=REV,image=IMAGE,input_sha256=INPUT_SHA,template_sha256=TEMPLATE_SHA,effective_template_sha256=sha(template.encode()),fixed_prompt_date=DATE,decoding='greedy',reasoning_effort='low',seed=SEED,max_new_tokens=MAX_NEW,attention='eager',weights='MXFP4 dequantized to bfloat16',torch=str(torch.__version__),transformers=transformers.__version__,gpu=torch.cuda.get_device_name(0),items=len(rows),state='loading',started_at=datetime.now(timezone.utc).isoformat())
+    meta: dict = dict(model=MODEL,revision=REV,image=IMAGE,input_sha256=expected_sha,template_sha256=TEMPLATE_SHA,effective_template_sha256=sha(template.encode()),fixed_prompt_date=DATE,decoding='greedy',reasoning_effort='low',seed=SEED,max_new_tokens=MAX_NEW,attention='eager',weights='MXFP4 dequantized to bfloat16',torch=str(torch.__version__),transformers=transformers.__version__,gpu=torch.cuda.get_device_name(0),items=len(rows),state='loading',started_at=datetime.now(timezone.utc).isoformat())
     def status():
         p=dest/'run.json'; t=p.with_suffix('.tmp');t.write_text(json.dumps(meta,indent=2));t.replace(p);commit()
     status()
