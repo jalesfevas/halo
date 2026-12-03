@@ -53,6 +53,12 @@ apart. The generators are in the fork, `competition/ft_invoice_id/`: `build_trai
 `build_eval_abstain_hard.py`, plus `build_dev.py` for the tuning set. Running them reproduces these files byte for
 byte.
 
+## Agent trajectories
+
+`trajectories/hermes-ft-gpt-oss.jsonl.gz` (1.6 MB gzipped, 3,150 messages) is the transcript of the two Hermes
+sessions that built this submission. Credential values are replaced with `[REDACTED:*]` before export; the commands,
+the numbers and the mistakes stay as they happened.
+
 ## Limits
 
 Synthetic and narrow: rupiah only, one invoice per prompt, no multi-currency, no PDF parsing. Scores measured on these
