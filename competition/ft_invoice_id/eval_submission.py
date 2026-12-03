@@ -1,0 +1,95 @@
+"""Score the base model and the trained adapter on the 40 held-out items, in one command.
+
+Runs on the judge's node: one GPU, the public Halo image, no Modal SDK, no installs, no token. The base model is
+`openai/gpt-oss-20b` at the pinned revision; the adapter is the public `jalesfeva/gpt-oss-20b-invoice-id-lora`.
+Generation is greedy with the same template, date and parse path that produced 0.675 / 0.875, and the scorer is
+`evaluate.py` itself, so the numbers cannot drift from the reported ones.
+
+    python competition/ft_invoice_id/eval_submission.py --model both
+"""
+import argparse
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import torch
+from huggingface_hub import hf_hub_download, snapshot_download
+from transformers import AutoModelForCausalLM, AutoTokenizer, Mxfp4Config, set_seed
+
+from baseline_core import DATE, MAX_NEW, MODEL, REV, SEED, TEMPLATE_SHA, freeze_date, parse_final, sha
+
+HERE = Path(__file__).resolve().parent
+EVAL = HERE / 'eval_new.jsonl'
+ADAPTER_REPO = 'jalesfeva/gpt-oss-20b-invoice-id-lora'
+EVAL_SHA = 'b684fa429f9540de4cd0a66623d662b7615bdedeb892252f4e0a32b08c64d785'
+
+
+def rows_of(path: Path) -> list[dict]:
+    data = path.read_bytes()
+    rows = [json.loads(line) for line in data.splitlines()]
+    if any(set(r) != {'id', 'prompt', 'answer'} for r in rows):
+        raise SystemExit(f'{path}: expected id, prompt, answer on every row')
+    return rows
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description='Score the base model and the adapter on the held-out set.')
+    ap.add_argument('--model', choices=('base', 'adapter', 'both'), default='both')
+    ap.add_argument('--seed', type=int, default=SEED, help='sampling seed; greedy decoding ignores it, kept for parity')
+    ap.add_argument('--eval', type=Path, default=EVAL)
+    args = ap.parse_args()
+
+    actual = sha(args.eval.read_bytes())
+    if actual != EVAL_SHA:
+        raise SystemExit(f'{args.eval}: unexpected held-out file (sha {actual}); refusing to score a changed set')
+    rows = rows_of(args.eval)
+    tmp = Path(tempfile.mkdtemp(prefix='halo-eval-'))
+    gold = tmp / 'gold.jsonl'
+    gold.write_text(''.join(json.dumps({'id': r['id'], 'answer': r['answer']}, ensure_ascii=False) + '\n' for r in rows))
+    prompts = tmp / 'inputs.jsonl'
+    prompts.write_text(''.join(json.dumps({'id': r['id'], 'prompt': r['prompt']}, ensure_ascii=False) + '\n' for r in rows))
+
+    set_seed(args.seed)
+    tok = AutoTokenizer.from_pretrained(MODEL, revision=REV, trust_remote_code=False)
+    template = freeze_date(Path(hf_hub_download(MODEL, 'chat_template.jinja', revision=REV)).read_bytes().decode('utf-8'))
+    model = AutoModelForCausalLM.from_pretrained(
+        MODEL, revision=REV, trust_remote_code=False, dtype=torch.bfloat16, device_map={'': 0},
+        quantization_config=Mxfp4Config(dequantize=True), attn_implementation='eager')
+    model.eval()
+    if any(p.device.type != 'cuda' for p in model.parameters()):
+        raise SystemExit('CPU/offload fallback forbidden: one GPU must hold the whole model')
+
+    def score(tag: str) -> dict:
+        pred = tmp / f'{tag}.predictions.jsonl'
+        with torch.inference_mode(), pred.open('w', encoding='utf-8') as fh:
+            for r in rows:
+                text = tok.apply_chat_template([{'role': 'user', 'content': r['prompt']}], chat_template=template,
+                                               reasoning_effort='low', tokenize=False, add_generation_prompt=True)
+                if not text.endswith('<|start|>assistant'):
+                    raise SystemExit('unexpected generation prefix')
+                enc = tok(text, add_special_tokens=False, return_tensors='pt').to('cuda:0')
+                out = model.generate(**enc, do_sample=False, num_beams=1, max_new_tokens=MAX_NEW, use_cache=True)
+                answer, _ = parse_final(out[0, enc['input_ids'].shape[1]:].tolist(), tok)
+                fh.write(json.dumps({'id': r['id'], 'output': answer}, ensure_ascii=False) + '\n')
+                fh.flush()
+        result = json.loads(subprocess.check_output(
+            [sys.executable, str(HERE / 'evaluate.py'), '--gold', str(gold), '--pred', str(pred)], text=True))
+        return {'model': tag, 'correct': result['correct'], 'total': result['total'],
+                'exact_match': result['exact_match'], 'predictions': str(pred)}
+
+    out = {}
+    if args.model in ('base', 'both'):
+        out['base'] = score('base')
+    if args.model in ('adapter', 'both'):
+        from peft import PeftModel
+        path = snapshot_download(ADAPTER_REPO)
+        model = PeftModel.from_pretrained(model, path)
+        model.eval()
+        out['adapter'] = score('adapter')
+    print(json.dumps(out, indent=1))
+
+
+if __name__ == '__main__':
+    main()
