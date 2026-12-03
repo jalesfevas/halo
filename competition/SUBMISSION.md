@@ -37,7 +37,7 @@ A 25-item set where every gold is `tidak_cukup_bukti`, each harder than the held
 bash competition/ft_invoice_id/train_lora.sh
 ```
 
-One B200, about four minutes (the 13 GB download dominates). The adapter lands outside the checkout, in `/tmp/halo-ft-invoice-lora`. Scoring is one command: `python competition/ft_invoice_id/eval_submission.py --model both` loads the base model, scores it, applies the public adapter, and scores again — 27/40 and 35/40 in 5.7 minutes on one B200, with `evaluate.py` doing the scoring so the reported numbers cannot drift. `build_eval_new.py` regenerates the held-out file and `test_eval_new.py` proves it shares no prompt or invoice id with the training rows.
+One B200, about four minutes (the 13 GB download dominates). The adapter lands outside the checkout, in `/tmp/halo-ft-invoice-lora`. Scoring is one command: `python competition/ft_invoice_id/eval_submission.py --model both` scores the base model and the adapter on the held-out set — 27/40 and 35/40 in 5.7 minutes on one B200 — and `evaluate.py` does the scoring, so the numbers cannot drift. `build_eval_new.py` regenerates the set and `test_eval_new.py` proves no overlap with the training rows.
 
 ## What it builds on
 
