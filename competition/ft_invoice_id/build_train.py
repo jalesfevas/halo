@@ -23,7 +23,7 @@ CASES = [
  ('tr-14','INV-TR-14',2_400_000,[800000],False,'Tagihan INV-TR-14 Rp2.400.000. T19 sukses Rp800.000 ref INV-TR-14; T20 Rp1.600.000 ref INV-TR-14 masih tertunda di bank.'),
  ('tr-15','INV-TR-15',550000,[],True,'Target INV-TR-15 Rp550.000. T21 Rp550.000 berhasil masuk dengan berita “bayar nota kemarin”, tanpa nomor invoice; pelanggan punya tiga tagihan terbuka senilai sama.'),
  ('tr-16','INV-TR-16',1750000,[750000,1000000],False,'INV-TR-16 Rp1.750.000. T22 Rp750.000 dan T23 Rp1.000.000 sukses, keduanya untuk INV-TR-16.'),
- ('tr-17','INV-TR-17',240000,[240000,240000],False,'INV-TR-17 Rp240.000. T24 dan T25 sama-sama Rp240.000 untuk INV-TR-17; T25 berstatus gagal dan tidak mengurangi tagihan.'),
+ ('tr-17','INV-TR-17',240000,[240000],False,'INV-TR-17 Rp240.000. T24 dan T25 sama-sama Rp240.000 untuk INV-TR-17; T25 berstatus gagal dan tidak mengurangi tagihan.'),
  ('tr-18','INV-TR-18',30000,[],False,'Nota INV-TR-18 Rp30.000; tidak ada mutasi yang menyebut INV-TR-18.'),
  ('tr-19','INV-TR-19',1_234_567,[1_200_000],False,'INV-TR-19 Rp1.234.567. T26 sukses Rp1.200.000 ref INV-TR-19; T27 sukses Rp34.567 ref INV-TR-190.'),
  ('tr-20','INV-TR-20',700000,[350000],True,'INV-TR-20 Rp700.000. T28 Rp350.000 sukses ref INV-TR-20. T29 Rp350.000 sukses tanpa referensi dari pelanggan yang sama, yang juga punya INV-TR-200.'),
