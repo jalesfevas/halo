@@ -14,10 +14,12 @@ class TrainData(unittest.TestCase):
         self.dev_prompts=set(load(HERE/'dev.inputs.jsonl','prompt').values())
 
     def test_size_and_abstention_mix(self):
-        self.assertGreaterEqual(len(self.rows),20);self.assertLessEqual(len(self.rows),50)
+        # 57 rows since the hard abstain cases were added; keep the set small enough for 48-72 steps.
+        self.assertGreaterEqual(len(self.rows),20);self.assertLessEqual(len(self.rows),60)
         answers=[json.loads(r['prompt'][1]['content']) for r in self.rows]
         abstain=sum(a['status']=='tidak_cukup_bukti' for a in answers)
         self.assertGreaterEqual(abstain,5);self.assertGreaterEqual(len(answers)-abstain,15)
+        self.assertGreaterEqual(abstain/len(answers),0.25)
 
     def test_no_dev_overlap(self):
         dev_invoices={v['invoice_id'] for v in load(HERE/'dev.gold.jsonl','answer').values()}

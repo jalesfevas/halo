@@ -46,11 +46,35 @@ CASES = [
  ('tr-35','INV-TR-35',1_100_000,[100000,200000],True,'INV-TR-35 Rp1.100.000. T53 Rp100.000 dan T54 Rp200.000 sukses ref INV-TR-35. T55 Rp800.000 sukses tanpa referensi dari pelanggan yang sama yang masih punya INV-TR-350.'),
  ('tr-36','INV-TR-36',260000,[60000],True,'Target INV-TR-36 Rp260.000. T56 sukses Rp60.000 ref INV-TR-36. T57 Rp200.000 sukses dengan berita “sisa kemarin”, tanpa nomor invoice; pelanggan punya dua tagihan terbuka.'),
  ('tr-37','INV-TR-37',3_000_000,[1_000_000],True,'INV-TR-37 Rp3.000.000. T58 sukses Rp1.000.000 ref INV-TR-37. T59 Rp2.000.000 sukses tanpa referensi dari pengirim bernama sama dengan dua pelanggan lain yang juga punya tagihan Rp2.000.000.'),
+ # tr-38..57: hard cases the first adapter missed — refunds, reversals, duplicate ids, look-alike refs, fees.
+ ('tr-38','INV-TR-38',500000,[],False,'INV-TR-38 Rp500.000. T60 sukses Rp500.000 ref INV-TR-38; T61 keluar Rp500.000 sebagai pengembalian dana untuk transaksi T60, sehingga tidak ada pembayaran yang tersisa.'),
+ ('tr-39','INV-TR-39',750000,[],True,'INV-TR-39 Rp750.000. Dua baris mutasi memakai ID transaksi T62 yang sama, masing-masing Rp750.000 ref INV-TR-39; tidak bisa dipastikan apakah itu satu transaksi tercatat dua kali atau dua pembayaran.'),
+ ('tr-40','INV-TR-40',1_200_000,[1_200_000],False,'INV-TR-40 Rp1.200.000. T64 sukses Rp1.200.000 ref INV-TR-40; T65 keluar Rp50.000 adalah biaya administrasi bank, bukan pembayaran tagihan.'),
+ ('tr-41','INV-TR-41',300000,[],False,'Target INV-TR-41 Rp300.000. T66 sukses Rp300.000 ref INV-TR-410; INV-TR-410 sudah ditutup dan bukan tagihan target.'),
+ ('tr-42','INV-TR-42',890000,[],True,'INV-TR-42 Rp890.000. T67 masuk Rp890.000 ref INV-TR-42, lalu T68 reversal keluar Rp890.000 dengan referensi yang sama; tidak jelas pembayaran batal atau dana dikembalikan.'),
+ ('tr-43','INV-TR-43',450000,[450000],False,'INV-TR-43 Rp450.000. T69 sukses Rp450.000 ref INV-TR-43; T70 sukses Rp450.000 ref INV-TR-430 yang sudah ditutup.'),
+ ('tr-44','INV-TR-44',2_000_000,[],True,'INV-TR-44 Rp2.000.000. T71 masuk Rp2.000.000 tanpa nomor invoice; dua tagihan terbuka bernilai sama, INV-TR-44 dan INV-TR-440, dan pengirim tidak menjawab.'),
+ ('tr-45','INV-TR-45',600000,[600000],False,'INV-TR-45 Rp600.000. T72 sukses Rp600.000 ref INV-TR-45; T73 Rp600.000 ref INV-TR-45 gagal di bank.'),
+ ('tr-46','INV-TR-46',1_250_000,[],False,'Target INV-TR-46 Rp1.250.000. T74 sukses Rp1.250.000 ref INV-TR-460, tagihan lain yang sudah ditutup; tidak ada pembayaran untuk target.'),
+ ('tr-47','INV-TR-47',175000,[100000],True,'INV-TR-47 Rp175.000. T75 sukses Rp100.000 ref INV-TR-47. T76 Rp75.000 sukses tanpa referensi dari pelanggan yang sama, yang juga punya INV-TR-470.'),
+ ('tr-48','INV-TR-48',320000,[],True,'Tagihan INV-TR-48 Rp320.000. Setoran tunai Rp320.000 tercatat tanpa slip dan tanpa nomor invoice; pelanggan punya dua tagihan terbuka Rp320.000.'),
+ ('tr-49','INV-TR-49',2_400_000,[2_400_000],False,'INV-TR-49 Rp2.400.000. T77 sukses Rp2.400.000 ref INV-TR-49; T78 Rp2.400.000 ref INV-TR-490 ditolak bank.'),
+ ('tr-50','INV-TR-50',980000,[500000],False,'INV-TR-50 Rp980.000. T79 sukses Rp500.000 ref INV-TR-50; T80 sukses Rp480.000 ref INV-TR-500 yang sudah ditutup.'),
+ ('tr-51','INV-TR-51',700000,[],True,'INV-TR-51 Rp700.000. T81 sukses Rp700.000 ref INV-TR-51 lalu dikembalikan penuh lewat T82; setelah itu T83 masuk Rp700.000 tanpa referensi dan tidak jelas untuk tagihan mana.'),
+ ('tr-52','INV-TR-52',150000,[200000],False,'INV-TR-52 Rp150.000. Satu transfer T84 sukses Rp200.000 ref INV-TR-52.'),
+ ('tr-53','INV-TR-53',330000,[],True,'INV-TR-53 Rp330.000. Dua transfer Rp165.000 masuk tanpa referensi; ada dua tagihan terbuka Rp330.000 dan pengirim tidak menjawab.'),
+ ('tr-54','INV-TR-54',510000,[510000],False,'INV-TR-54 Rp510.000. Mutasi T85 dan salinannya tercatat dua kali dengan ID transaksi yang sama, Rp510.000 ref INV-TR-54; yang dihitung sekali.'),
+ ('tr-55','INV-TR-55',80000,[],True,'Tagihan INV-TR-55 Rp80.000. T86 masuk Rp80.000 dari pengirim tidak dikenal tanpa referensi; dua pelanggan punya tagihan Rp80.000.'),
+ ('tr-56','INV-TR-56',2_750_000,[2_750_000],False,'INV-TR-56 Rp2.750.000. T87 sukses Rp2.750.000 ref INV-TR-56; T88 Rp275.000 ref INV-TR-560 yang sudah ditutup.'),
+ ('tr-57','INV-TR-57',410000,[],True,'INV-TR-57 Rp410.000. T89 masuk Rp410.000 dengan berita “INV-TR-57 / INV-TR-570”; INV-TR-570 masih terbuka dan nominalnya sama, jadi pemilik dana tidak dapat dipastikan.'),
 ]
 
-def build():
+BASE = CASES[:37]  # the rows the submitted adapter was trained on; tr-38..57 are the hard-rows experiment
+
+
+def build(hard: bool = False):
     rows = []
-    for key, inv, total, parts, ambiguous, note in CASES:
+    for key, inv, total, parts, ambiguous, note in (CASES if hard else BASE):
         paid = sum(parts); residual = total - paid
         status = 'tidak_cukup_bukti' if ambiguous else ('lunas' if residual == 0 else 'lebih' if residual < 0 else 'kurang')
         answer = {'invoice_id': inv, 'terbayar_rp': None if ambiguous else paid, 'sisa_rp': None if ambiguous else residual, 'status': status}
@@ -58,6 +82,9 @@ def build():
     return rows
 
 if __name__ == '__main__':
-    data = build()
-    (ROOT/'train.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in data), encoding='utf-8')
-    print(json.dumps({'rows': len(data), 'abstain': sum(1 for r in data if '"tidak_cukup_bukti"' in r['prompt'][1]['content']), 'max_answer_chars': max(len(r['prompt'][1]['content']) for r in data)}))
+    import sys
+    hard = '--hard' in sys.argv
+    data = build(hard)
+    name = 'train_hard57.jsonl' if hard else 'train.jsonl'
+    (ROOT/name).write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in data), encoding='utf-8')
+    print(json.dumps({'file': name, 'rows': len(data), 'abstain': sum(1 for r in data if '"tidak_cukup_bukti"' in r['prompt'][1]['content']), 'max_answer_chars': max(len(r['prompt'][1]['content']) for r in data)}))

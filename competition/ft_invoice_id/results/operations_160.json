@@ -1,0 +1,24 @@
+{
+ "source_run": "predictions/pred160/run.json (565.3 s, one B200, both sides, 160 items)",
+ "seconds_per_output_gross": 1.77,
+ "seconds_per_output_net_of_load": 1.64,
+ "seconds_per_1000_invoices_one_side": 1642.0,
+ "gpu_minutes_per_1000_invoices": 27.4,
+ "review_queue_share": {
+  "abstain_items": 48,
+  "share": 0.3,
+  "adapter_abstains_correctly": 31,
+  "human_reviews_every_abstain_row_by_policy": true
+ },
+ "auto_post_accuracy": {
+  "items": 112,
+  "correct": 107,
+  "rate": 0.9554,
+  "policy": "auto-post only when status != tidak_cukup_bukti; a human reviews every abstain row"
+ },
+ "base_auto_post_accuracy": {
+  "items": 112,
+  "correct": 94
+ },
+ "reading": "The adapter makes 95.5% of non-abstain rows safe to auto-post and routes 30% of the volume to a human, which is the operational shape of the claim; it is measured on synthetic rows and does not price a bookkeeper."
+}

@@ -57,6 +57,15 @@ Read plainly: this task is dominated by output-format compliance and one abstent
 
 **Ablation: the twelve abstention rows carry the result.** Retraining the same recipe on 25 rows — the 37-row set minus the 12 whose gold status is `tidak_cukup_bukti` — scores **98/160 = 0.6125** against 138/160 for the full set. Abstention collapses from 31/48 to 13/48, and format control goes with it (47 fenced answers instead of 1). Twelve rows out of thirty-seven carry forty of the 138 correct items.
 
+**Second writer, and what it costs the claim.** An independently written generator (`gen2`, 80 items, ids `FKT/2026/NNNN`, mutation wording `MASUK/KELUAR`, dotted amounts, `dd/mm/yyyy`) scores base **47/80 = 0.5875**, adapter **54/80 = 0.675**. The adapter keeps its format and arithmetic gains — all answerable rows perfect, 0 fenced answers — but its abstention collapses to **2/20**, exactly the base model's 2/20. The 31/48 abstention on the headline set is style-specific: it learned the shape of my note, not the rule. Two levers were tried against that:
+ 
+| attempt | result |
+|---|---|
+| 20 harder abstain rows (refunds, reversals, duplicate ids, closed look-alikes, fees), 57 rows total | validation 120/160, below the published adapter's 128, so per the pre-registration it was **not adopted and not scored on the headline set** |
+| operational framing on the 160 items | 1.6 s per output net of model load, ≈27 GPU-minutes per 1,000 invoices; 30% of rows route to a human (every `tidak_cukup_bukti`); 95.5% of the 112 auto-postable rows are correct against 84% for the base model |
+
+That is the honest boundary of this submission: the adapter is a format-and-abstention-shape fix that transfers only within the generator family it was trained on, and a three-example prompt on the base model still beats it on that family (151/160).
+
 **Few-shot probe.** A separate 40-item probe drawn from the same generator (not the 40-item held-out set) with three worked examples from the training rows in the prompt: base **34/40 = 0.85**, adapter **28/40 = 0.70**. Examples help the base model and hurt the adapter; the protocol is zero-shot.
 
 ## Stress test on hard abstain cases

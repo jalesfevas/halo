@@ -1,0 +1,63 @@
+{
+ "set": "gen2/eval_gen2.jsonl, 80 items, a second generator written independently (different ids FKT/2026/NNNN, different mutation wording, dotted amounts, dd/mm/yyyy)",
+ "base": {
+  "correct": 47,
+  "total": 80,
+  "exact_match": 0.5875,
+  "invalid_json": 15
+ },
+ "adapter": {
+  "correct": 54,
+  "total": 80,
+  "exact_match": 0.675,
+  "invalid_json": 0
+ },
+ "by_kind": {
+  "lunas1": {
+   "base": "8/10",
+   "adapter": "10/10"
+  },
+  "lunas_split": {
+   "base": "10/10",
+   "adapter": "10/10"
+  },
+  "lebih": {
+   "base": "6/10",
+   "adapter": "10/10"
+  },
+  "kurang": {
+   "base": "6/10",
+   "adapter": "10/10"
+  },
+  "dup_id": {
+   "base": "10/10",
+   "adapter": "9/10"
+  },
+  "lookalike_closed": {
+   "base": "5/10",
+   "adapter": "3/10"
+  },
+  "abst_unref": {
+   "base": "1/5",
+   "adapter": "1/5"
+  },
+  "abst_lookalike_open": {
+   "base": "0/5",
+   "adapter": "0/5"
+  },
+  "abst_refund": {
+   "base": "0/5",
+   "adapter": "0/5"
+  },
+  "abst_cash": {
+   "base": "1/5",
+   "adapter": "1/5"
+  }
+ },
+ "abstention": {
+  "base": 2,
+  "adapter": 2,
+  "of": 20
+ },
+ "reading": "On a generator it never saw, the adapter keeps its format and arithmetic gains (all answerable rows perfect) but loses abstention entirely: 2 of 20, the same as the base model. The 31/48 abstention on the headline set is style-specific, not a general rule."
+}
