@@ -149,8 +149,16 @@ def build(seed: int = SEED, count: int = COUNT) -> list[dict]:
 
 
 if __name__ == '__main__':
-    data = build()
-    out = ROOT / 'eval_large.jsonl'
+    import argparse
+
+    ap = argparse.ArgumentParser(description='Generate the seeded held-out set.')
+    ap.add_argument('--seed', type=int, default=SEED, help='generator seed; the default reproduces eval_large.jsonl')
+    ap.add_argument('--count', type=int, default=COUNT)
+    ap.add_argument('--out', type=Path, default=ROOT / 'eval_large.jsonl',
+                    help='a different path writes a fresh set without touching the published one')
+    args = ap.parse_args()
+    data = build(seed=args.seed, count=args.count)
+    out = args.out
     out.write_text(''.join(json.dumps({k: r[k] for k in ('id', 'prompt', 'answer')}, ensure_ascii=False) + '\n'
                            for r in data), encoding='utf-8')
     by_status, by_kind = {}, {}

@@ -39,7 +39,7 @@ bash competition/ft_invoice_id/train_lora.sh
 python competition/ft_invoice_id/eval_submission.py --model both
 ```
 
-One B200: ~4 minutes training (13 GB download dominates), ~11 for both sides on 160 items. The adapter lands outside the checkout, in `/tmp/halo-ft-invoice-lora`; the eval loads the base model, scores it, applies the public adapter, scores again, and calls `evaluate.py`, so the numbers cannot drift. `build_eval_large.py` regenerates the headline set and `test_eval_large.py` proves it is disjoint from every other set; `build_eval_fewshot.py` builds the probe.
+One B200: ~4 minutes training (13 GB download dominates), ~11 for both sides on 160 items. The adapter lands outside the checkout, in `/tmp/halo-ft-invoice-lora`; the eval loads the base model, scores it, applies the public adapter, scores again, and calls `evaluate.py`, so the numbers cannot drift. `build_eval_large.py --seed N` regenerates the headline set or a fresh one; `test_eval_large.py` proves disjointness; `build_eval_fewshot.py` builds the probe.
 
 ## What it builds on
 
