@@ -56,16 +56,20 @@ Strict exact match, all four fields, no repair of the model's text, greedy decod
 
 | set | base model | + this adapter |
 |---|---|---|
-| **held out, 40 unseen invoices** | 27/40 = 0.675 | **35/40 = 0.875** |
+| **held out, 160 unseen invoices** | 108/160 = 0.675 | **138/160 = 0.8625** |
+| first held-out set, 40 items | 27/40 = 0.675 | 35/40 = 0.875 |
 | development, 8 items (the tuning set) | 6/8 = 0.750 | 8/8 = 1.000 |
 | stress test, 25 hard abstain-only cases | 6/25 = 0.240 | **19/25 = 0.760** |
+| few-shot probe, same 40 questions, 3 examples | 34/40 = 0.850 | 28/40 = 0.700 |
 
 **Data.** Training and evaluation files:
 https://huggingface.co/datasets/jalesfeva/halo-invoice-reconciliation-data
 
-The 40-item set was written after training finished and shares no prompt text or invoice id with the training rows,
-so 0.875 is the generalisation number; the 8-item pair is reported because it is the set the step count was chosen
-against, not as evidence. The stress set is abstain-only, so it measures recall: five answerable controls with
+The 160-item set was generated after training from `build_eval_large.py` at seed 20261205 and shares no prompt,
+invoice id or transaction id with any other set; 0.8625 is the generalisation number, and both sides score
+identically under seeds 42, 43 and 44. The 8-item pair is reported because it is the set the step count was chosen
+against, not as evidence; the few-shot row is a probe that shows the adapter is prompt-sensitive, and the served
+protocol is zero-shot. The stress set is abstain-only, so it measures recall: five answerable controls with
 near-identical wording run in the same batch and the adapter answers 5/5, so its abstention is selective rather than
 blanket. On that stress set every adapter failure is an abstention miss — no fenced answer, wrong amount or wrong
 `invoice_id` — concentrated where an extra transfer cannot be accounted for (refund, duplicate transaction id, bank

@@ -21,9 +21,13 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, Mxfp4Config, set_s
 from baseline_core import DATE, MAX_NEW, MODEL, REV, SEED, TEMPLATE_SHA, freeze_date, parse_final, sha
 
 HERE = Path(__file__).resolve().parent
-EVAL = HERE / 'eval_new.jsonl'
+EVAL = HERE / 'eval_large.jsonl'
 ADAPTER_REPO = 'jalesfeva/gpt-oss-20b-invoice-id-lora'
-EVAL_SHA = 'b684fa429f9540de4cd0a66623d662b7615bdedeb892252f4e0a32b08c64d785'
+EVAL_SHAS = {
+    'eval_large.jsonl': '7e6d16f9d63a6f2c2635e093871fd6e10f930b1fe93b2f0f13bc10f5c893218b',
+    'eval_new.jsonl': 'b684fa429f9540de4cd0a66623d662b7615bdedeb892252f4e0a32b08c64d785',
+    'eval_fewshot.jsonl': 'c48e307791b62e00dd69b79f670fa54ffe326858256a6de62b192bd14444fd66',
+}
 
 
 def rows_of(path: Path) -> list[dict]:
@@ -42,7 +46,8 @@ def main() -> None:
     args = ap.parse_args()
 
     actual = sha(args.eval.read_bytes())
-    if actual != EVAL_SHA:
+    expected = EVAL_SHAS.get(args.eval.name)
+    if expected is None or actual != expected:
         raise SystemExit(f'{args.eval}: unexpected held-out file (sha {actual}); refusing to score a changed set')
     rows = rows_of(args.eval)
     tmp = Path(tempfile.mkdtemp(prefix='halo-eval-'))
