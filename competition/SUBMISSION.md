@@ -71,7 +71,7 @@ python competition/ft_invoice_id/eval_submission.py --model both
 python competition/ft_invoice_id/eval_submission.py --model adapter --adapter-path /path/to/adapter   # score any local adapter
 ```
 
-One B200: ~4 minutes training (13 GB download dominates), ~11 for both sides. The adapter lands in `/tmp/halo-ft-invoice-lora`; the eval scores the base, applies the public adapter, scores again, and calls `evaluate.py`, so the numbers cannot drift. `build_eval_large.py --seed N` regenerates the headline set or a fresh one; `test_eval_large.py` proves disjointness; `build_eval_fewshot.py` builds the probe.
+One B200: ~4 minutes training (13 GB download dominates), ~11 for both sides. The adapter lands in `/tmp/halo-ft-invoice-lora`; the eval scores the base, applies the public adapter, scores again, and calls `evaluate.py`, so the numbers cannot drift. `--adapter-path` is validated before any model loads: a missing directory or a folder without `adapter_config.json` stops with a message naming the expected layout instead of falling through to the Hub. `build_eval_large.py --seed N` regenerates the headline set or a fresh one; `test_eval_large.py` proves disjointness; `build_eval_fewshot.py` builds the probe.
 
 ## What it builds on
 

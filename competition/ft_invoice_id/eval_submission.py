@@ -42,6 +42,22 @@ def rows_of(path: Path) -> list[dict]:
     return rows
 
 
+def adapter_dir_or_die(path: Path) -> Path:
+    """Fail with a clear message instead of letting peft fall through to the Hub."""
+    if not path.is_dir():
+        raise SystemExit(f'--adapter-path {path}: no such directory. Point it at the folder that holds '
+                         f'adapter_config.json and adapter_model.safetensors, or omit the flag to score the pinned '
+                         f'public adapter ({ADAPTER_REPO}@{ADAPTER_REV[:8]}).')
+    if not (path / 'adapter_config.json').is_file():
+        raise SystemExit(f'--adapter-path {path}: adapter_config.json is missing, so this is not a local adapter '
+                         f'directory. Point it at the checkpoint folder produced by train_lora.sh (for example '
+                         f'/tmp/halo-ft-invoice-lora/checkpoint-48), or omit the flag to score the pinned public '
+                         f'adapter ({ADAPTER_REPO}@{ADAPTER_REV[:8]}).')
+    if not any(path.glob('adapter_model.*')):
+        raise SystemExit(f'--adapter-path {path}: adapter_model.safetensors is missing next to adapter_config.json.')
+    return path
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description='Score the base model and the adapter on the held-out set.')
     ap.add_argument('--model', choices=('base', 'adapter', 'both'), default='both')
@@ -50,6 +66,8 @@ def main() -> None:
     ap.add_argument('--adapter-path', type=Path, default=None,
                     help='score this adapter directory instead of the pinned public adapter')
     args = ap.parse_args()
+    if args.adapter_path is not None:
+        args.adapter_path = adapter_dir_or_die(args.adapter_path)
 
     actual = sha(args.eval.read_bytes())
     expected = EVAL_SHAS.get(args.eval.name)
@@ -95,7 +113,7 @@ def main() -> None:
         out['base'] = score('base')
     if args.model in ('adapter', 'both'):
         from peft import PeftModel
-        path = args.adapter_path or snapshot_download(ADAPTER_REPO, revision=ADAPTER_REV)
+        path = str(args.adapter_path) if args.adapter_path else snapshot_download(ADAPTER_REPO, revision=ADAPTER_REV)
         model = PeftModel.from_pretrained(model, path)
         model.eval()
         out['adapter'] = score('adapter')
