@@ -1,9 +1,10 @@
-"""Score the base model and the trained adapter on the 40 held-out items, in one command.
+"""Score the base model and the trained adapter on the held-out set (160 items), in one command.
 
 Runs on the judge's node: one GPU, the public Halo image, no Modal SDK, no installs, no token. The base model is
-`openai/gpt-oss-20b` at the pinned revision; the adapter is the public `jalesfeva/gpt-oss-20b-invoice-id-lora`.
-Generation is greedy with the same template, date and parse path that produced 0.675 / 0.875, and the scorer is
-`evaluate.py` itself, so the numbers cannot drift from the reported ones.
+`openai/gpt-oss-20b` at the pinned revision; the adapter is the public `jalesfeva/gpt-oss-20b-invoice-id-lora`
+pinned to the revision recorded in ADAPTER_REV. Generation is greedy with the same template, date and parse path
+that produced 0.675 / 0.8625 on 160 items, and the scorer is `evaluate.py` itself, so the numbers cannot drift
+from the reported ones.
 
     python competition/ft_invoice_id/eval_submission.py --model both
 """
@@ -23,6 +24,7 @@ from baseline_core import DATE, MAX_NEW, MODEL, REV, SEED, TEMPLATE_SHA, freeze_
 HERE = Path(__file__).resolve().parent
 EVAL = HERE / 'eval_large.jsonl'
 ADAPTER_REPO = 'jalesfeva/gpt-oss-20b-invoice-id-lora'
+ADAPTER_REV = '3867a6d1944248c681306059b5b91e1aed2ea492'
 EVAL_SHAS = {
     'eval_large.jsonl': '7e6d16f9d63a6f2c2635e093871fd6e10f930b1fe93b2f0f13bc10f5c893218b',
     'eval_new.jsonl': 'b684fa429f9540de4cd0a66623d662b7615bdedeb892252f4e0a32b08c64d785',
@@ -89,7 +91,7 @@ def main() -> None:
         out['base'] = score('base')
     if args.model in ('adapter', 'both'):
         from peft import PeftModel
-        path = snapshot_download(ADAPTER_REPO)
+        path = snapshot_download(ADAPTER_REPO, revision=ADAPTER_REV)
         model = PeftModel.from_pretrained(model, path)
         model.eval()
         out['adapter'] = score('adapter')

@@ -11,6 +11,8 @@ update this file in the same commit as the manifest, and state no number here th
 - Best-use track: Modal
 - Team lead: @jalesfevas (solo)
 - Branch of the public fork that holds the final code: `ft-gpt-oss`
+- Code: https://github.com/jalesfevas/halo/tree/ft-gpt-oss
+- Post: https://x.com/jalesfevaz/status/2129036202439582040
 
 ## What changed and why
 
@@ -28,7 +30,7 @@ Conditions: `openai/gpt-oss-20b` at revision `6cee5e81`, MXFP4 dequantized to bf
 
 **Fresh-items check.** 160 items generated after training at seed 777 (sha256 da5e9cc5…), never used: base **80/160 = 0.500**, adapter **128/160 = 0.800**. Two reruns of the 160-item evaluation gave byte-identical predictions on both sides.
 
-**Few-shot probe.** The same 40 questions with three worked examples from the training rows in the prompt: base **34/40 = 0.85**, adapter **28/40 = 0.70**. Examples help the base model and hurt the adapter; the protocol is zero-shot.
+**Few-shot probe.** A separate 40-item probe drawn from the same generator (not the 40-item held-out set) with three worked examples from the training rows in the prompt: base **34/40 = 0.85**, adapter **28/40 = 0.70**. Examples help the base model and hurt the adapter; the protocol is zero-shot.
 
 ## Stress test on hard abstain cases
 
@@ -49,11 +51,11 @@ Nothing. The ledger, prompts, training rows and scorer are original; no third-pa
 
 ## Platforms used
 
-**Modal**: every GPU job — the SFT run (1× B200), every evaluation pass (1× B200), and the optimization track's benchmarks (2× B200). No local GPU was used at any point.
+**Modal**: every GPU job — the SFT run (1× B200, 5 minutes), every evaluation pass (1× B200, 11 minutes for both sides on 160 items; 5.7 minutes on the 40-item set), and the optimization track's benchmarks (2× B200). No local GPU was used at any point.
 
 ## Limits
 
-All sets are synthetic, so 0.8625 measures generalisation across this generator's distribution, not real-world invoice understanding. The held-out abstention cases are the weak spot; the adapter is also prompt-sensitive, dropping to 28/40 with examples in the prompt. Training is not bit-reproducible: a rerun of the reproduce command trained a different adapter that scores 34/40 = 0.850 on the first 40-item set. The task is narrow: rupiah only, one invoice per prompt, no refunds, no multi-currency, no PDF parsing. Expert weights are frozen; only attention adapts. Adapter: https://huggingface.co/jalesfeva/gpt-oss-20b-invoice-id-lora — writeup: https://huggingface.co/spaces/jalesfeva/invoice-reconciliation.
+All sets are synthetic, so 0.8625 measures generalisation across this generator's distribution, not real-world invoice understanding. The held-out abstention cases are the weak spot; the adapter is also prompt-sensitive, dropping to 28/40 with examples in the prompt. Training is not bit-reproducible: a rerun of the reproduce command trained a different adapter that scores 34/40 = 0.850 on the first 40-item set. The task is narrow: rupiah only, one invoice per prompt, no multi-currency, no PDF parsing; refunds and reversals appear only as ambiguity cases. Expert weights are frozen; only attention adapts. Adapter: https://huggingface.co/jalesfeva/gpt-oss-20b-invoice-id-lora — writeup: https://huggingface.co/spaces/jalesfeva/invoice-reconciliation.
 
 ## Acknowledgment
 

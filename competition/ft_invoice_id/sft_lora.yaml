@@ -1,4 +1,4 @@
-# LoRA SFT on the invoice-reconciliation pilot set: 28 curated rows, bare-JSON answers and the
+# LoRA SFT on the invoice-reconciliation training set: 37 curated rows, bare-JSON answers and the
 # abstention rule. Base model unmodified; the adapter is what learns the behaviour.
 model_name_or_path: openai/gpt-oss-20b
 model_revision: 6cee5e81ee83917806bbde320786a8fb61efebee

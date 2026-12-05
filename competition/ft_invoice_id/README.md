@@ -24,9 +24,9 @@ Format prediksi: satu baris per ID, dengan `output` berisi **teks final mentah**
 
 Skor `exact_match` adalah fraksi jawaban yang cocok pada keempat field setelah parsing; urutan kunci dan spasi diabaikan. Selisih satu rupiah, tipe angka yang salah, Markdown, field ekstra atau respons hilang bernilai 0 untuk contoh itu. ID duplikat/asing membatalkan berkas prediksi sehingga tidak ada hasil salah pasang. Jangan memperbaiki JSON keluaran model sebelum dinilai.
 
-Set ini hanya untuk pengembangan, bukan data training atau uji final. Untuk eksperimen berikutnya, buat split train/test dari keluarga templat dan skenario terpisah; cegah salinan atau parafrasa transaksi yang sama menyeberang split. Belum ada inferensi atau fine-tuning pada pilot ini.
+Set ini hanya untuk pengembangan, bukan data training atau uji final. Untuk eksperimen berikutnya, buat split train/test dari keluarga templat dan skenario terpisah; cegah salinan atau parafrasa transaksi yang sama menyeberang split. Setelah pilot ini, SFT-LoRA dijalankan (bagian berikut) dan dievaluasi pada set held-out 160 item.
 
-## Baseline inferensi (disiapkan, belum dijalankan)
+## Baseline inferensi (protokol awal)
 
 `python3 baseline_modal.py --plan` hanya memeriksa input dan menampilkan protokol; tidak butuh SDK, jaringan, bobot, atau GPU. `python3 -m unittest -v test_evaluate test_baseline` menguji evaluator, parser kanal final, dan pemblokiran job saat benchmark masih aktif.
 
@@ -38,8 +38,8 @@ Simpan receipt di luar repo. Pada sukses, cek `<run_id>/run.json` (`state: compl
 
 ## SFT-LoRA (dijalankan)
 
-`train.jsonl` berisi 28 percakapan hasil `build_train.py`, dengan ID invoice `INV-TR-*` yang tidak dipakai dev set. Enam contoh menguji absen (`tidak_cukup_bukti`, dua nominal `null`); seluruh jawaban berupa JSON murni tanpa pagar kode. `test_train.py` menjaga tidak ada prompt atau ID yang sama dengan dev, memastikan setiap jawaban lolos validator, dan memastikan saldo konsisten.
+`train.jsonl` berisi 37 percakapan hasil `build_train.py`, dengan ID invoice `INV-TR-*` yang tidak dipakai dev set. Dua belas contoh menguji absen (`tidak_cukup_bukti`, dua nominal `null`); seluruh jawaban berupa JSON murni tanpa pagar kode. `test_train.py` menjaga tidak ada prompt atau ID yang sama dengan dev, memastikan setiap jawaban lolos validator, dan memastikan saldo konsisten.
 
-`sft_lora.yaml` melatih adapter pada `q_proj/k_proj/v_proj/o_proj` (r=32, alpha=64), 42 langkah, LR 1e-4 konstan, `max_length` 1.024, `train_on_completions_only`. Base model tidak diubah; hanya adapter yang belajar. Checkout yang dipakai adalah `base_commit` dari manifest, jadi hasilnya bukan efek patch optimasi. Jalankan di Modal dengan `PYTHONPATH` menunjuk checkout, karena image membawa Halo 1.3.0 di `/workspace` yang tidak cocok dengan skrip checkout ini.
+`sft_lora.yaml` melatih adapter pada `q_proj/k_proj/v_proj/o_proj` (r=32, alpha=64), 48 langkah, LR 5e-5 konstan, `max_length` 1.024, `train_on_completions_only`. Base model tidak diubah; hanya adapter yang belajar. Checkout yang dipakai adalah `base_commit` dari manifest, jadi hasilnya bukan efek patch optimasi. Jalankan di Modal dengan `PYTHONPATH` menunjuk checkout, karena image membawa Halo 1.3.0 di `/workspace` yang tidak cocok dengan skrip checkout ini.
 
-Hasil terukur: loss latih akhir 0,8365; evaluasi delapan item dev memakai `baseline_core.generate_remote(adapter=...)` memberi **7/8 = 0,875**, naik dari 0,75. Satu-satunya kegagalan, `dev-06`, benar pada status dan kedua nominal tetapi menulis `invoice_id` sebagai `"INV-FIR-06, INV-FIR-60"`. Langkah berikut yang paling murah: tambah dua contoh absen yang menuntut tepat satu ID target, lalu latih ulang.
+Hasil terukur: loss latih akhir 0,674; evaluasi delapan item dev memakai `baseline_core.generate_remote(adapter=...)` memberi **8/8 = 1,000**, naik dari 0,75. Pada set held-out 160 item: base 108/160 = 0,675, adapter 138/160 = 0,8625; pada set held-out 40 item pertama: base 27/40, adapter 35/40. Angka lengkap dan berkas hasil ada di `results/`.
