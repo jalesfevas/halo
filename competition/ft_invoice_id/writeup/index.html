@@ -55,6 +55,7 @@ unmodified.</p>
   <tr><td>development, 8 items (used while training)</td><td>6/8 = 0.750</td><td><strong>8/8 = 1.000</strong></td></tr>
   <tr><td>first held-out set, 40 items (never trained on)</td><td>27/40 = 0.675</td><td>35/40 = 0.875</td></tr>
   <tr><td><strong>held out, 160 items</strong> (never trained on)</td><td>108/160 = 0.675</td><td><strong>138/160 = 0.8625</strong></td></tr>
+  <tr><td>fresh items, 160 (seed 777, never used)</td><td>80/160 = 0.500</td><td><strong>128/160 = 0.800</strong></td></tr>
   <tr><td>few-shot probe, same 40 questions, 3 examples</td><td>34/40 = 0.850</td><td>28/40 = 0.700</td></tr>
 </table>
 <p>The 8-item set is the tuning set, so its 1.000 is not evidence of anything except that the adapter fits what it was
@@ -63,6 +64,7 @@ shown. The 40-item set was the first held-out measurement. The headline is the 1
 new invoice numbers, new stories and a different mix of amounts, and the same 108/160 and 138/160 under seeds 42, 43
 and 44. A disjointness test proves no prompt, invoice id or transaction id is shared with any other set, and
 <code>build_eval_large.py --seed N</code> generates a fresh set of the same kind.</p>
+<p>The fresh set was generated after training with seed 777 and never touched: it is the closest estimate of what the judges will see. The adapter keeps a 0.30 lead but drops to 0.800. Two reruns of the 160-item evaluation produced byte-identical predictions on both sides.</p>
 <p>The few-shot row is a probe, not a result: three worked examples in the prompt raise the base model and lower the
 adapter, so the served protocol is zero-shot and the adapter is sensitive to prompt shape.</p>
 

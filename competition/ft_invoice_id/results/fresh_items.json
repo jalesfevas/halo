@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "base": {
+   "model": "base",
+   "correct": 80,
+   "total": 160,
+   "exact_match": 0.5,
+   "predictions": "/tmp/halo-eval-30xlgtao/base.predictions.jsonl"
+  },
+  "adapter": {
+   "model": "adapter",
+   "correct": 128,
+   "total": 160,
+   "exact_match": 0.8,
+   "predictions": "/tmp/halo-eval-30xlgtao/adapter.predictions.jsonl"
+  }
+ },
+ "predictions": {
+  "base": {
+   "sha256": "56c34eadd7a4cc5cf645500dda32d327dd82328007e697a5567494458c37ca8f",
+   "bytes": 22858
+  },
+  "adapter": {
+   "sha256": "59da0a75120cb2f9691b3199727766e710b4f18c966a633531c26c1f9acab9b9",
+   "bytes": 24753
+  }
+ },
+ "fresh_sha256": "da5e9cc52dd16bb9c7b49c59e0fe63853efb81bbc6d2465346942e2bd054e885",
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.24.1",
+  "peft": "0.22.0",
+  "cuda": "13.0",
+  "gpu": "NVIDIA B200"
+ }
+}

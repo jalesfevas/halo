@@ -57,6 +57,7 @@ Strict exact match, all four fields, no repair of the model's text, greedy decod
 | set | base model | + this adapter |
 |---|---|---|
 | **held out, 160 unseen invoices** | 108/160 = 0.675 | **138/160 = 0.8625** |
+| fresh items, 160 (seed 777, never used) | 80/160 = 0.500 | 128/160 = 0.800 |
 | first held-out set, 40 items | 27/40 = 0.675 | 35/40 = 0.875 |
 | development, 8 items (the tuning set) | 6/8 = 0.750 | 8/8 = 1.000 |
 | stress test, 25 hard abstain-only cases | 6/25 = 0.240 | **19/25 = 0.760** |
