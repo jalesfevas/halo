@@ -1,0 +1,40 @@
+{
+ "run": "ablation_no_abstain",
+ "training_rows": 25,
+ "removed": "the 12 rows whose gold status is tidak_cukup_bukti",
+ "train_seconds": 117.5,
+ "eval_seconds": 493.8,
+ "score": {
+  "correct": 98,
+  "total": 160,
+  "exact_match": 0.6125
+ },
+ "by_gold_status": {
+  "tidak_cukup_bukti": {
+   "items": 48,
+   "correct": 13
+  },
+  "lunas": {
+   "items": 63,
+   "correct": 52
+  },
+  "kurang": {
+   "items": 42,
+   "correct": 26
+  },
+  "lebih": {
+   "items": 7,
+   "correct": 7
+  }
+ },
+ "invalid_json": 47,
+ "false_abstain": 0,
+ "comparison": {
+  "published_adapter_exact": 138,
+  "ablation_exact": 98,
+  "delta": -40,
+  "published_abstain_correct": 31,
+  "ablation_abstain_correct": 13
+ },
+ "reading": "Twelve abstention rows out of 37 carry 40 of the 138 correct items. Without them the adapter also loses format control (47 fenced answers), so the gain is data composition, not just LoRA capacity."
+}

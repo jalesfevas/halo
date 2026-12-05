@@ -1,0 +1,41 @@
+{
+ "set": "eval_large.jsonl, 160 held-out items, strict exact match, no repair",
+ "rows": [
+  {
+   "baseline": "base model, three worked examples in the prompt",
+   "correct": 151,
+   "total": 160,
+   "exact_match": 0.94375,
+   "source": "modal volume publish/eval_base_fewshot3/run.json, 405.7 s"
+  },
+  {
+   "baseline": "base model, strict instruction (JSON only, no code fences)",
+   "correct": 143,
+   "total": 160,
+   "exact_match": 0.89375,
+   "source": "modal volume publish/eval_base_strict/run.json, 476.3 s"
+  },
+  {
+   "baseline": "base model, Markdown fences stripped after generation (diagnostic, not a serving path)",
+   "correct": 141,
+   "total": 160,
+   "exact_match": 0.88125,
+   "source": "results/gain_decomposition.json"
+  },
+  {
+   "baseline": "submitted adapter, zero-shot, strict parse",
+   "correct": 138,
+   "total": 160,
+   "exact_match": 0.8625,
+   "source": "results/large.json"
+  },
+  {
+   "baseline": "base model, zero-shot, strict parse",
+   "correct": 108,
+   "total": 160,
+   "exact_match": 0.675,
+   "source": "results/large.json"
+  }
+ ],
+ "reading": "Every prompt-level intervention beats the adapter on the same 160 items: the task is dominated by output-format compliance and one abstention rule, both reachable by prompting. The adapter is a working fix but not the best one, and this is stated in the writeup."
+}

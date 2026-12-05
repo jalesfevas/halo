@@ -22,25 +22,53 @@ The base model wraps answers in Markdown fences, and when a payment might belong
 
 Exact match, all four fields, no repair:
 
-- **held-out, 160 unseen invoices — headline:** base **108/160 = 0.675**, adapter **138/160 = 0.8625**. Both sides score identically under seeds 42, 43 and 44. Generated at seed 20261205 after training; `test_eval_large.py` proves disjointness.
+- **held-out, 160 unseen invoices — headline:** base **108/160 = 0.675**, adapter **138/160 = 0.8625**. Three repeated runs of the same command (seeds 42, 43 and 44) gave byte-identical predictions on both sides. Generated at seed 20261205 after training; `test_eval_large.py` proves disjointness.
 - first held-out set, 40 unseen invoices: base 27/40 = 0.675, adapter 35/40 = 0.875.
 - development set, 8 items (tuned against, not evidence of generalisation): base 6/8, adapter 8/8.
 
 Conditions: `openai/gpt-oss-20b` at revision `6cee5e81`, MXFP4 dequantized to bfloat16, greedy decoding, reasoning effort low, at most 1,024 new tokens, Harmony template fetched at that revision with the system date frozen to 2026-12-02. One B200, 48 optimizer steps, final training loss 0.674.
 
-**Fresh-items check.** 160 items generated after training at seed 777 (sha256 da5e9cc5…), never used: base **80/160 = 0.500**, adapter **128/160 = 0.800**. Two reruns of the 160-item evaluation gave byte-identical predictions on both sides.
+**Fresh-items check.** 160 items generated after training at seed 777 (sha256 da5e9cc5…), never used: base **80/160 = 0.500**, adapter **128/160 = 0.800**. Two reruns of the 160-item evaluation gave byte-identical predictions on both sides. The 160 fresh items and the predictions of every candidate are published in the dataset repo (`eval_fresh.jsonl`, `predictions/sweep/`).
+
+**What the gain is made of.** Removing only the Markdown fences from the base model's output — no other repair — lifts it from 108/160 to **141/160**, above the adapter's 138/160. On the 120 items where the base already emits parseable JSON it is correct on **108** against the adapter's **104**. The adapter therefore buys format compliance (40 fenced answers down to 1) and abstention (14/48 to 31/48 correct on `tidak_cukup_bukti`), not reconciliation accuracy: measured on the same items and the same parse path, its content answers are slightly worse.
+
+Failure table for the 160 items, by gold status:
+
+| gold status | items | base correct | adapter correct |
+|---|---|---|---|
+| `tidak_cukup_bukti` | 48 | 14 | 31 |
+| `lunas` | 63 | 54 | 63 |
+| `kurang` | 42 | 33 | 37 |
+| `lebih` | 7 | 7 | 7 |
+
+The adapter misses 17 abstentions and abstains on 5 answerable items; the base misses 34 and never over-abstains. A worked example of the rule, with English gloss: invoice `INV-2026-0142` for Rp 2.400.000, mutations include a transfer of Rp 2.400.000 whose reference reads `BYR INV-2026-0143` — the amount matches but the reference names a different invoice, so the answer is `tidak_cukup_bukti`, not `lunas`.
+
+**Prompting baselines that beat the adapter.** Same 160 items, same scorer, no training:
+
+| baseline | exact match |
+|---|---|
+| base model + three worked examples in the prompt | **151/160 = 0.94375** |
+| base model + "answer with one JSON object, no code fences" | **143/160 = 0.89375** |
+| base model, Markdown fences stripped after generation (diagnostic only) | 141/160 = 0.88125 |
+| submitted adapter, zero-shot, strict parse | 138/160 = 0.8625 |
+| base model, zero-shot, strict parse | 108/160 = 0.675 |
+
+Read plainly: this task is dominated by output-format compliance and one abstention rule, and both are reachable by prompting. The adapter is a working fix, but it is not the best one and it is not worth its cost against a three-example prompt. The fine-tune is submitted because the track asks for one, not because it wins on merit; raw runs are in `results/baselines_160.json`.
+
+**Ablation: the twelve abstention rows carry the result.** Retraining the same recipe on 25 rows — the 37-row set minus the 12 whose gold status is `tidak_cukup_bukti` — scores **98/160 = 0.6125** against 138/160 for the full set. Abstention collapses from 31/48 to 13/48, and format control goes with it (47 fenced answers instead of 1). Twelve rows out of thirty-seven carry forty of the 138 correct items.
 
 **Few-shot probe.** A separate 40-item probe drawn from the same generator (not the 40-item held-out set) with three worked examples from the training rows in the prompt: base **34/40 = 0.85**, adapter **28/40 = 0.70**. Examples help the base model and hurt the adapter; the protocol is zero-shot.
 
 ## Stress test on hard abstain cases
 
-A 25-item set where every gold answer is `tidak_cukup_bukti`: base **6/25 = 0.240**, adapter **19/25 = 0.760**. Five answerable controls run in the same batch: adapter **5/5**, base 4/5. Every adapter failure is an abstention miss — no format, nominal or `invoice_id` error.
+A 25-item set where every gold answer is `tidak_cukup_bukti`: base **6/25 = 0.240**, adapter **19/25 = 0.760**. Five answerable controls run in the same batch: adapter **5/5**, base 4/5. Every adapter failure is an abstention miss — no format, nominal or `invoice_id` error. Nine of the 25 items turn on an open look-alike reference (the amount matches but the reference names an invoice that is still open, e.g. target `INV-EVH-03` and a transfer referencing `INV-EVH-030`); this set reads those as ambiguous and expects abstention, while the headline set labels one such case `kurang`, because there the look-alike invoice is closed. The stress number is therefore convention-dependent: stated against the headline set's reading it would be lower. It is reported as a probe of selective abstention, not as a second headline.
 
 ## How to reproduce
 
 ```bash
 bash competition/ft_invoice_id/train_lora.sh
 python competition/ft_invoice_id/eval_submission.py --model both
+python competition/ft_invoice_id/eval_submission.py --model adapter --adapter-path /path/to/adapter   # score any local adapter
 ```
 
 One B200: ~4 minutes training (13 GB download dominates), ~11 for both sides. The adapter lands in `/tmp/halo-ft-invoice-lora`; the eval scores the base, applies the public adapter, scores again, and calls `evaluate.py`, so the numbers cannot drift. `build_eval_large.py --seed N` regenerates the headline set or a fresh one; `test_eval_large.py` proves disjointness; `build_eval_fewshot.py` builds the probe.

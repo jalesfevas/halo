@@ -1,0 +1,46 @@
+{
+ "base_exact": 108,
+ "adapter_exact": 138,
+ "base_fence_stripped": 141,
+ "adapter_fence_stripped": 138,
+ "items": 160,
+ "base_parseable_subset": {
+  "items": 120,
+  "base_correct": 108,
+  "adapter_correct": 104
+ },
+ "by_gold_status": {
+  "tidak_cukup_bukti": {
+   "items": 48,
+   "base_correct": 14,
+   "adapter_correct": 31
+  },
+  "lunas": {
+   "items": 63,
+   "base_correct": 54,
+   "adapter_correct": 63
+  },
+  "kurang": {
+   "items": 42,
+   "base_correct": 33,
+   "adapter_correct": 37
+  },
+  "lebih": {
+   "items": 7,
+   "base_correct": 7,
+   "adapter_correct": 7
+  }
+ },
+ "confusion": {
+  "base": {
+   "invalid_json": 40,
+   "abstain_missed": 34,
+   "false_abstain": 0
+  },
+  "adapter": {
+   "invalid_json": 1,
+   "abstain_missed": 17,
+   "false_abstain": 5
+  }
+ }
+}

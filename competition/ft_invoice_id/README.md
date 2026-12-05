@@ -43,3 +43,13 @@ Simpan receipt di luar repo. Pada sukses, cek `<run_id>/run.json` (`state: compl
 `sft_lora.yaml` melatih adapter pada `q_proj/k_proj/v_proj/o_proj` (r=32, alpha=64), 48 langkah, LR 5e-5 konstan, `max_length` 1.024, `train_on_completions_only`. Base model tidak diubah; hanya adapter yang belajar. Checkout yang dipakai adalah `base_commit` dari manifest, jadi hasilnya bukan efek patch optimasi. Jalankan di Modal dengan `PYTHONPATH` menunjuk checkout, karena image membawa Halo 1.3.0 di `/workspace` yang tidak cocok dengan skrip checkout ini.
 
 Hasil terukur: loss latih akhir 0,674; evaluasi delapan item dev memakai `baseline_core.generate_remote(adapter=...)` memberi **8/8 = 1,000**, naik dari 0,75. Pada set held-out 160 item: base 108/160 = 0,675, adapter 138/160 = 0,8625; pada set held-out 40 item pertama: base 27/40, adapter 35/40. Angka lengkap dan berkas hasil ada di `results/`.
+
+## Set tambahan dan opsi penilai
+
+`eval_fresh.jsonl` adalah 160 item seed 777 yang dibuat setelah latihan dan tidak pernah dipakai; skornya base 80/160, adapter 128/160. `eval_general.jsonl` adalah smoke test 40 item (instruksi, matematika, pengetahuan, JSON) dengan kunci di field `gold`; skornya tidak dihitung oleh `evaluate.py`. Keduanya hanya fixture evaluasi, dan sha `eval_fresh.jsonl` terdaftar di `EVAL_SHAS` sehingga `eval_submission.py` menolak set yang berubah.
+
+`eval_submission.py --adapter-path <dir>` menilai adapter lokal (dipakai untuk kandidat sweep) tanpa mengubah adapter publik yang dipin di `ADAPTER_REV`.
+
+## Komposisi gain
+
+Membuang hanya pagar Markdown dari keluaran base, tanpa perbaikan lain, menaikkannya dari 108/160 ke **141/160** — di atas adapter. Pada 120 item yang sudah berupa JSON valid, base benar 108 kali dan adapter 104. Jadi adapter memberi kepatuhan format (40 jawaban berpagar menjadi 1) dan abstain (14/48 ke 31/48 pada `tidak_cukup_bukti`), bukan akurasi rekonsiliasi. Rincian per status gold ada di `results/gain_decomposition.json`, dan analisis kegagalan set 160 di `results/failures_160.json`.

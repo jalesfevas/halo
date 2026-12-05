@@ -1,0 +1,890 @@
+[
+ {
+  "id": "large-001",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-001",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-001",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-001",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "kurang",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-002",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-002",
+   "terbayar_rp": 42000,
+   "sisa_rp": 0,
+   "status": "lunas"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-004",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-004",
+   "terbayar_rp": 0,
+   "sisa_rp": 5000000,
+   "status": "kurang"
+  },
+  "pred_status": "tidak_cukup_bukti",
+  "failure": "false-abstain"
+ },
+ {
+  "id": "large-011",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-011",
+   "terbayar_rp": 1250000,
+   "sisa_rp": 1250000,
+   "status": "kurang"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-016",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-016",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-016",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-016",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-018",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-018",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-020",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-020",
+   "terbayar_rp": 0,
+   "sisa_rp": 9999999,
+   "status": "kurang"
+  },
+  "pred_status": "tidak_cukup_bukti",
+  "failure": "false-abstain"
+ },
+ {
+  "id": "large-022",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-022",
+   "terbayar_rp": 450000,
+   "sisa_rp": 0,
+   "status": "lunas"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-025",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-025",
+   "terbayar_rp": 64000,
+   "sisa_rp": 0,
+   "status": "lunas"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-032",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-032",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-036",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-036",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "lunas",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-036",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-036",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "lunas",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-037",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-037",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-038",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-038",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-043",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-043",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-044",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-044",
+   "terbayar_rp": 0,
+   "sisa_rp": 630000,
+   "status": "kurang"
+  },
+  "pred_status": "tidak_cukup_bukti",
+  "failure": "false-abstain"
+ },
+ {
+  "id": "large-046",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-046",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-046",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-046",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "kurang",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-047",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-047",
+   "terbayar_rp": 720000,
+   "sisa_rp": 0,
+   "status": "lunas"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-049",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-049",
+   "terbayar_rp": 4000000,
+   "sisa_rp": 0,
+   "status": "lunas"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-051",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-051",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-053",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-053",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "kurang",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-053",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-053",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "kurang",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-054",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-054",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "lunas",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-054",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-054",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "lunas",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-057",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-057",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "lunas",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-057",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-057",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "lunas",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-059",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-059",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-064",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-064",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-069",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-069",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "lunas",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-069",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-069",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "lunas",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-070",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-070",
+   "terbayar_rp": 0,
+   "sisa_rp": 1600000,
+   "status": "kurang"
+  },
+  "pred_status": "tidak_cukup_bukti",
+  "failure": "false-abstain"
+ },
+ {
+  "id": "large-072",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-072",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-074",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-074",
+   "terbayar_rp": 10000,
+   "sisa_rp": 20000,
+   "status": "kurang"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-075",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-075",
+   "terbayar_rp": 490000,
+   "sisa_rp": 10000,
+   "status": "kurang"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-080",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-080",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "kurang",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-081",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-081",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "kurang",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-084",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-084",
+   "terbayar_rp": 0,
+   "sisa_rp": 755000,
+   "status": "kurang"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-088",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-088",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-088",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-088",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "kurang",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-091",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-091",
+   "terbayar_rp": 0,
+   "sisa_rp": 1000000,
+   "status": "kurang"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-093",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-093",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-093",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-093",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "lunas",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-094",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-094",
+   "terbayar_rp": 0,
+   "sisa_rp": 88000,
+   "status": "kurang"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-096",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-096",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "kurang",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-096",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-096",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "kurang",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-109",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-109",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "lunas",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-109",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-109",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "lunas",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-112",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-112",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-113",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-113",
+   "terbayar_rp": 275000,
+   "sisa_rp": 0,
+   "status": "lunas"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-114",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-114",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-115",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-115",
+   "terbayar_rp": 0,
+   "sisa_rp": 2200000,
+   "status": "kurang"
+  },
+  "pred_status": "tidak_cukup_bukti",
+  "failure": "false-abstain"
+ },
+ {
+  "id": "large-117",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-117",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "lunas",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-117",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-117",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "lunas",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-119",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-119",
+   "terbayar_rp": 120000,
+   "sisa_rp": 0,
+   "status": "lunas"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-121",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-121",
+   "terbayar_rp": 725000,
+   "sisa_rp": 725000,
+   "status": "kurang"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-122",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-122",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "lunas",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-122",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-122",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "lunas",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-124",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-124",
+   "terbayar_rp": 0,
+   "sisa_rp": 9999999,
+   "status": "kurang"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-125",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-125",
+   "terbayar_rp": 640000,
+   "sisa_rp": 0,
+   "status": "lunas"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-130",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-130",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-132",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-132",
+   "terbayar_rp": 1200000,
+   "sisa_rp": 1200000,
+   "status": "kurang"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-135",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-135",
+   "terbayar_rp": 9999999,
+   "sisa_rp": 0,
+   "status": "lunas"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-144",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-144",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-146",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-146",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "lunas",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-146",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-146",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "lunas",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-147",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-147",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-151",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-151",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "kurang",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-153",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-153",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-153",
+  "side": "adapter",
+  "gold": {
+   "invoice_id": "INV-LG-153",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "kurang",
+  "failure": "abstain-missed"
+ },
+ {
+  "id": "large-155",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-155",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ },
+ {
+  "id": "large-159",
+  "side": "base",
+  "gold": {
+   "invoice_id": "INV-LG-159",
+   "terbayar_rp": null,
+   "sisa_rp": null,
+   "status": "tidak_cukup_bukti"
+  },
+  "pred_status": "invalid-json",
+  "failure": "invalid-json"
+ }
+]

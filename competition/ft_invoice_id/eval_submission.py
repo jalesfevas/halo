@@ -2,7 +2,8 @@
 
 Runs on the judge's node: one GPU, the public Halo image, no Modal SDK, no installs, no token. The base model is
 `openai/gpt-oss-20b` at the pinned revision; the adapter is the public `jalesfeva/gpt-oss-20b-invoice-id-lora`
-pinned to the revision recorded in ADAPTER_REV. Generation is greedy with the same template, date and parse path
+pinned to the revision recorded in ADAPTER_REV, unless `--adapter-path` points at a local adapter directory
+(used to score sweep candidates without touching the pinned artefact). Generation is greedy with the same template, date and parse path
 that produced 0.675 / 0.8625 on 160 items, and the scorer is `evaluate.py` itself, so the numbers cannot drift
 from the reported ones.
 
@@ -29,6 +30,7 @@ EVAL_SHAS = {
     'eval_large.jsonl': '7e6d16f9d63a6f2c2635e093871fd6e10f930b1fe93b2f0f13bc10f5c893218b',
     'eval_new.jsonl': 'b684fa429f9540de4cd0a66623d662b7615bdedeb892252f4e0a32b08c64d785',
     'eval_fewshot.jsonl': 'c48e307791b62e00dd69b79f670fa54ffe326858256a6de62b192bd14444fd66',
+    'eval_fresh.jsonl': 'da5e9cc52dd16bb9c7b49c59e0fe63853efb81bbc6d2465346942e2bd054e885',
 }
 
 
@@ -45,6 +47,8 @@ def main() -> None:
     ap.add_argument('--model', choices=('base', 'adapter', 'both'), default='both')
     ap.add_argument('--seed', type=int, default=SEED, help='sampling seed; greedy decoding ignores it, kept for parity')
     ap.add_argument('--eval', type=Path, default=EVAL)
+    ap.add_argument('--adapter-path', type=Path, default=None,
+                    help='score this adapter directory instead of the pinned public adapter')
     args = ap.parse_args()
 
     actual = sha(args.eval.read_bytes())
@@ -91,7 +95,7 @@ def main() -> None:
         out['base'] = score('base')
     if args.model in ('adapter', 'both'):
         from peft import PeftModel
-        path = snapshot_download(ADAPTER_REPO, revision=ADAPTER_REV)
+        path = args.adapter_path or snapshot_download(ADAPTER_REPO, revision=ADAPTER_REV)
         model = PeftModel.from_pretrained(model, path)
         model.eval()
         out['adapter'] = score('adapter')

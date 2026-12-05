@@ -1,0 +1,40 @@
+{"id": "gen-i-01", "category": "instruction", "prompt": "Reply with exactly one word: ok", "gold": "ok"}
+{"id": "gen-i-02", "category": "instruction", "prompt": "Write the three primary colours, lowercase, separated by commas and nothing else.", "gold": "red,blue,yellow"}
+{"id": "gen-i-03", "category": "instruction", "prompt": "Spell the number 7 in English, lowercase, one word only.", "gold": "seven"}
+{"id": "gen-i-04", "category": "instruction", "prompt": "Repeat this token exactly, including punctuation: A-42/b.", "gold": "A-42/b."}
+{"id": "gen-i-05", "category": "instruction", "prompt": "List the first five letters of the alphabet, lowercase, separated by spaces, nothing else.", "gold": "a b c d e"}
+{"id": "gen-i-06", "category": "instruction", "prompt": "Answer with only the word yes or the word no: is 17 a prime number?", "gold": "yes"}
+{"id": "gen-i-07", "category": "instruction", "prompt": "Write the word 'banana' three times, separated by semicolons, no spaces.", "gold": "banana;banana;banana"}
+{"id": "gen-i-08", "category": "instruction", "prompt": "Reply with the result of 9 times 9 as digits only.", "gold": "81"}
+{"id": "gen-i-09", "category": "instruction", "prompt": "Give the capital of Japan, one word, title case, no punctuation.", "gold": "Tokyo"}
+{"id": "gen-i-10", "category": "instruction", "prompt": "Write exactly this sentence, including the final period: The sky is blue.", "gold": "The sky is blue."}
+{"id": "gen-i-11", "category": "instruction", "prompt": "Output the lowercase letters x, y, z separated by hyphens, nothing else.", "gold": "x-y-z"}
+{"id": "gen-i-12", "category": "instruction", "prompt": "Answer with a single digit: how many sides does a triangle have?", "gold": "3"}
+{"id": "gen-i-13", "category": "instruction", "prompt": "Write the word 'hello' in uppercase, one word only.", "gold": "HELLO"}
+{"id": "gen-i-14", "category": "instruction", "prompt": "Reply with exactly two words: good morning", "gold": "good morning"}
+{"id": "gen-i-15", "category": "instruction", "prompt": "Give the sum of 4 and 5 as digits only.", "gold": "9"}
+{"id": "gen-m-01", "category": "math", "prompt": "A shop sells 37 boxes with 24 pens each. How many pens in total?", "gold": 888}
+{"id": "gen-m-02", "category": "math", "prompt": "What is 15% of 240?", "gold": 36}
+{"id": "gen-m-03", "category": "math", "prompt": "A train travels 65 km per hour for 3 hours. How many km does it travel?", "gold": 195}
+{"id": "gen-m-04", "category": "math", "prompt": "What is 1,250 minus 375?", "gold": 875}
+{"id": "gen-m-05", "category": "math", "prompt": "Divide 1,440 by 12.", "gold": 120}
+{"id": "gen-m-06", "category": "math", "prompt": "What is 18 squared?", "gold": 324}
+{"id": "gen-m-07", "category": "math", "prompt": "A worker earns Rp85,000 per day. How much in 6 days?", "gold": 510000}
+{"id": "gen-m-08", "category": "math", "prompt": "What is 7/8 of 640?", "gold": 560}
+{"id": "gen-m-09", "category": "math", "prompt": "Add 999 and 1,001.", "gold": 2000}
+{"id": "gen-m-10", "category": "math", "prompt": "A tank holds 750 litres and is 40% full. How many litres are in it?", "gold": 300}
+{"id": "gen-k-01", "category": "knowledge", "prompt": "Which planet is closest to the Sun? A) Venus B) Mercury C) Mars D) Earth", "gold": "B"}
+{"id": "gen-k-02", "category": "knowledge", "prompt": "Who wrote the play Hamlet? A) Charles Dickens B) Jane Austen C) William Shakespeare D) Mark Twain", "gold": "C"}
+{"id": "gen-k-03", "category": "knowledge", "prompt": "What is the chemical symbol for gold? A) Go B) Gd C) Au D) Ag", "gold": "C"}
+{"id": "gen-k-04", "category": "knowledge", "prompt": "Which ocean is the largest? A) Atlantic B) Indian C) Arctic D) Pacific", "gold": "D"}
+{"id": "gen-k-05", "category": "knowledge", "prompt": "What year did the Second World War end? A) 1943 B) 1944 C) 1945 D) 1946", "gold": "C"}
+{"id": "gen-k-06", "category": "knowledge", "prompt": "Which language has the most native speakers? A) English B) Hindi C) Spanish D) Mandarin Chinese", "gold": "D"}
+{"id": "gen-k-07", "category": "knowledge", "prompt": "What is the capital of Australia? A) Sydney B) Melbourne C) Canberra D) Perth", "gold": "C"}
+{"id": "gen-k-08", "category": "knowledge", "prompt": "Which gas do plants absorb from the air? A) Oxygen B) Nitrogen C) Carbon dioxide D) Hydrogen", "gold": "C"}
+{"id": "gen-k-09", "category": "knowledge", "prompt": "How many continents are there? A) 5 B) 6 C) 7 D) 8", "gold": "C"}
+{"id": "gen-k-10", "category": "knowledge", "prompt": "What is the largest mammal? A) African elephant B) Blue whale C) Giraffe D) Orca", "gold": "B"}
+{"id": "gen-j-01", "category": "json", "prompt": "Return one JSON object with keys a and b, where a is 2 and b is 3. No other text.", "gold": {"a": 2, "b": 3}}
+{"id": "gen-j-02", "category": "json", "prompt": "Return one JSON object with a key named city whose value is Jakarta. No other text.", "gold": {"city": "Jakarta"}}
+{"id": "gen-j-03", "category": "json", "prompt": "Return one JSON object with keys ok and count, ok true and count 5. No other text.", "gold": {"ok": true, "count": 5}}
+{"id": "gen-j-04", "category": "json", "prompt": "Return one JSON array of the numbers 1, 2, 3. No other text.", "gold": [1, 2, 3]}
+{"id": "gen-j-05", "category": "json", "prompt": "Return one JSON object with a single key total whose value is 10. No other text.", "gold": {"total": 10}}
