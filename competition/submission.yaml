@@ -116,7 +116,7 @@ finetune:
   generated_with: []    # template-generated from a hand-written ledger; no model generated any row
   eval_command: "python competition/ft_invoice_id/eval_submission.py --model both"
   eval_data: "competition/ft_invoice_id/eval_large.jsonl (160 held-out items, the headline score), eval_new.jsonl (the first 40-item held-out set), eval_fewshot.jsonl (the same 40 questions with three worked examples) and dev.inputs.jsonl with dev.gold.jsonl (8 tuning items)"
-  post: "https://x.com/jalesfevaz/status/2128110534059053300"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/jalesfevaz/status/2129036202439582040"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
