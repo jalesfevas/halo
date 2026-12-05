@@ -67,12 +67,13 @@ class AbstainHard(unittest.TestCase):
         path = HERE/'eval_abstain_controls.jsonl'
         self.assertTrue(path.is_file(), 'the controls file the writeup cites must be committed')
         published = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
-        built = [r for r in self.ctrl]
+        built = [{k: v for k, v in r.items() if k != 'kind'} for r in self.ctrl]
         self.assertEqual(published, built)
         self.assertEqual(len(published), 5)
         self.assertEqual({row['id'] for row in published}, {'c-01', 'c-02', 'c-03', 'c-04', 'c-05'})
+        kinds = json.loads((HERE/'eval_abstain_controls_kinds.json').read_text())
         for row in published:
-            self.assertEqual(row['kind'], 'control')
+            self.assertEqual(kinds[row['id']], 'control')
             self.assertNotEqual(row['answer']['status'], 'tidak_cukup_bukti')
 
 if __name__ == '__main__':

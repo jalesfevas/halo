@@ -67,9 +67,16 @@ if __name__ == '__main__':
     data = build()
     hard = [r for r in data if r['kind'] == 'abstain']
     ctrl = [r for r in data if r['kind'] == 'control']
-    (ROOT/'eval_abstain_hard.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in hard), encoding='utf-8')
+
+    def dump(rows, name):
+        # The scored file keeps only id/prompt/answer: the harness rejects extra keys on purpose.
+        body = [{k: v for k, v in r.items() if k != 'kind'} for r in rows]
+        (ROOT/name).write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in body), encoding='utf-8')
+        (ROOT/name.replace('.jsonl', '_kinds.json')).write_text(
+            json.dumps({r['id']: r['kind'] for r in rows}, indent=1) + '\n', encoding='utf-8')
+
+    dump(hard, 'eval_abstain_hard.jsonl')
     # The five answerable controls are published beside the hard set: they are what makes "5/5 controls" checkable, and
     # they run in the same batch, so a reader needs both files to reproduce the stress-test numbers.
-    (ROOT/'eval_abstain_controls.jsonl').write_text(
-        ''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in ctrl), encoding='utf-8')
+    dump(ctrl, 'eval_abstain_controls.jsonl')
     print(json.dumps({'hard_rows': len(hard), 'controls': len(ctrl), 'ids': [r['id'] for r in hard][:3] + ['...']}))

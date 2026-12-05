@@ -59,5 +59,9 @@
   "adapter": 2,
   "of": 20
  },
- "reading": "On a generator it never saw, the adapter keeps its format and arithmetic gains (all answerable rows perfect) but loses abstention entirely: 2 of 20, the same as the base model. The 31/48 abstention on the headline set is style-specific, not a general rule."
+ "reading": "On a generator it never saw, the adapter keeps its arithmetic (lunas/kurang/lebih 40/40, one duplicate-id row missed, 3 of 10 closed look-alikes) and emits no fenced answer, but abstention collapses to 2/20, the same as the base. With fences stripped the base scores 60/80 here, so the adapter does not beat a repaired base even on this set.",
+ "base_fence_stripped": {
+  "correct": 60,
+  "total": 80
+ }
 }

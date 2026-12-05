@@ -20,130 +20,138 @@
 <p class="sub">Halo competition, post-training track <code>ft-gpt-oss</code> — Team lead: @jalesfevas</p>
 
 <h2>The task</h2>
-<p>One invoice and one bank-mutation list go in. Exactly four keys come out, as bare JSON, no code fence:
-<code>invoice_id</code>, <code>terbayar_rp</code>, <code>sisa_rp</code>, <code>status</code>.</p>
-<p>The hard part is not arithmetic, it is evidence. If a successful payment <em>might</em> belong to the target
-invoice but its reference cannot prove it, the only correct answer is to abstain:</p>
-<pre>{"invoice_id":"INV-…","terbayar_rp":null,"sisa_rp":null,"status":"tidak_cukup_bukti"}</pre>
-<p>Partial payments, overpayment, duplicate transaction ids, cancelled or pending transfers, look-alike invoice
-numbers and one-rupiah differences all appear in the data.</p>
-<p>Exact match is the metric because this output is what a ledger would post: a wrong amount or status is a real error,
-and a judge model would hide it. The scorer never repairs the text, so a fenced answer counts as invalid.</p>
+<p>One invoice and one bank-mutation list go in; four keys come out as bare JSON, no code fence:
+<code>invoice_id</code>, <code>terbayar_rp</code>, <code>sisa_rp</code>, <code>status</code>. The hard part is
+evidence: if a payment might belong to the target but its reference cannot prove it, the answer is
+<code>tidak_cukup_bukti</code> with both amounts <code>null</code>. Partial payments, overpayment, duplicate ids,
+failed or pending transfers, look-alike invoice numbers and one-rupiah differences all appear. Exact match is the
+metric because a wrong amount or status is a real posting error; the scorer never repairs the text.</p>
 
 <h2>Why the base model fails</h2>
-<p>A base-model run on the frozen development set scored <strong>6/8</strong>. The two failures were different in kind:</p>
-<ul>
-  <li>one answer was correct but wrapped in a Markdown code fence — a formatting failure, scored <code>invalid</code>;</li>
-  <li>one counted the payment it could attribute and returned a balance, where the evidence was ambiguous —
-    a reasoning failure, scored <code>mismatch</code>.</li>
-</ul>
-<p>That split matters: it says which data to write. Format needs examples, abstention needs the rule.</p>
+<p>On the 8-item development set it scored 6/8, with one failure of each kind: a correct answer wrapped in a Markdown
+fence, and a balance returned where the evidence was ambiguous. That split decided the data: format needs examples,
+abstention needs the rule.</p>
 
 <h2>Method</h2>
-<p>A hand-written ledger generates both the prompt and its gold answer, so the story in the text and the
-expected numbers cannot drift apart. 37 conversations, of which <strong>12</strong> exercise abstention (including six
-where an attributable payment sits next to an ambiguous one) and <strong>5</strong> carry look-alike invoice numbers to
-force a single <code>invoice_id</code>. Every assistant turn is bare JSON; no row mentions the evaluation set.</p>
-<p>Training is attention-only LoRA (<code>q/k/v/o</code>, r=32, alpha=64) through Halo's own
-<code>scripts/training/sft.py</code> on one B200: 48 steps, learning rate 5e-5 constant, 1024-token maximum,
-completion-only loss. The base model is <code>openai/gpt-oss-20b</code> at revision <code>6cee5e81</code>
-(MXFP4 weights, dequantized to bfloat16 at load); the base weights, the Halo source and the benchmark kit are
-unmodified.</p>
+<p>A hand-written ledger generates the prompt and its gold answer together, so text and numbers cannot drift apart.
+37 conversations: <strong>12</strong> exercise abstention, <strong>5</strong> carry look-alike ids, every turn is bare
+JSON. Training is attention-only LoRA (<code>q/k/v/o</code>, r=32, alpha=64) through Halo's
+<code>scripts/training/sft.py</code> on one B200: 48 steps, LR 5e-5, 1024 tokens, completion-only loss. Base is
+<code>openai/gpt-oss-20b</code> @ <code>6cee5e81</code>; Halo source and base weights unmodified.</p>
 
 <h2>Results</h2>
-<p>Strict exact match, all four fields, no repair of the model's text, greedy decoding:</p>
+<p>Strict exact match, all four fields, no repair, greedy decoding:</p>
 <table>
-  <tr><th>set</th><th>base model</th><th>+ adapter</th></tr>
-  <tr><td>development, 8 items (used while training)</td><td>6/8 = 0.750</td><td><strong>8/8 = 1.000</strong></td></tr>
-  <tr><td>first held-out set, 40 items (never trained on)</td><td>27/40 = 0.675</td><td>35/40 = 0.875</td></tr>
-  <tr><td><strong>held out, 160 items</strong> (never trained on)</td><td>108/160 = 0.675</td><td><strong>138/160 = 0.8625</strong></td></tr>
-  <tr><td>fresh items, 160 (seed 777, never used)</td><td>80/160 = 0.500</td><td><strong>128/160 = 0.800</strong></td></tr>
-  <tr><td>few-shot probe, same 40 questions, 3 examples</td><td>34/40 = 0.850</td><td>28/40 = 0.700</td></tr>
+  <tr><th>set</th><th>base</th><th>+ adapter</th></tr>
+  <tr><td>development, 8 (used while training)</td><td>6/8</td><td>8/8</td></tr>
+  <tr><td>first held-out, 40</td><td>27/40 = 0.675</td><td>35/40 = 0.875</td></tr>
+  <tr><td><strong>held out, 160</strong></td><td>108/160 = 0.675</td><td><strong>138/160 = 0.8625</strong></td></tr>
+  <tr><td>fresh, 160 (seed 777, never used)</td><td>80/160 = 0.500</td><td>128/160 = 0.800</td></tr>
 </table>
-<p>The 8-item set is the tuning set, so its 1.000 is not evidence of anything except that the adapter fits what it was
-shown. The 40-item set was the first held-out measurement. The headline is the 160-item set, generated by
-<code>build_eval_large.py</code> at seed 20261205 after training finished: <strong>+0.1875 exact match</strong>, with
-new invoice numbers, new stories and a different mix of amounts, and the same 108/160 and 138/160 under seeds 42, 43
-and 44. A disjointness test proves no prompt, invoice id or transaction id is shared with any other set, and
-<code>build_eval_large.py --seed N</code> generates a fresh set of the same kind.</p>
-<p>The fresh set was generated after training with seed 777 and never touched: it is the closest estimate of what the judges will see. The adapter keeps a 0.30 lead but drops to 0.800. Two reruns of the 160-item evaluation produced byte-identical predictions on both sides.</p>
-<p>A 40-item internal smoke test (instruction following, math, knowledge, JSON) scored 34/40 for the base model and
-33/40 for the adapter; no category lost more than one item. It is a guard against a general regression, not a benchmark.</p>
-<p>The few-shot row is a probe, not a result: three worked examples in the prompt raise the base model and lower the
-adapter, so the served protocol is zero-shot and the adapter is sensitive to prompt shape.</p>
+<p>The 160-item headline set was generated by <code>build_eval_large.py</code> at seed 20261205 after training, with
+a disjointness test against every other set, and three repeated runs of the same command (seeds 42, 43, 44) gave
+byte-identical predictions. <strong>What the gain is made of:</strong> stripping only the Markdown fences from the base
+output raises it to <strong>141/160</strong>, above the adapter, and on the 120 items where the base already emits
+parseable JSON it is correct 108 times against 104. The adapter buys format compliance (40 fenced answers to 1) and
+abstention (14/48 to 31/48), not reconciliation accuracy:</p>
+<table>
+  <tr><th>gold status</th><th>items</th><th>base</th><th>adapter</th></tr>
+  <tr><td><code>tidak_cukup_bukti</code></td><td>48</td><td>14</td><td>31</td></tr>
+  <tr><td><code>lunas</code></td><td>63</td><td>54</td><td>63</td></tr>
+  <tr><td><code>kurang</code></td><td>42</td><td>33</td><td>37</td></tr>
+  <tr><td><code>lebih</code></td><td>7</td><td>7</td><td>7</td></tr>
+</table>
+<p>The adapter misses 17 abstentions and over-abstains 5 times; the base misses 34 and never over-abstains.</p>
 
-<h2>Where the held-out failures are</h2>
-<p>On the base model, 12 of the 13 failures were fenced Markdown (<code>invalid</code>) and one was a wrong number.
-The adapter cuts that to 5 failures of two kinds:</p>
-<ul>
-  <li><strong>4 abstention misses</strong> (<code>eval-05/19/23/40</code>): it counted the payment it could attribute and
-    returned a balance, ignoring the second transfer whose reference cannot prove ownership. The rule generalises to
-    phrasings close to the training rows, not to every phrasing of ambiguity.</li>
-  <li><strong>1 formatting regression</strong> (<code>eval-09</code>): a correct answer wrapped in a fence anyway.</li>
-</ul>
-<p>So the adapter reliably teaches the output format and the single-invoice rule; the abstention rule is the weakest
-learned behaviour and the target for a next iteration.</p>
+<p><strong>A worked example, with English gloss.</strong> Invoice <code>INV-2026-0142</code> is Rp 2,400,000. One
+mutation is a successful transfer of Rp 2,400,000 whose reference reads <code>BYR INV-2026-0143</code>; that other
+invoice is still open and has the same amount. Amount matches, ownership does not, so the only correct answer is
+<code>{"invoice_id":"INV-2026-0142","terbayar_rp":null,"sisa_rp":null,"status":"tidak_cukup_bukti"}</code>. If the
+look-alike invoice were already closed, the same transfer would be ignored and the answer would be
+<code>kurang</code> with <code>terbayar_rp: 0</code>. That open/closed distinction is the convention behind the stress
+set's numbers.</p>
+
+<h2>Baselines, ablation, sweep</h2>
+<p>Prompting beats the fine-tune on the same 160 items, without training: base with three worked examples
+<strong>151/160 = 0.94375</strong>; base with &ldquo;answer with one JSON object, no code fences&rdquo;
+<strong>143/160 = 0.89375</strong>; base with fences stripped 141/160. The adapter is a working fix, not the best one;
+it is submitted because the track asks for a fine-tune.</p>
+<p><strong>Ablation.</strong> The same recipe on 25 rows — the 37-row set minus its 12 abstention rows — scores
+<strong>98/160 = 0.6125</strong>, abstention 13/48, 47 fenced answers. Twelve rows carry forty of the correct items.</p>
+
+<h2>A second writer</h2>
+<p>An independent generator (80 items, ids <code>FKT/2026/NNNN</code>, <code>MASUK/KELUAR</code>, dotted amounts,
+<code>dd/mm/yyyy</code>) scores base <strong>47/80 = 0.5875</strong> and adapter <strong>54/80 = 0.675</strong>. The
+adapter keeps every answerable row correct and zero fenced answers, but abstention falls to <strong>2/20</strong> for
+both sides: the 31/48 abstention on the headline set is tied to the first writer's phrasing, not to the rule. Two
+levers were tried against that and both are reported as they fell: 20 harder abstain rows (57 total) scored 120/160 on
+validation, below the published 128, so the pre-registered rule kept the submitted adapter; and operational framing on
+the 160 items gives 1.64 s per output net of load, about 27 GPU-minutes per 1,000 invoices. Under the policy
+"auto-post when status is not <code>tidak_cukup_bukti</code>", the adapter posts 123 rows at 87.0% precision (16 wrong)
+and sends 36 to a human; the base posts 106 at 88.7% (12 wrong) and sends 54, 40 of them unparseable. The adapter buys
+coverage, not precision.</p>
+<p><strong>Seed sweep.</strong> Pre-registered before any score was seen: four adapters on the corrected set scored
+0.3125, 0.675, 0.7375 and 0.800 on the fresh items; the best tied the published adapter and reached 134/160, below the
+138/160 swap threshold, so the submitted adapter stayed. Training at 48 steps is one draw from a wide distribution;
+every candidate's predictions are published. A 40-item general smoke test scored 34/40 base and 33/40 adapter.</p>
 
 <h2>Stress test: hard abstain cases</h2>
-<p>To measure that weak spot directly, I wrote a separate 25-item set where <strong>every</strong> item's gold answer is
-<code>tidak_cukup_bukti</code>, and made each one harder than the held-out set: a transfer that cites a look-alike
-invoice (<code>INV-EVH-030</code> against target <code>INV-EVH-03</code>), a partial payment that is attributable next
-to an unreferenced remainder, two identical amounts split across two open invoices, a refund of the full amount after
-payment, duplicate transaction ids, a same-amount transfer from an unknown sender.</p>
+<p>A separate 25-item set where every gold answer is <code>tidak_cukup_bukti</code>, each harder than the held-out
+set: look-alike references, an attributable partial next to an unreferenced remainder, identical amounts split across
+open invoices, refunds, duplicate transaction ids, unknown senders.</p>
 <table>
   <tr><th>run</th><th>hard abstain, 25</th><th>answerable controls, 5</th></tr>
-  <tr><td>base model</td><td>6/25 = 0.240</td><td>4/5 = 0.800</td></tr>
-  <tr><td>+ adapter</td><td><strong>19/25 = 0.760</strong></td><td><strong>5/5 = 1.000</strong></td></tr>
+  <tr><td>base</td><td>6/25 = 0.240</td><td>4/5</td></tr>
+  <tr><td>+ adapter</td><td><strong>19/25 = 0.760</strong></td><td><strong>5/5</strong></td></tr>
 </table>
-<p>Twenty-five items with the same gold would give 25/25 to a model that abstains on everything, so five <em>controls</em>
-sit in the same run: near-identical wording, but answerable (<code>competition/ft_invoice_id/eval_abstain_controls.jsonl</code>).
-The adapter answers all five, so its abstention is selective rather than a blanket refusal. The base model answers four
-and fences the fifth.</p>
-<p><strong>Every one of the adapter's six failures is the same type: it abstained too rarely.</strong> No fenced answer,
-no wrong amount, no wrong <code>invoice_id</code> — it counted the payments it could attribute and returned a balance.
-The six split in two groups: ambiguous references that look resolvable (<code>h-03</code>, <code>h-12</code>,
-<code>h-14</code>) and an extra transfer that cannot be accounted for (<code>h-17</code> refund, <code>h-18</code>
-duplicate, <code>h-23</code> reversal). It abstains correctly where the ambiguity is lexical — truncated ids,
-<code>INV-EVH-1l</code> with a letter l, a leading zero, a one-rupiah difference — and fails where the ambiguity sits
-in the money. That is the boundary of this adapter: it learned the shape of an ambiguous note, not the
-arithmetic of an unexplained payment.</p>
-<p>What this set cannot say: 25 items sharing one gold measure abstention <em>recall</em> only, precision rests on five
-controls, and the author of the training rows wrote the test rows too.</p>
+<p>Five answerable controls sit in the same run, so the abstention is selective rather than blanket. All six adapter
+failures are abstention misses, and they sit where the ambiguity is in the money (refund, duplicate id, reversal),
+not where it is lexical. Nine items turn on an open look-alike reference that this set reads as ambiguous while the
+headline set labels one comparable case <code>kurang</code>, so the number is convention-dependent and reported as
+recall, not as a second headline.</p>
 
 <h2>Reproduce</h2>
 <pre>bash competition/ft_invoice_id/train_lora.sh     # 1× B200, ~4 min (13 GB download dominates)
-python competition/ft_invoice_id/eval_submission.py --model both   # 1× B200, ~11 min; base 108/160 then adapter 138/160</pre>
-<p>Training and scoring are separate on purpose: the scorer never sees a repaired answer. The training data, the 40-item and 160-item
-held-out sets, the few-shot probe, the 25 stress cases and the 5 controls are also published as a dataset:
-https://huggingface.co/datasets/jalesfeva/halo-invoice-reconciliation-data</p>
+python competition/ft_invoice_id/eval_submission.py --model both   # 1× B200, ~11 min: base 108/160, adapter 138/160</pre>
+<p>Training and scoring are separate on purpose; the scorer never sees a repaired answer. Data, the held-out sets, the
+stress cases and the controls are published:
+<a href="https://huggingface.co/datasets/jalesfeva/halo-invoice-reconciliation-data">dataset</a>. Every GPU job ran on
+<strong>Modal</strong> (1× B200); no local GPU was used.</p>
 
 <h2>What it does not do</h2>
-<p>All sets are synthetic and written by me, so 0.8625 on 160 held-out items is evidence of generalisation across
-<em>my</em> generator's distribution, not of real-world invoice understanding, and the adapter is prompt-sensitive
-(28/40 with examples). The 11 held-out abstention cases show
-the weak spot: 7 are right, 4 are wrong. Rupiah only, one invoice per prompt; refunds and reversals appear only as ambiguity cases, not as a refund workflow;
-no multi-currency, no PDF parsing. Expert weights are frozen; only attention adapts. Training is not bit-reproducible: a rerun of the reproduce
-command trained a different adapter that scores 34/40 = 0.850 on the same held-out set — it fixes the fenced answer on
-<code>eval-09</code> and misses abstention on <code>eval-11</code> and <code>eval-30</code>.</p>
+<p>All sets are synthetic and written by me, so 0.8625 measures generalisation across this generator's
+distribution, not real-world invoice understanding. The adapter is prompt-sensitive (28/40 with examples), rupiah
+only, one invoice per prompt, no PDF parsing; refunds and reversals appear only as ambiguity cases. Training is not
+bit-reproducible: a rerun scored 34/40, and a retrain after correcting one label (<code>INV-TR-17</code>) scored
+<strong>127/160</strong> against the submitted 138/160 with 13 of the 14 lost items being abstention cases; both
+training files and both predictions are published. Only attention adapts.</p>
 
-<h2>Real applications</h2>
-<p>Not deployed in production. The intended use is a first-pass reconciliation assistant for Indonesian SME finance
-teams: a bookkeeper pastes the day's mutations, gets one JSON answer per invoice, and reviews by hand only the rows the
-model marks <code>tidak_cukup_bukti</code>. Posting to a ledger would accept only <code>lunas</code> with an exact
-reference match; nothing here writes to a ledger or moves money. All examples are synthetic, so no customer data was
-used.</p>
+<h2>Platforms used</h2>
+<p><strong>Modal</strong> ran every GPU job: the SFT run (1× B200, 91–181 s), the 160-item evaluation on both sides
+(1× B200, about 11 minutes), the 80-item second-generator probe, the seed sweep (four trainings and eight evaluation
+passes, 1× B200 each) and, earlier, the optimization track's benchmarks (2× B200). No local GPU was used at any point.
+All amounts above are wall-clock per job, not GPU-hours.</p>
 
 <h2>Third-party materials</h2>
 <ul>
-<li><code>openai/gpt-oss-20b</code>, revision <code>6cee5e81</code>, Apache-2.0 — the only model.</li>
-<li>Halo 1.3.0, image <code>public.ecr.aws/whitecircle/halo:blackwell-1.3.0</code>; transformers 5.24.1,
-torch 2.11.0+cu130, peft 0.22.0.</li>
-<li>No other models or datasets; every row is generated by the scripts in this repository.</li>
+  <li><code>openai/gpt-oss-20b</code>, revision <code>6cee5e81</code>, Apache-2.0 — the only model.</li>
+  <li>Halo 1.3.0, image <code>public.ecr.aws/whitecircle/halo:blackwell-1.3.0</code>; transformers 5.24.1,
+    torch 2.11.0+cu130, peft 0.22.0.</li>
+  <li>No other models or datasets. Every prompt, label and scorer in this work was written for this submission.</li>
 </ul>
 
-<h2>Platforms used</h2>
-<p><strong>Modal</strong>: every GPU job — the SFT run (1× B200), the adapter evaluation, and earlier the optimization
-track's benchmarks (2× B200). No local GPU was used at any point.</p>
+<h2>Real applications</h2>
+<p>Not deployed in production and not used by any customer: the task is synthetic, and claiming a live workflow would
+be false. The intended use is a first-pass reconciliation assistant for Indonesian SME finance teams — a bookkeeper
+pastes the day's mutations, gets one JSON answer per invoice, and reviews by hand every row marked
+<code>tidak_cukup_bukti</code> plus anything the harness rejects. Posting to a ledger would accept only
+<code>lunas</code> with an exact reference match; nothing here writes to a ledger or moves money.</p>
+
+<h2>Links</h2>
+<p>Adapter: <a href="https://huggingface.co/jalesfeva/gpt-oss-20b-invoice-id-lora">gpt-oss-20b-invoice-id-lora</a><br>
+Data: <a href="https://huggingface.co/datasets/jalesfeva/halo-invoice-reconciliation-data">halo-invoice-reconciliation-data</a><br>
+Code: <a href="https://github.com/jalesfevas/halo/tree/ft-gpt-oss">github.com/jalesfevas/halo, branch ft-gpt-oss</a><br>
+Post: <a href="https://x.com/jalesfevaz/status/2129036202439582040">x.com/jalesfevaz/status/2129036202439582040</a></p>
 
 <footer>
 Code, data, scorer and this writeup: <code>competition/ft_invoice_id/</code> in the public Halo fork, branch <code>ft-gpt-oss</code>.

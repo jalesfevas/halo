@@ -41,7 +41,7 @@ Failure table for the 160 items, by gold status:
 | `kurang` | 42 | 33 | 37 |
 | `lebih` | 7 | 7 | 7 |
 
-The adapter misses 17 abstentions and abstains on 5 answerable items; the base misses 34 and never over-abstains. A worked example of the rule, with English gloss: invoice `INV-2026-0142` for Rp 2.400.000, mutations include a transfer of Rp 2.400.000 whose reference reads `BYR INV-2026-0143` — the amount matches but the reference names a different invoice, so the answer is `tidak_cukup_bukti`, not `lunas`.
+The adapter misses 17 abstentions and abstains on 5 answerable items; the base misses 34 and never over-abstains. A worked example of the rule, with English gloss: invoice `INV-2026-0142` for Rp 2.400.000, mutations include a transfer of Rp 2.400.000 whose reference reads `BYR INV-2026-0143` — the amount matches but the reference names a different invoice, and that invoice is still open with the same amount, so ownership cannot be proven and the answer is `tidak_cukup_bukti`, not `lunas`. If the look-alike invoice were closed, the transfer would be ignored and the answer would be `kurang` with `terbayar_rp: 0`.
 
 **Prompting baselines that beat the adapter.** Same 160 items, same scorer, no training:
 
@@ -57,16 +57,16 @@ Read plainly: this task is dominated by output-format compliance and one abstent
 
 **Ablation: the twelve abstention rows carry the result.** Retraining the same recipe on 25 rows — the 37-row set minus the 12 whose gold status is `tidak_cukup_bukti` — scores **98/160 = 0.6125** against 138/160 for the full set. Abstention collapses from 31/48 to 13/48, and format control goes with it (47 fenced answers instead of 1). Twelve rows out of thirty-seven carry forty of the 138 correct items.
 
-**Second writer, and what it costs the claim.** An independently written generator (`gen2`, 80 items, ids `FKT/2026/NNNN`, mutation wording `MASUK/KELUAR`, dotted amounts, `dd/mm/yyyy`) scores base **47/80 = 0.5875**, adapter **54/80 = 0.675**. The adapter keeps its format and arithmetic gains — all answerable rows perfect, 0 fenced answers — but its abstention collapses to **2/20**, exactly the base model's 2/20. The 31/48 abstention on the headline set is style-specific: it learned the shape of my note, not the rule. Two levers were tried against that:
+**Second writer, and what it costs the claim.** An independently written generator (`gen2`, 80 items, ids `FKT/2026/NNNN`, mutation wording `MASUK/KELUAR`, dotted amounts, `dd/mm/yyyy`) scores base **47/80 = 0.5875**, adapter **54/80 = 0.675**. The adapter keeps its arithmetic: every `lunas`, `kurang` and `lebih` row is correct (40/40), one duplicate-id row is missed, and 3 of 10 closed look-alike rows are right. It emits no fenced answer. Its abstention collapses to **2/20**, exactly the base model's 2/20. With fences stripped and nothing else repaired the base scores 60/80 here, so even on this set the adapter does not beat a repaired base. The 31/48 abstention on the headline set is style-specific: it learned the shape of my note, not the rule. Two levers were tried against that:
  
 | attempt | result |
 |---|---|
 | 20 harder abstain rows (refunds, reversals, duplicate ids, closed look-alikes, fees), 57 rows total | validation 120/160, below the published adapter's 128, so per the pre-registration it was **not adopted and not scored on the headline set** |
-| operational framing on the 160 items | 1.6 s per output net of model load, ≈27 GPU-minutes per 1,000 invoices; 30% of rows route to a human (every `tidak_cukup_bukti`); 95.5% of the 112 auto-postable rows are correct against 84% for the base model |
+| operational framing on the 160 items | 1.64 s per output net of model load, ≈27 GPU-minutes per 1,000 invoices. Under the policy "auto-post when status is not `tidak_cukup_bukti`": the adapter posts 123/160 rows at **87.0%** exact match (16 wrong auto-posts) and routes 36 rows (22.5%) to a human; the base model posts 106 rows at **88.7%** (12 wrong) and leaves 54 rows to a human, 40 of them because its answer was unparseable. The adapter buys coverage, not precision. |
 
 That is the honest boundary of this submission: the adapter is a format-and-abstention-shape fix that transfers only within the generator family it was trained on, and a three-example prompt on the base model still beats it on that family (151/160).
 
-**Few-shot probe.** A separate 40-item probe drawn from the same generator (not the 40-item held-out set) with three worked examples from the training rows in the prompt: base **34/40 = 0.85**, adapter **28/40 = 0.70**. Examples help the base model and hurt the adapter; the protocol is zero-shot.
+**Few-shot probe.** The same 40 questions as the first held-out set, with three worked examples from the training rows prepended (`build_eval_fewshot.py` reuses `eval_new.jsonl` and renames the ids `fs-01..fs-40`; answers unchanged): base **34/40 = 0.85**, adapter **28/40 = 0.70**. Examples help the base model and hurt the adapter; the protocol is zero-shot.
 
 ## Stress test on hard abstain cases
 

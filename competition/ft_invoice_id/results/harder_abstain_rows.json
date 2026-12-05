@@ -1,6 +1,6 @@
 {
  "run": "harder_abstain_rows",
- "prereg": "/root/halo_judging/PREREG_HARD_ROWS.md",
+ "prereg": "pre-registered before scoring; rule: adopt only if validation >= 128/160 and test >= 145/160",
  "change": "20 rows added (refunds, reversals, duplicate ids, closed look-alike refs, fees, cash deposits, same-amount open invoices); 37 -> 57 rows, abstain 12 -> 21",
  "training_seconds": 91.3,
  "steps": 48,

@@ -8,17 +8,24 @@
   "abstain_items": 48,
   "share": 0.3,
   "adapter_abstains_correctly": 31,
-  "human_reviews_every_abstain_row_by_policy": true
+  "note": "the policy routes every tidak_cukup_bukti output plus every invalid output to a human"
  },
- "auto_post_accuracy": {
-  "items": 112,
+ "reading": "Under the policy \"auto-post when status is not tidak_cukup_bukti\", the adapter posts 123 rows at 87.0% precision (16 wrong) and sends 36 rows to a human; the base posts 106 rows at 88.7% (12 wrong) and sends 54, 40 of them unparseable. The adapter buys coverage, not precision.",
+ "auto_post_adapter": {
+  "posted": 123,
   "correct": 107,
-  "rate": 0.9554,
-  "policy": "auto-post only when status != tidak_cukup_bukti; a human reviews every abstain row"
+  "precision": 0.87,
+  "wrong": 16,
+  "human_review_rows": 36,
+  "human_review_share": 0.225
  },
- "base_auto_post_accuracy": {
-  "items": 112,
-  "correct": 94
- },
- "reading": "The adapter makes 95.5% of non-abstain rows safe to auto-post and routes 30% of the volume to a human, which is the operational shape of the claim; it is measured on synthetic rows and does not price a bookkeeper."
+ "auto_post_base": {
+  "posted": 106,
+  "correct": 94,
+  "precision": 0.887,
+  "wrong": 12,
+  "human_review_rows": 54,
+  "human_review_share": 0.338,
+  "invalid_outputs": 40
+ }
 }
