@@ -27,6 +27,8 @@ invoice but its reference cannot prove it, the only correct answer is to abstain
 <pre>{"invoice_id":"INV-…","terbayar_rp":null,"sisa_rp":null,"status":"tidak_cukup_bukti"}</pre>
 <p>Partial payments, overpayment, duplicate transaction ids, cancelled or pending transfers, look-alike invoice
 numbers and one-rupiah differences all appear in the data.</p>
+<p>Exact match is the metric because this output is what a ledger would post: a wrong amount or status is a real error,
+and a judge model would hide it. The scorer never repairs the text, so a fenced answer counts as invalid.</p>
 
 <h2>Why the base model fails</h2>
 <p>A base-model run on the frozen development set scored <strong>6/8</strong>. The two failures were different in kind:</p>
@@ -65,6 +67,8 @@ new invoice numbers, new stories and a different mix of amounts, and the same 10
 and 44. A disjointness test proves no prompt, invoice id or transaction id is shared with any other set, and
 <code>build_eval_large.py --seed N</code> generates a fresh set of the same kind.</p>
 <p>The fresh set was generated after training with seed 777 and never touched: it is the closest estimate of what the judges will see. The adapter keeps a 0.30 lead but drops to 0.800. Two reruns of the 160-item evaluation produced byte-identical predictions on both sides.</p>
+<p>A 40-item internal smoke test (instruction following, math, knowledge, JSON) scored 34/40 for the base model and
+33/40 for the adapter; no category lost more than one item. It is a guard against a general regression, not a benchmark.</p>
 <p>The few-shot row is a probe, not a result: three worked examples in the prompt raise the base model and lower the
 adapter, so the served protocol is zero-shot and the adapter is sensitive to prompt shape.</p>
 
@@ -78,7 +82,7 @@ The adapter cuts that to 5 failures of two kinds:</p>
   <li><strong>1 formatting regression</strong> (<code>eval-09</code>): a correct answer wrapped in a fence anyway.</li>
 </ul>
 <p>So the adapter reliably teaches the output format and the single-invoice rule; the abstention rule is the weakest
-learned behaviour and the honest target for a next iteration.</p>
+learned behaviour and the target for a next iteration.</p>
 
 <h2>Stress test: hard abstain cases</h2>
 <p>To measure that weak spot directly, I wrote a separate 25-item set where <strong>every</strong> item's gold answer is
@@ -101,26 +105,41 @@ The six split in two groups: ambiguous references that look resolvable (<code>h-
 <code>h-14</code>) and an extra transfer that cannot be accounted for (<code>h-17</code> refund, <code>h-18</code>
 duplicate, <code>h-23</code> reversal). It abstains correctly where the ambiguity is lexical — truncated ids,
 <code>INV-EVH-1l</code> with a letter l, a leading zero, a one-rupiah difference — and fails where the ambiguity sits
-in the money. That is the honest boundary of this adapter: it learned the shape of an ambiguous note, not the
+in the money. That is the boundary of this adapter: it learned the shape of an ambiguous note, not the
 arithmetic of an unexplained payment.</p>
 <p>What this set cannot say: 25 items sharing one gold measure abstention <em>recall</em> only, precision rests on five
 controls, and the author of the training rows wrote the test rows too.</p>
 
 <h2>Reproduce</h2>
 <pre>bash competition/ft_invoice_id/train_lora.sh     # 1× B200, ~4 min (13 GB download dominates)
-python competition/ft_invoice_id/eval_submission.py --model both   # 1× B200, ~6 min; base 27/40 then adapter 35/40</pre>
-<p>Training and scoring are separate on purpose: the scorer never sees a repaired answer. The training data, the 40
-held-out items, the 25 stress cases and the 5 controls are also published as a dataset:
+python competition/ft_invoice_id/eval_submission.py --model both   # 1× B200, ~11 min; base 108/160 then adapter 138/160</pre>
+<p>Training and scoring are separate on purpose: the scorer never sees a repaired answer. The training data, the 40-item and 160-item
+held-out sets, the few-shot probe, the 25 stress cases and the 5 controls are also published as a dataset:
 https://huggingface.co/datasets/jalesfeva/halo-invoice-reconciliation-data</p>
 
 <h2>What it does not do</h2>
 <p>All sets are synthetic and written by me, so 0.8625 on 160 held-out items is evidence of generalisation across
 <em>my</em> generator's distribution, not of real-world invoice understanding, and the adapter is prompt-sensitive
 (28/40 with examples). The 11 held-out abstention cases show
-the weak spot: 7 are right, 4 are wrong. Rupiah only, one invoice per prompt, no refunds, no multi-currency, no PDF
-parsing. Expert weights are frozen; only attention adapts. Training is not bit-reproducible: a rerun of the reproduce
+the weak spot: 7 are right, 4 are wrong. Rupiah only, one invoice per prompt; refunds and reversals appear only as ambiguity cases, not as a refund workflow;
+no multi-currency, no PDF parsing. Expert weights are frozen; only attention adapts. Training is not bit-reproducible: a rerun of the reproduce
 command trained a different adapter that scores 34/40 = 0.850 on the same held-out set — it fixes the fenced answer on
 <code>eval-09</code> and misses abstention on <code>eval-11</code> and <code>eval-30</code>.</p>
+
+<h2>Real applications</h2>
+<p>Not deployed in production. The intended use is a first-pass reconciliation assistant for Indonesian SME finance
+teams: a bookkeeper pastes the day's mutations, gets one JSON answer per invoice, and reviews by hand only the rows the
+model marks <code>tidak_cukup_bukti</code>. Posting to a ledger would accept only <code>lunas</code> with an exact
+reference match; nothing here writes to a ledger or moves money. All examples are synthetic, so no customer data was
+used.</p>
+
+<h2>Third-party materials</h2>
+<ul>
+<li><code>openai/gpt-oss-20b</code>, revision <code>6cee5e81</code>, Apache-2.0 — the only model.</li>
+<li>Halo 1.3.0, image <code>public.ecr.aws/whitecircle/halo:blackwell-1.3.0</code>; transformers 5.24.1,
+torch 2.11.0+cu130, peft 0.22.0.</li>
+<li>No other models or datasets; every row is generated by the scripts in this repository.</li>
+</ul>
 
 <h2>Platforms used</h2>
 <p><strong>Modal</strong>: every GPU job — the SFT run (1× B200), the adapter evaluation, and earlier the optimization
