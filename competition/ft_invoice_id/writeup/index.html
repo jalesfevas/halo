@@ -19,6 +19,12 @@
 <h1>gpt-oss-20b for Indonesian invoice reconciliation</h1>
 <p class="sub">Halo competition, post-training track <code>ft-gpt-oss</code> — Team lead: @jalesfevas</p>
 
+<p><strong>Bottom line, before the details.</strong> On 160 held-out invoices the base model scores 108/160 and the
+adapter 138/160 (0.675 → 0.8625). Three cheaper baselines beat it on the same items: base with three worked examples
+151/160; base with a strict "JSON only, no fences" instruction 143/160; base with fences stripped 141/160. On the fresh
+seed-777 set the adapter scores 128/160 while fence-stripped base scores 132/160. The adapter is a JSON-format and
+abstention-shape fix, not a better reconciler, and this page reports it that way.</p>
+
 <h2>The task</h2>
 <p>One invoice and one bank-mutation list go in; four keys come out as bare JSON, no code fence:
 <code>invoice_id</code>, <code>terbayar_rp</code>, <code>sisa_rp</code>, <code>status</code>. The hard part is
@@ -82,7 +88,8 @@ it is submitted because the track asks for a fine-tune.</p>
 <h2>A second writer</h2>
 <p>An independent generator (80 items, ids <code>FKT/2026/NNNN</code>, <code>MASUK/KELUAR</code>, dotted amounts,
 <code>dd/mm/yyyy</code>) scores base <strong>47/80 = 0.5875</strong> and adapter <strong>54/80 = 0.675</strong>. The
-adapter keeps every answerable row correct and zero fenced answers, but abstention falls to <strong>2/20</strong> for
+adapter keeps all 40 <code>lunas</code>/<code>kurang</code>/<code>lebih</code> rows correct, misses one duplicate-id
+row and 7 of 10 closed look-alike rows, and emits no fenced answer, but abstention falls to <strong>2/20</strong> for
 both sides: the 31/48 abstention on the headline set is tied to the first writer's phrasing, not to the rule. Two
 levers were tried against that and both are reported as they fell: 20 harder abstain rows (57 total) scored 120/160 on
 validation, below the published 128, so the pre-registered rule kept the submitted adapter; and operational framing on
@@ -119,6 +126,10 @@ stress cases and the controls are published:
 <strong>Modal</strong> (1× B200); no local GPU was used.</p>
 
 <h2>What it does not do</h2>
+<p><strong>Label conventions not in the rule block:</strong> the 25-item stress set treats nine open look-alike
+references as <code>tidak_cukup_bukti</code>, while one headline item (<code>large-004</code>) treats a closed
+look-alike as <code>kurang</code>. Refunds and reversals appear only as ambiguity cases; there is no refund rule and no
+refund training row.</p>
 <p>All sets are synthetic and written by me, so 0.8625 measures generalisation across this generator's
 distribution, not real-world invoice understanding. The adapter is prompt-sensitive (28/40 with examples), rupiah
 only, one invoice per prompt, no PDF parsing; refunds and reversals appear only as ambiguity cases. Training is not

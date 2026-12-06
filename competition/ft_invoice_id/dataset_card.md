@@ -57,9 +57,61 @@ byte.
 
 ## Agent trajectories
 
-`trajectories/hermes-ft-gpt-oss.jsonl.gz` (1.6 MB gzipped, 3,150 messages) is the transcript of the two Hermes
+`trajectories/hermes-ft-gpt-oss.jsonl.gz` (1.96 MB gzipped, 4,162 messages, up to the freeze on 2026-12-05) is the transcript of the two Hermes
 sessions that built this submission. Credential values are replaced with `[REDACTED:*]` before export; the commands,
 the numbers and the mistakes stay as they happened.
+
+## Predictions
+
+`predictions/pred160/` holds the per-item predictions behind the headline numbers: `base.predictions.jsonl` (sha256 d299e2322b11…) and `adapter.predictions.jsonl` (sha256 e9f0840e024b…), 160 rows each with `{id, output}`, plus `run.json`. A fresh run of `eval_command` on the same adapter reproduced both files byte for byte and the same 108/160 and 138/160, so exact match can be recomputed item by item.
+
+
+## Training-data provenance and the retrain
+
+`train.jsonl` is the 37-row set with `INV-TR-17` corrected (a failed transfer is no longer counted; sha256 `9c541f1d…`). The submitted adapter was trained on the earlier file, preserved byte-for-byte as `train_v1_trained_on.jsonl` (sha256 `3295c7e2…`). Retraining on the corrected file with the same command scored 127/160 = 0.79375 against the submitted adapter's 138/160; 13 of the 14 lost items are abstention cases. Per-item predictions for that retrain are in `predictions/retrain_v2/`. Both files and both prediction sets are published so the difference can be checked instead of trusted.
+
+## Seed sweep
+
+Four adapters were trained with the same recipe on the corrected 37-row set, seeds 42-45, and scored on the 160 fresh items (seed 777) as validation, under a rule fixed before any score was seen: pick the best validation score, swap only if it reaches 138/160 on the headline set.
+
+| Candidate | Validation fresh-777 | Headline 160 |
+|---|---|---|
+| published adapter (pre-fix data) | 128/160 = 0.800 | 138/160 = 0.8625 |
+| v2, seed 42 | 108/160 = 0.675 | 127/160 | 
+| s43 | 118/160 = 0.7375 | not run |
+| s44 | 50/160 = 0.3125 (100 of 160 answers fenced) | not run |
+| s45 | 128/160 = 0.800 | 134/160 = 0.8375 |
+
+The base model stayed at 80/160 on every run. The published adapter was kept because no candidate reached the swap threshold; per-item predictions for every candidate are in `predictions/sweep/`. The point of publishing this is that a 37-row SFT at 48 steps is one draw from a wide distribution, not a reproducible recipe.
+
+## Where the gain comes from
+
+Stripping only the Markdown fences from the base model's output, with no other repair, raises it from 108/160 to **141/160**, above the adapter's 138/160; on the 120 items where the base already emits parseable JSON it is correct 108 times against the adapter's 104. The adapter's contribution is therefore format compliance (40 fenced answers down to 1) and abstention (14/48 to 31/48 on `tidak_cukup_bukti`), not reconciliation accuracy.
+
+Prompting baselines on the same 160 items, no training: the base model with three worked examples scores **151/160 = 0.94375**, the base model with a strict "JSON only, no code fences" instruction scores **143/160 = 0.89375**, and the base model with fences stripped scores 141/160 = 0.88125 — all above the adapter's 138/160. The task is dominated by output-format compliance and one abstention rule, both reachable by prompting; the adapter is a working fix, not the best one.
+
+## A second writer, and what it costs the claim
+
+`gen2/eval_gen2.jsonl` is 80 items from a generator written independently of the first one: ids `FKT/2026/NNNN`, mutation wording `MASUK`/`KELUAR`, dotted amounts, `dd/mm/yyyy`, numbered lines. Base scores **47/80 = 0.5875**, the adapter **54/80 = 0.675**. The adapter keeps every answerable row correct and emits no fenced answer, but abstention falls to **2/20** for both sides. The 31/48 abstention on the headline set therefore depends on the first writer's phrasing; it did not transfer. Adding 20 harder abstain rows (57 rows) scored 120/160 on validation, below the published 128, so it was not adopted.
+
+An ablation retrained the same recipe on the 37-row set minus its 12 abstention rows: **98/160 = 0.6125**, with abstention 13/48 instead of 31/48 and 47 fenced answers instead of 1. Twelve rows carry forty of the 138 correct items, so the result is data composition, not just LoRA capacity (`results/ablation_no_abstain.json` in the repository).
+
+| gold status | items | base correct | adapter correct |
+|---|---|---|---|
+| `tidak_cukup_bukti` | 48 | 14 | 31 |
+| `lunas` | 63 | 54 | 63 |
+| `kurang` | 42 | 33 | 37 |
+| `lebih` | 7 | 7 | 7 |
+
+`eval_fresh.jsonl` (160 items, seed 777, never used for training) is published beside the predictions so the 0.500 / 0.800 figure can be recomputed. `general/` holds the 40-item internal smoke test (items and gold, not scored by `evaluate.py`).
+
+## Per-item predictions for every number
+
+`predictions/` holds the files behind each reported figure: `pred160/` (headline 108/160 and 138/160), `fresh777/`
+(base 80/160, adapter 128/160), `prompt_fewshot160/` (151/160), `prompt_strict160/` (143/160),
+`ablation_no_abstain160/` (98/160), `fewshot_probe40/` (34/40 and 28/40), `stress25/` (6/25 and 19/25), `controls5/`
+(4/5 and 5/5), `retrain_v2/` (127/160), `sweep/` (four candidates) and `gen2/` (47/80 and 54/80). Each folder carries
+its `run.json` with wall-clock time and a sha256 per file.
 
 ## Limits
 
