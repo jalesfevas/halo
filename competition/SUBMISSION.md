@@ -5,7 +5,8 @@
 - Track: ft-gpt-oss; model `openai/gpt-oss-20b`, revision `6cee5e81`
 - Task: reconcile one Indonesian invoice against one bank-mutation list; exact match on a four-field JSON answer
 - Best-use track: Modal · Team lead: @jalesfevas (solo) · Branch: `ft-gpt-oss`
-- Code: https://github.com/jalesfevas/halo/tree/ft-gpt-oss · Post: https://x.com/jalesfevaz/status/2129036202439582040
+- Code: https://github.com/jalesfevas/halo/tree/ft-gpt-oss
+- Writeup: https://huggingface.co/spaces/jalesfeva/invoice-reconciliation · Post: https://x.com/jalesfevaz/status/2129036202439582040
 
 ## What changed and why
 
