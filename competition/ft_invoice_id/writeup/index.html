@@ -140,10 +140,10 @@ bit-reproducible: a rerun scored 34/40, and a retrain after correcting one label
 training files and both predictions are published. Only attention adapts.</p>
 
 <h2>Platforms used</h2>
-<p><strong>Modal</strong> ran every GPU job: the SFT run (1× B200, 91–181 s), the 160-item evaluation on both sides
-(1× B200, about 11 minutes), the 80-item second-generator probe, the seed sweep (four trainings and eight evaluation
-passes, 1× B200 each) and, earlier, the optimization track's benchmarks (2× B200). No local GPU was used at any point.
-All amounts above are wall-clock per job, not GPU-hours.</p>
+<p><strong>Modal</strong> ran every GPU job in this submission: the SFT run (1× B200, 91–181 s), the 160-item
+evaluation on both sides (1× B200, about 11 minutes), the 80-item second-generator probe, and the seed sweep (four
+trainings and eight evaluation passes, 1× B200 each). No local GPU was used at any point. Times are wall-clock per job,
+not GPU-hours.</p>
 
 <h2>Third-party materials</h2>
 <ul>
