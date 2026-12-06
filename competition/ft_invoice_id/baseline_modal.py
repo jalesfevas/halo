@@ -73,7 +73,7 @@ def submit(output,skip_prereq=False):
         f.seek(0);f.truncate();f.write(json.dumps(receipt)+'\n');print(json.dumps(receipt))
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);m=parser.add_mutually_exclusive_group();m.add_argument('--plan',action='store_true');m.add_argument('--submit',action='store_true');parser.add_argument('--save-receipt');parser.add_argument('--skip-prereq',action='store_true',help='judged rerun only: do not require the optimization benchmark result');args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);m=parser.add_mutually_exclusive_group();m.add_argument('--plan',action='store_true');m.add_argument('--submit',action='store_true');parser.add_argument('--save-receipt');parser.add_argument('--skip-prereq',action='store_true',help='evaluation rerun only: do not require the optimization benchmark result');args=parser.parse_args()
     if not args.submit:print(json.dumps(offline_plan(),indent=2));return
     if not args.save_receipt:parser.error('--submit requires a new --save-receipt path')
     try:submit(args.save_receipt,skip_prereq=args.skip_prereq)

@@ -4,8 +4,8 @@
 # At the submission commit this trains the adapter (train_lora.sh) and prints the path it wrote.
 # At Halo's base_commit the participant's files do not exist: the upstream repository has
 # competition/ templates only, no competition/ft_invoice_id/. The command then explains that and
-# exits 0 instead of failing with "No such file or directory", so a judge running it at base_commit
-# sees the reason rather than a broken shell.
+# exits 0 instead of failing with "No such file or directory", so a run at base_commit
+# sees the reason rather than a missing-file failure.
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
 if [ -f "$HERE/train_lora.sh" ] && [ -f "$HERE/train.jsonl" ]; then

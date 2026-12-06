@@ -1,6 +1,6 @@
 """Score the base model and the trained adapter on the held-out set (160 items), in one command.
 
-Runs on the judge's node: one GPU, the public Halo image, no Modal SDK, no installs, no token. The base model is
+Runs on the evaluation node: one GPU, the public Halo image, no Modal SDK, no installs, no token. The base model is
 `openai/gpt-oss-20b` at the pinned revision; the adapter is the public `jalesfeva/gpt-oss-20b-invoice-id-lora`
 pinned to the revision recorded in ADAPTER_REV, unless `--adapter-path` points at a local adapter directory
 (used to score sweep candidates without touching the pinned artefact). Generation is greedy with the same template, date and parse path

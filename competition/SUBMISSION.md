@@ -4,7 +4,7 @@
 
 - Track: ft-gpt-oss; model `openai/gpt-oss-20b`, revision `6cee5e81`
 - Task: reconcile one Indonesian invoice against one bank-mutation list; exact match on a four-field JSON answer
-- Best-use track: Modal · Team lead: @jalesfevas (solo)
+- Best-use track: Modal · Team lead: @jalesfevas (solo) · Branch: `ft-gpt-oss`
 - Code: https://github.com/jalesfevas/halo/tree/ft-gpt-oss · Post: https://x.com/jalesfevaz/status/2129036202439582040
 
 ## What changed and why
@@ -22,8 +22,8 @@ Exact match, all four fields, no repair, greedy decoding, reasoning effort low, 
 - **held out, 160 unseen invoices — headline:** base **108/160 = 0.675**, adapter **138/160 = 0.8625**; three repeated
   runs of the same command (seeds 42, 43, 44) gave byte-identical predictions on both sides.
 - first held-out set, 40 items: base 27/40, adapter 35/40; development set, 8 items (tuned against): 6/8 and 8/8.
-- **fresh set, 160 items generated after training at seed 777, never used:** base **80/160 = 0.500**, adapter
-  **128/160 = 0.800**.
+- **fresh set, 160 items generated after training at seed 777, used once as sweep validation, never trained on:** base
+  **80/160 = 0.500**, adapter **128/160 = 0.800**.
 
 The gain is format compliance, not reconciliation: stripping only the Markdown fences from the base output lifts it to
 **141/160**, and the base with three worked examples scores **151/160** and beats the adapter.

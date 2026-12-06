@@ -10,13 +10,13 @@
   "adapter_abstains_correctly": 31,
   "note": "the policy routes every tidak_cukup_bukti output plus every invalid output to a human"
  },
- "reading": "Under the policy \"auto-post when status is not tidak_cukup_bukti\", the adapter posts 123 rows at 87.0% precision (16 wrong) and sends 36 rows to a human; the base posts 106 rows at 88.7% (12 wrong) and sends 54, 40 of them unparseable. The adapter buys coverage, not precision.",
+ "reading": "Under the policy \"auto-post when status is not tidak_cukup_bukti\", the adapter posts 123 rows at 87.0% precision (16 wrong) and sends 37 rows to a human (36 abstentions and one invalid output); the base posts 106 rows at 88.7% (12 wrong) and sends 54, 40 of them unparseable. The adapter buys coverage, not precision.",
  "auto_post_adapter": {
   "posted": 123,
   "correct": 107,
   "precision": 0.87,
   "wrong": 16,
-  "human_review_rows": 36,
+  "human_review_rows": 37,
   "human_review_share": 0.225
  },
  "auto_post_base": {
