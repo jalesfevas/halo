@@ -1,0 +1,13 @@
+{
+ "run": "curve_train12",
+ "training_rows": 12,
+ "abstain_rows": 4,
+ "train_seconds": null,
+ "eval_seconds": 1100.3,
+ "scores": {
+  "base": 108,
+  "adapter": 134
+ },
+ "total": 160,
+ "reading": "Twelve rows reach 134/160 against 138/160 for the full 37-row set: adding rows from 12 to 37 moves the headline by four items. The 25-row no-abstain run scores 98/160, so composition, not size, carries the result."
+}

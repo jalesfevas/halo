@@ -48,7 +48,9 @@ p = 0.0002). The strict "JSON only, no fences" instruction (143/160, p = 0.33) a
 p = 0.63) are within noise. Raw runs: `results/baselines_160.json`.
 
 **Ablation.** The same recipe on 25 rows — the 37-row set minus its 12 abstention rows — scores **98/160 = 0.6125**,
-with abstention 13/48 and 47 fenced answers: twelve rows carry forty of the 138 correct items.
+with abstention 13/48 and 47 fenced answers: twelve rows carry forty of the 138 correct items. A 12-row subset
+(4 abstain, 8 answerable) already reaches **134/160**, so size is nearly flat from 12 to 37 rows; composition, not row
+count, carries the result (`results/curve_12rows.json`).
 
 **Second writer.** An independently written generator (80 items, `FKT/2026/NNNN`, `MASUK`/`KELUAR`, dotted amounts,
 `dd/mm/yyyy`) scores base 47/80 and adapter 54/80. All 40 `lunas`/`kurang`/`lebih` rows are right, one duplicate-id row
@@ -71,13 +73,16 @@ comparable case `kurang` because that invoice is closed; the number is conventio
 ## How to reproduce
 
 ```bash
-bash competition/ft_invoice_id/train_lora.sh                 # 1× B200, ~3 min
+bash competition/ft_invoice_id/run_command.sh              # 1× B200, ~3 min (wraps train_lora.sh)
 python competition/ft_invoice_id/eval_submission.py --model both   # 1× B200, ~11 min: 108/160 and 138/160
 ```
 
-`--adapter-path` scores any local adapter and is validated before a model loads. The scorer never sees a repaired
-answer. Modal ran every GPU job (SFT, every evaluation, the sweep); no local GPU was used. The 40-item, 160-item and
-fresh sets, the stress cases, the controls and every per-item prediction file are published in the dataset repo.
+`--adapter-path` scores any local adapter and is validated before a model loads; `--reasoning-effort` and `--max-new`
+exist for harness-variation runs, and the reported numbers use the defaults (low, 1024). Two harness-variation attempts
+(effort high, 512 tokens) ended without output and are recorded as failed runs in `results/harness_attempts.json`. The
+scorer never sees a repaired answer. Modal ran every GPU job (SFT, every evaluation, the sweep); no local GPU was used.
+The 40-item, 160-item and fresh sets, the stress cases, the controls and every per-item prediction file are published in
+the dataset repo.
 
 ## Platforms used
 

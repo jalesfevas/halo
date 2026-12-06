@@ -65,6 +65,10 @@ def main() -> None:
     ap.add_argument('--eval', type=Path, default=EVAL)
     ap.add_argument('--adapter-path', type=Path, default=None,
                     help='score this adapter directory instead of the pinned public adapter')
+    ap.add_argument('--reasoning-effort', choices=('low', 'medium', 'high'), default='low',
+                    help='Harmony reasoning effort; the reported numbers use low')
+    ap.add_argument('--max-new', type=int, default=MAX_NEW,
+                    help='new-token cap; the reported numbers use the default')
     args = ap.parse_args()
     if args.adapter_path is not None:
         args.adapter_path = adapter_dir_or_die(args.adapter_path)
@@ -95,11 +99,11 @@ def main() -> None:
         with torch.inference_mode(), pred.open('w', encoding='utf-8') as fh:
             for r in rows:
                 text = tok.apply_chat_template([{'role': 'user', 'content': r['prompt']}], chat_template=template,
-                                               reasoning_effort='low', tokenize=False, add_generation_prompt=True)
+                                               reasoning_effort=args.reasoning_effort, tokenize=False, add_generation_prompt=True)
                 if not text.endswith('<|start|>assistant'):
                     raise SystemExit('unexpected generation prefix')
                 enc = tok(text, add_special_tokens=False, return_tensors='pt').to('cuda:0')
-                out = model.generate(**enc, do_sample=False, num_beams=1, max_new_tokens=MAX_NEW, use_cache=True)
+                out = model.generate(**enc, do_sample=False, num_beams=1, max_new_tokens=args.max_new, use_cache=True)
                 answer, _ = parse_final(out[0, enc['input_ids'].shape[1]:].tolist(), tok)
                 fh.write(json.dumps({'id': r['id'], 'output': answer}, ensure_ascii=False) + '\n')
                 fh.flush()

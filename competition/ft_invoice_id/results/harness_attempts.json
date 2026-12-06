@@ -1,0 +1,18 @@
+{
+ "attempts": [
+  {
+   "mode": "reasoning_effort_high",
+   "started": "2026-12-06T05:08Z",
+   "ended": "2026-12-06T05:53Z",
+   "result": "no run.json; app stopped before writing output; no score"
+  },
+  {
+   "mode": "max_new_512",
+   "started": "2026-12-06T05:53Z",
+   "ended": "2026-12-06T06:00Z",
+   "result": "no run.json; app exited without output"
+  }
+ ],
+ "conclusion": "Harness-variation runs did not produce results; the published numbers use the defaults (effort low, 1024 new tokens). Reported as a failed experiment, not dropped.",
+ "defaults": "--reasoning-effort low --max-new 1024 (unchanged; flags added for future runs)"
+}
