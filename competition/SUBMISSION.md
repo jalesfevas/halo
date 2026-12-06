@@ -30,7 +30,7 @@ Conditions: `openai/gpt-oss-20b` at revision `6cee5e81`, MXFP4 dequantized to bf
 
 **Fresh-items check.** 160 items generated after training at seed 777 (sha256 da5e9cc5…), never used: base **80/160 = 0.500**, adapter **128/160 = 0.800**. Two reruns of the 160-item evaluation gave byte-identical predictions on both sides. The 160 fresh items and the predictions of every candidate are published in the dataset repo (`eval_fresh.jsonl`, `predictions/sweep/`).
 
-**What the gain is made of.** Removing only the Markdown fences from the base model's output — no other repair — lifts it from 108/160 to **141/160**, above the adapter's 138/160. On the 120 items where the base already emits parseable JSON it is correct on **108** against the adapter's **104**. The adapter therefore buys format compliance (40 fenced answers down to 1) and abstention (14/48 to 31/48 correct on `tidak_cukup_bukti`), not reconciliation accuracy: measured on the same items and the same parse path, its content answers are slightly worse.
+**What the gain is made of.** Removing only the Markdown fences from the base model's output — no other repair — lifts it from 108/160 to **141/160**, above the adapter's 138/160. On the 120 items where the base already emits parseable JSON it is correct on **108** against the adapter's **104**. The adapter therefore buys format compliance (40 fenced answers down to 1) and, once that is controlled, only a marginal abstention difference: base with fences stripped already answers 30 of the 48 abstention items correctly against the adapter's 31, so the net +1 is noise. On content it is behind: measured on the same items and the same parse path, its answers are slightly worse.
 
 Failure table for the 160 items, by gold status:
 
@@ -53,7 +53,7 @@ The adapter misses 17 abstentions and abstains on 5 answerable items; the base m
 | submitted adapter, zero-shot, strict parse | 138/160 = 0.8625 |
 | base model, zero-shot, strict parse | 108/160 = 0.675 |
 
-Read plainly: this task is dominated by output-format compliance and one abstention rule, and both are reachable by prompting. The adapter is a working fix, but it is not the best one and it is not worth its cost against a three-example prompt. The fine-tune is submitted because the track asks for one, not because it wins on merit; raw runs are in `results/baselines_160.json`.
+Read plainly: the task is dominated by output-format compliance. Only the three-example baseline is a statistically clear win (McNemar 13–0, p = 0.0002); the strict-instruction (143/160, p = 0.33) and fence-stripped (141/160, p = 0.63) variants are within noise. The adapter is a working fix, but it is not the best one and it is not worth its cost against a three-example prompt. The fine-tune is submitted because the track asks for one, not because it wins on merit; raw runs are in `results/baselines_160.json`.
 
 **Ablation: the twelve abstention rows carry the result.** Retraining the same recipe on 25 rows — the 37-row set minus the 12 whose gold status is `tidak_cukup_bukti` — scores **98/160 = 0.6125** against 138/160 for the full set. Abstention collapses from 31/48 to 13/48, and format control goes with it (47 fenced answers instead of 1). Twelve rows out of thirty-seven carry forty of the 138 correct items.
 
