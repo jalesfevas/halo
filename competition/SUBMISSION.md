@@ -10,7 +10,7 @@
 - Team lead: @jalesfevas
 - Branch of the public fork that holds the final code: `ft-hf`
 - Writeup: <https://huggingface.co/spaces/jalesfeva/qwen3-gsm8k-wc>
-- X post: <https://x.com/jalesfevaz/status/2129813792846647797>
+- X post: <https://x.com/jalesfevaz/status/2129970505369428159>
 
 ## What changed and why
 
