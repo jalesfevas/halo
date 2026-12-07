@@ -21,8 +21,8 @@ answer with two terms: exact match of the boxed value, and 0.5 × the share of f
 finished reasoning, no refusal of an ordinary arithmetic question, and no repetition loop. That is
 8,000 scored completions and 1,000 optimizer steps on one B200.
 
-The first version used 200 questions and 396 steps; scaling to 1,000 questions and 1,000 steps moved
-the adapter from 0.864 to 0.916 on the same held-out set.
+The first version used a smaller training set and fewer steps; scaling to 1,000 questions and 1,000
+steps moved the adapter from its earlier score to 0.916 on the same held-out set.
 
 ## Result
 
