@@ -46,7 +46,7 @@ Hasil terukur: loss latih akhir 0,674; evaluasi delapan item dev memakai `baseli
 
 ## Set tambahan dan opsi penilai
 
-`eval_fresh.jsonl` adalah 160 item seed 777 yang dibuat setelah latihan dan tidak pernah dipakai; skornya base 80/160, adapter 128/160. `eval_general.jsonl` adalah smoke test 40 item (instruksi, matematika, pengetahuan, JSON) dengan kunci di field `gold`; skornya tidak dihitung oleh `evaluate.py`. Keduanya hanya fixture evaluasi, dan sha `eval_fresh.jsonl` terdaftar di `EVAL_SHAS` sehingga `eval_submission.py` menolak set yang berubah.
+`eval_fresh.jsonl` adalah 160 item seed 777 yang dibuat setelah latihan, dipakai sekali sebagai validasi sweep dan tidak pernah untuk training; skornya base 80/160, adapter 128/160. `eval_general.jsonl` adalah smoke test 40 item (instruksi, matematika, pengetahuan, JSON) dengan kunci di field `gold`; skornya tidak dihitung oleh `evaluate.py`. Keduanya hanya fixture evaluasi, dan sha `eval_fresh.jsonl` terdaftar di `EVAL_SHAS` sehingga `eval_submission.py` menolak set yang berubah.
 
 `eval_submission.py --adapter-path <dir>` menilai adapter lokal (dipakai untuk kandidat sweep) tanpa mengubah adapter publik yang dipin di `ADAPTER_REV`. Path divalidasi sebelum model dimuat: direktori tidak ada, atau tidak berisi `adapter_config.json` dan `adapter_model.*`, berhenti dengan pesan yang menyebut susunan yang diharapkan, bukan jatuh ke jalur Hub.
 
