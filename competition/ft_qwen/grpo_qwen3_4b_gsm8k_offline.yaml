@@ -1,0 +1,40 @@
+# Offline GRPO — Qwen3-4B-Instruct-2507 on GSM8K, rewards = exact answer + White Circle math-quality policies.
+# Data: completions from the base model, priced by `halo run score-offline-grpo competition/ft_qwen/rewards_gsm8k.yaml`.
+# Launch: halo launch grpo/offline competition/ft_qwen/grpo_qwen3_4b_gsm8k_offline.yaml
+
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: sdpa
+
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules: '.*(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)'
+
+dataset:
+- competition/ft_qwen/data/train_scored_s8.jsonl
+test_size: 0.01
+
+loss_type: dapo
+initial_min_log_prob: -0.5
+
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+num_train_epochs: 1.0
+max_steps: 396
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+learning_rate: 1.0e-05
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 5
+
+max_prompt_length: 512
+max_completion_length: 768
+
+output_dir: competition/ft_qwen/out
+save_strategy: steps
+save_steps: 100
+save_total_limit: 1
+save_only_model: true
+logging_steps: 5
+report_to: []

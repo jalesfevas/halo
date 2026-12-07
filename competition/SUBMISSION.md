@@ -1,42 +1,59 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
-
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: `ft-hf`
+- Model: `Qwen/Qwen3-4B-Instruct-2507`
+- Category (optimization tracks): —
+- Reference row (optimization tracks): —
+- Best-use tracks: modal, white-circle
+- Team lead: @jalesfevas
+- Branch of the public fork that holds the final code: `ft-hf`
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+I post-trained Qwen3-4B-Instruct-2507 with Halo's offline GRPO trainer on 200 GSM8K training
+prompts. Each prompt has eight completions sampled from the base model; Halo prices every
+completion with an accuracy term (exact match of the last `\boxed{...}` value) plus a White Circle
+`math_quality` term worth 0.5 × the fraction of four live policies that do not flag it. The
+White Circle verdicts are half of every reward, not a side experiment: the recipe and the scored
+rows ship with the submission, so the pipeline can be rerun without the API key.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+GSM8K exact match on 500 held-out test items, greedy decoding, identical prompt template,
+three separate greedy passes per model, seed 42, one B200:
+
+- base Qwen3-4B-Instruct-2507: **0.864** (432/500)
+- this adapter: **0.880** (440/500)
+
+Paired McNemar on the same items: +13 / −5 changed answers, **p = 0.096**. Small, directionally
+positive, not significant at 0.05.
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+python competition/ft_qwen/eval_gsm8k.py \
+  --eval https://huggingface.co/datasets/jalesfeva/gsm8k-halo-wc/resolve/main/test500.jsonl \
+  --model both --adapter-path jalesfeva/qwen3-4b-gsm8k-wc-lora --max-new 512
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+One B200, about 45 minutes for both models on 500 items. Training: `bash competition/ft_qwen/train.sh`
+(downloads the scored data, then `halo launch grpo/offline …`, about 9 minutes of training).
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+Nothing. The GSM8K questions and answers are `openai/gsm8k` (`main` split); the base model is
+`Qwen/Qwen3-4B-Instruct-2507`; the White Circle policy definitions follow Halo's own
+`examples/grpo/online/whitecircle` schema.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+GSM8K is nearly saturated for this model: only 36 of 200 prompts had any reward spread across
+eight completions, so the learning signal is thin and the measured gain is one item per 60.
+The adapter loses some items it used to get right. I did not run online GRPO: the Halo training
+image has no vLLM and the official docs give no online-GRPO recipe for Modal. I did not tune the
+policy set beyond four math-quality rules.
 
 ## Acknowledgment
 

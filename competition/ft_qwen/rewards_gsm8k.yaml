@@ -1,0 +1,10 @@
+# Reward terms for offline GSM8K scoring: exact answer plus White Circle math-quality policies.
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+rewards:
+  - source: accuracy
+  - source: whitecircle
+    name: math_quality
+    environment_id: 3840e681-4434-4bdd-b368-507574ca0bdc
+    policies: [7270d80c-c954-4698-aa28-6f83a541e597, 3f584c1b-f0c5-46fd-af90-f05b997bf2d6, 50248e86-bff8-4c9e-8e38-26263769eaf1, 465979c6-9bdf-4587-83d8-5cb8365ee064]
+    weight: 0.5
+    max_concurrency: 16
