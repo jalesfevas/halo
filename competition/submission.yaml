@@ -121,7 +121,7 @@ finetune:
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
   used: "Modal: all GPU training, data generation and evaluation; White Circle: math_quality policy verdicts used as half of every training reward and as the supplementary policy metric"          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  url: "https://huggingface.co/spaces/jalesfeva/qwen3-gsm8k-wc"
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -150,7 +150,7 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/jalesfeva/qwen3-gsm8k-wc"  # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
@@ -158,7 +158,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
 artifacts: []       # paths with logs, traces or profiles
 agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
 notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+limitations: "GSM8K is saturated for this model: only 36 of 200 prompts had any reward spread across eight completions, so the measured gain is small (0.864 -> 0.880, McNemar p = 0.096, not significant). Online GRPO was not used because the Halo training image has no vLLM and the official docs publish no online-GRPO recipe for Modal. The policy set was not tuned beyond four math-quality rules."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
