@@ -39,6 +39,7 @@ McNemar p = 0.096 (+13 / −5). Small and not significant; reported as such.
 - `competition/ft_qwen/rewards_gsm8k.yaml` — reward terms used to score the completions.
 - `competition/ft_qwen/eval_gsm8k.py` — token-free evaluation (base and adapter, greedy).
 - `competition/ft_qwen/gen_gsm8k.py` — Modal script that sampled the completions.
+- `competition/ft_qwen/score_gsm8k.py` — Modal CPU script that priced every completion with `halo run score-offline-grpo`.
 - `competition/ft_qwen/build_gsm8k.py` — builds the 200/500 JSONL files from `openai/gsm8k`.
 - `competition/ft_qwen/train.sh` — downloads the scored data and launches training.
 

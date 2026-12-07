@@ -1,0 +1,43 @@
+✓ Initialized. View run at 
+https://modal.com/apps/fahlevirinto09/main/ap-mQ8JUeK9TSA2LWrMwl0y7T
+✓ Created objects.
+├── ✓ Uploaded /root/halo-competition-study/modal-pilot/p28/train_clean.py
+├── ✓ Uploaded /tmp/halo-clean-311
+└── ✓ Created Function run.
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.03 (build 286725635)
+PyTorch Version 2.11.0a0+a6c236b
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+{
+ "rc": 0,
+ "stdout": "016 >> \n\nTraining completed. Do not forget to share your model on huggingface.co/models =)\n\n\n\n                                                 \n{'train_runtime': '820.7', 'train_samples_per_second': '3.86', 'train_steps_per_second': '0.483', 'train_loss': '0.01153', 'negative/logps_mean': '-0.1835', 'negative/logps_std': '0', 'negative/logps_min': '-0.1835', 'negative/logps_max': '-0.1835', 'negative/logps_range': '0', 'negative/logps_unclamped_mean': '-0.2951', 'negative/logps_unclamped_std': '0', 'negative/logps_unclamped_min': '-0.2951', 'negative/logps_unclamped_max': '-0.2951', 'negative/logps_unclamped_range': '0', 'negative/pg_objective_mean': '-1.029', 'negative/pg_objective_std': '0', 'negative/pg_objective_min': '-1.029', 'negative/pg_objective_max': '-1.029', 'negative/pg_objective_range': '0', 'positive/logps_mean': '-0.2286', 'positive/logps_std': '0.06475', 'positive/logps_min': '-0.3258', 'positive/logps_max': '-0.1508', 'positive/logps_range': '0.1751', 'positive/pg_objective_mean': '0.06223', 'positive/pg_objective_std': '0.105', 'positive/pg_objective_min': '0', 'positive/pg_objective_max': '0.2862', 'positive/pg_objective_range': '0.2862', 'min_log_prob_restriction': '-2.994', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 930444, 'epoch': '2'}\n\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 396/396 [13:40<00:00,  1.87s/it]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 396/396 [13:40<00:00,  2.07s/it]\n12/07/2026 05:13:43 - INFO - halo.entrypoints.script - Offline GRPO training completed successfully!\n",
+ "stderr": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\n100   283  100   283    0     0   5370      0 --:--:-- --:--:-- --:--:--  5442\n\n100 1608k  100 1608k    0     0  13.7M      0 --:--:-- --:--:-- --:--:-- 13.7M\n/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.\n  warnings.warn(f\"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.\", FutureWarning)\n[INFO|training_args.py:1845] 2026-12-07 04:59:37,676 >> PyTorch: setting up devices\n"
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/fahlevirinto09/main/ap-mQ8JUeK9TSA2LWrMwl0y7T
+rc=0
