@@ -35,20 +35,14 @@ class TestExtract(unittest.TestCase):
 class TestMatch(unittest.TestCase):
     def test_decimal_and_text(self):
         self.assertTrue(ev.answers_match('1,000', '1000'))
-        self.assertTrue(ev.answers_match('42.0', 42))
-        self.assertTrue(ev.answers_match('1e3', '1000'))
+        self.assertFalse(ev.answers_match('42.0', 42))  # strict string equality, same as Halo accuracy
+        self.assertFalse(ev.answers_match('1e3', '1000'))
         self.assertTrue(ev.answers_match(' 4 ', 'Natalia sold it for $4. #### 4'))
-        self.assertTrue(ev.answers_match('012', '12'))
+        self.assertFalse(ev.answers_match('012', '12'))
         self.assertFalse(ev.answers_match('17', '7'))
         self.assertFalse(ev.answers_match('1_0', '10'))
-        # Only plain decimal text takes the numeric path; non-words compare as text and never as numbers.
-        self.assertIsNone(ev._number('NaN'))
-        self.assertIsNone(ev._number('Infinity'))
-        self.assertIsNone(ev._number('1_0'))
-        self.assertIsNone(ev._number('nan'))
         self.assertFalse(ev.answers_match('NaN', '0'))
-        # Decimal, not float: exact on values beyond double precision.
-        self.assertTrue(ev.answers_match('1e999', '1' + '0' * 999))
+        self.assertFalse(ev.answers_match('1e999', '1' + '0' * 999))
         self.assertFalse(ev.answers_match('100000000000000000001', '100000000000000000000'))
         self.assertTrue(ev.answers_match('\\frac{1}{2}', '\\frac{1}{2}'))
         self.assertFalse(ev.answers_match('\\frac{1}{2}', '0.5'))

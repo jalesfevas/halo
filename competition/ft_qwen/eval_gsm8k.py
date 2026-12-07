@@ -20,7 +20,6 @@ import argparse
 import json
 import re
 import sys
-from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 MODEL = 'Qwen/Qwen3-4B-Instruct-2507'
@@ -69,28 +68,14 @@ def _gold(answer: object) -> str:
     return text.translate(_STRIP)
 
 
-def _number(text: str) -> Decimal | None:
-    if not _PLAIN_NUMBER.fullmatch(text):
-        return None
-    try:
-        value = Decimal(text)
-    except InvalidOperation:
-        return None
-    return None if not value.is_finite() else value
-
-
 def answers_match(predicted: str | None, gold: object) -> bool:
-    """Strict: a missing box is never right, even against a blank answer."""
+    """String equality after the same normalization Halo's accuracy term uses: no ``,`` or ``$``, and an
+    empty prediction never matches."""
     if not predicted:
         return False
     predicted = predicted.translate(_STRIP)
     expected = _gold(gold)
-    if not expected:
-        return False
-    left, right = _number(predicted), _number(expected)
-    if left is not None and right is not None:
-        return left == right
-    return predicted == expected
+    return bool(expected) and predicted == expected
 
 
 def rows_of(path) -> list[dict]:

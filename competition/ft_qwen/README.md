@@ -28,10 +28,10 @@ prompt / 768 completion tokens, DAPO loss, one B200 on Modal.
 
 | model | correct | exact match |
 |---|---:|---:|
-| base | 432/500 | 0.864 |
-| adapter | 440/500 | 0.880 |
+| base | 422/500 | 0.844 |
+| adapter | 432/500 | 0.864 |
 
-McNemar p = 0.096 (+13 / −5). Small and not significant; reported as such.
+Exact string match, the same rule as the training reward. McNemar p = 0.064 (+17 / −7); the gain is ten items, and seven questions the base had right now fail.
 
 ## Files
 
@@ -55,6 +55,6 @@ python competition/ft_qwen/eval_gsm8k.py \
 
 ## Limits
 
-GSM8K is saturated for this model: only 36/200 prompts had reward spread, so GRPO has little to
-learn from and the gain is one item per 60. Online GRPO was not used because the training image has
+GSM8K is close to ceiling for this model: only 36 of 200 training questions had reward spread, so
+most groups gave GRPO nothing to separate. Online GRPO was not used because the training image has
 no vLLM and the official docs publish no online-GRPO recipe for Modal.

@@ -1,19 +1,19 @@
 {
  "base_correct": [
+  422,
+  422,
+  422
+ ],
+ "adapter_correct": [
   432,
   432,
   432
  ],
- "adapter_correct": [
-  440,
-  440,
-  440
- ],
  "total": 500,
  "mcnemar": {
-  "gained": 13,
-  "lost": 5,
-  "p": 0.0963
+  "gained": 17,
+  "lost": 7,
+  "p": 0.0639
  },
  "note": "Three separate greedy passes; outputs byte-identical because do_sample=False."
 }

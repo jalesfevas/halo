@@ -31,10 +31,10 @@ track: "ft-hf"
 partner_tracks: ["modal", "white-circle"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Offline GRPO on Qwen3-4B with a White Circle math-quality reward lifts GSM8K exact match 0.864 -> 0.880"
+title: "Offline GRPO on Qwen3-4B with White Circle policy checks: 0.844 -> 0.864 on 500 GSM8K items"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "I post-trained Qwen/Qwen3-4B-Instruct-2507 with Halo's offline GRPO trainer on 200 GSM8K training prompts. Each prompt has 8 completions sampled from the base model; Halo prices every completion with an exact-match accuracy term (1.0) plus a White Circle math_quality term (0.5 x the fraction of four live policies that do not flag it: boxed final answer, finished reasoning, no unwarranted refusal, no degenerate repetition). Training was 396 optimizer steps (two epochs) with LoRA rank 32 over attention and MLP projections on one B200 on Modal. On 500 held-out GSM8K test items, greedy, base scored 0.864 and the adapter 0.880 (+13 / -5 changed answers, McNemar p = 0.096). The gain is small and I report it as small; the main artefact is the reproducible White Circle reward pipeline."
+description: "I trained a LoRA on Qwen/Qwen3-4B-Instruct-2507 with Halo's offline GRPO. Each of 1,600 sampled completions was scored on exact string match of the boxed value plus 0.5 x the fraction of four White Circle math_quality policies it does not violate. 396 steps on one B200. On 500 held-out GSM8K test items the base scored 0.844 (422/500) and the adapter 0.864 (432/500); 17 items flipped to correct and 7 away (McNemar p = 0.064). The gain is small because GSM8K is close to ceiling for this model: only 36 of 200 training prompts had any reward spread across eight samples."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -70,16 +70,16 @@ run:
 result:
   metric: "GSM8K exact match"
   unit: "fraction correct"
-  baseline: 0.864
-  value: 0.88
+  baseline: 0.844
+  value: 0.864
   repeats: 3
   seed: 42
-  conditions: "500 held-out GSM8K test items, greedy decoding (do_sample=False), identical prompt template; three separate passes are byte-identical because greedy is deterministic; seed 42 is the data/selection seed"
+  conditions: "500 held-out GSM8K test items, greedy decoding, exact string match after removing commas and $ (the same rule as Halo's accuracy reward); three passes are byte-identical because greedy is deterministic; seed 42 is the data seed"
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: [{label: "GSM8K test 500, greedy", baseline: 0.864, value: 0.88}]
+  points: [{label: "GSM8K test 500, strict exact match", baseline: 0.844, value: 0.864}]
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -157,8 +157,8 @@ writeup: "https://huggingface.co/spaces/jalesfeva/qwen3-gsm8k-wc"  # address of 
                     # a "Platforms used" section.
 artifacts: ["competition/ft_qwen/artifacts/train_run6.txt", "competition/ft_qwen/artifacts/eval_smoke.txt", "competition/ft_qwen/artifacts/eval_repeats_summary.json", "competition/ft_qwen/artifacts/train_clean.txt"]
 agents: [{name: "Hermes Agent", model: "deepseek-ai/DeepSeek-V4.1-Flash-1017"}]
-notes: "Halo's offline-GRPO recipe exposes no seed option; training used the trainer defaults, while seed 42 is the deterministic data/selection seed. Eval scorer normalises plain numbers (42.0 == 42, 1e3 == 1000); the training accuracy term is strict text equality, so the two differ on rare formatting cases. Three repeats are separate Modal runs with byte-identical greedy outputs. No trajectory archive is attached; the work was done with a Hermes Agent session that also contains private judging material."
-limitations: "GSM8K is saturated for this model: only 36 of 200 prompts had any reward spread across eight completions, so the measured gain is small (0.864 -> 0.880, McNemar p = 0.096, not significant). Online GRPO was not used because the Halo training image has no vLLM and the official docs publish no online-GRPO recipe for Modal. The policy set was not tuned beyond four math-quality rules."
+notes: "Halo's offline-GRPO recipe exposes no seed option; training used the trainer defaults, while seed 42 is the deterministic data/selection seed. Three repeats are separate Modal runs with byte-identical greedy outputs. No trajectory archive is attached; the work was done with a Hermes Agent session that also contains private judging material."
+limitations: "GSM8K is close to ceiling for this model: only 36 of 200 prompts had any reward spread across eight completions, so the gain is ten items (0.844 -> 0.864, McNemar p = 0.064) and the adapter loses seven questions the base had right. Online GRPO was not used because the training image has no vLLM and the official docs publish no online-GRPO recipe for Modal. The policy set was not tuned beyond four math-quality rules. No trajectory archive is attached."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

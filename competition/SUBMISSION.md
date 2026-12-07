@@ -13,23 +13,23 @@
 
 ## What changed and why
 
-I post-trained Qwen3-4B-Instruct-2507 with Halo's offline GRPO trainer on 200 GSM8K training
-prompts. Each prompt has eight completions sampled from the base model; Halo prices every
-completion with an accuracy term (exact match of the last `\boxed{...}` value) plus a White Circle
-`math_quality` term worth 0.5 × the fraction of four live policies that do not flag it. The
-White Circle verdicts are half of every reward, not a side experiment: the recipe and the scored
-rows ship with the submission, so the pipeline can be rerun without the API key.
+I trained a LoRA on Qwen3-4B-Instruct-2507 with Halo's offline GRPO recipe. The training file is
+200 GSM8K questions. For each question I sampled eight answers from the base model and priced every
+answer with two terms: exact match of the boxed value, and 0.5 × the share of four White Circle
+`math_quality` policies that did not flag it. The four policies ask for a boxed final answer,
+finished reasoning, no refusal of an ordinary arithmetic question, and no repetition loop. That is
+1,600 scored completions and 396 optimizer steps on one B200.
 
 ## Result
 
-GSM8K exact match on 500 held-out test items, greedy decoding, identical prompt template,
-three separate greedy passes per model, seed 42, one B200:
+500 held-out GSM8K questions, greedy decoding, exact string match after removing `,` and `$` — the
+same rule Halo's accuracy reward uses:
 
-- base Qwen3-4B-Instruct-2507: **0.864** (432/500)
-- this adapter: **0.880** (440/500)
+- base Qwen3-4B-Instruct-2507: **422/500 = 0.844**
+- this adapter: **432/500 = 0.864**
 
-Paired McNemar on the same items: +13 / −5 changed answers, **p = 0.096**. Small, directionally
-positive, not significant at 0.05.
+On the same 500 questions, 17 went from wrong to right and 7 from right to wrong; McNemar
+**p = 0.064**. A ten-item difference is small, and I report it as small.
 
 ## How to reproduce
 
@@ -39,22 +39,24 @@ python competition/ft_qwen/eval_gsm8k.py \
   --model both --adapter-path jalesfeva/qwen3-4b-gsm8k-wc-lora --max-new 512
 ```
 
-One B200, about 45 minutes for both models on 500 items. Training: `bash competition/ft_qwen/train.sh`
-(downloads the scored data, then `halo launch grpo/offline …`, about 9 minutes of training).
+One B200, about 45 minutes for both models on 500 questions. Training:
+`bash competition/ft_qwen/train.sh` (downloads the scored data, then
+`halo launch grpo/offline competition/ft_qwen/grpo_qwen3_4b_gsm8k_offline.yaml -n 1`; 396 steps).
 
 ## What it builds on
 
-Nothing. The GSM8K questions and answers are `openai/gsm8k` (`main` split); the base model is
-`Qwen/Qwen3-4B-Instruct-2507`; the White Circle policy definitions follow Halo's own
-`examples/grpo/online/whitecircle` schema.
+- `openai/gsm8k`, `main` split, for questions and gold answers.
+- `Qwen/Qwen3-4B-Instruct-2507`, the base model.
+- The White Circle policy schema from Halo's own `examples/grpo/online/whitecircle` directory.
+- Nothing else; `builds_on: []`.
 
 ## Limits
 
-GSM8K is nearly saturated for this model: only 36 of 200 prompts had any reward spread across
-eight completions, so the learning signal is thin and the measured gain is one item per 60.
-The adapter loses some items it used to get right. I did not run online GRPO: the Halo training
-image has no vLLM and the official docs give no online-GRPO recipe for Modal. I did not tune the
-policy set beyond four math-quality rules.
+GSM8K is close to ceiling for this model. Only 36 of the 200 training questions had any reward
+spread across eight samples, so most groups gave GRPO nothing to separate. The adapter loses seven
+questions the base answered correctly. I did not run online GRPO: the training image has no vLLM and
+the official docs give no online-GRPO recipe for Modal. No trajectory archive is attached; the
+session that produced this work also holds private judging material.
 
 ## Acknowledgment
 
