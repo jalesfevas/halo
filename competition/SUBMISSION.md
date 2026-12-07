@@ -62,4 +62,4 @@ session that produced this work also holds private judging material.
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
-- Rules read and accepted by: <@862522802161844294>s, 2026-12-07
+- Rules read and accepted by: @jalesfevas, 2026-12-07
