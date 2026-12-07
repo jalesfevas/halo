@@ -26,7 +26,7 @@ Exact match, all four fields, no repair, greedy decoding, reasoning effort low, 
 - **fresh set, 160 items generated after training at seed 777, used once as sweep validation, never trained on:** base
   **80/160 = 0.500**, adapter **128/160 = 0.800**.
 
-The gain is format compliance, not reconciliation: stripping only the Markdown fences from the base output lifts it to
+Training used `train.jsonl` as published, which counts one failed transfer as paid on `INV-TR-17`; a corrected file (`train_corrected.jsonl`) and its 127/160 retrain are published. The gain is format compliance, not reconciliation: stripping only the Markdown fences from the base output lifts it to
 **141/160**, and the base with three worked examples scores **151/160** and beats the adapter.
 
 ## How to reproduce

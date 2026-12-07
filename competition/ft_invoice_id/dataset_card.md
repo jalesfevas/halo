@@ -68,7 +68,7 @@ the numbers and the mistakes stay as they happened.
 
 ## Training-data provenance and the retrain
 
-`train.jsonl` is the 37-row set with `INV-TR-17` corrected (a failed transfer is no longer counted; sha256 `9c541f1d…`). The submitted adapter was trained on the earlier file, preserved byte-for-byte as `train_v1_trained_on.jsonl` (sha256 `3295c7e2…`). Retraining on the corrected file with the same command scored 127/160 = 0.79375 against the submitted adapter's 138/160; 13 of the 14 lost items are abstention cases. Per-item predictions for that retrain are in `predictions/retrain_v2/`. Both files and both prediction sets are published so the difference can be checked instead of trusted.
+`train.jsonl` is the 37-row file the submitted adapter was trained on (sha256 `3295c7e2…`); it counts one failed transfer as paid on `INV-TR-17`, and `build_train.py` reproduces it by default. `train_corrected.jsonl` fixes that label (sha256 `9c541f1d…`). Retraining on the corrected file with the same command scored 127/160 = 0.79375 against the submitted adapter's 138/160; 13 of the 14 lost items are abstention cases. Per-item predictions for that retrain are in `predictions/retrain_v2/`. Both files and both prediction sets are published so the difference can be checked instead of trusted.
 
 ## Seed sweep
 
