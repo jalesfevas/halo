@@ -1,0 +1,43 @@
+✓ Initialized. View run at 
+https://modal.com/apps/fahlevirinto09/main/ap-PITW7jNEBaUmhGQJOlO5jB
+✓ Created objects.
+├── ✓ Uploaded /root/halo-competition-study/modal-pilot/p28/eval_smoke.py
+├── ✓ Uploaded /root/halo-competition-study/gsm8k/test4.jsonl
+├── ✓ Uploaded /root/halo-ft-qwen
+└── ✓ Created Function smoke.
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.03 (build 286725635)
+PyTorch Version 2.11.0a0+a6c236b
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+{
+ "rc": 0,
+ "stdout": "{\n \"base\": {\n  \"correct\": 4,\n  \"total\": 4,\n  \"exact_match\": 1.0\n },\n \"adapter\": {\n  \"correct\": 4,\n  \"total\": 4,\n  \"exact_match\": 1.0\n }\n}\n",
+ "stderr": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n\nFetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]\nFetching 3 files:  33%|\u2588\u2588\u2588\u258e      | 1/3 [00:02<00:05,  2.71s/it]\nFetching 3 files:  67%|\u2588\u2588\u2588\u2588\u2588\u2588\u258b   | 2/3 [00:11<00:06,  6.11s/it]\nFetching 3 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3/3 [00:11<00:00,  3.53s/it]\nFetching 3 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3/3 [00:11<00:00,  3.89s/it]\n\nLoading weights:   0%|          | 0/398 [00:00<?, ?it/s]\nLoading weights:  19%|\u2588\u2589        | 75/398 [00:00<00:00, 744.13it/s]\nLoading weights:  38%|\u2588\u2588\u2588\u258a      | 150/398 [00:00<00:00, 709.93it/s]\nLoading weights:  56%|\u2588\u2588\u2588\u2588\u2588\u258c    | 222/398 [00:00<00:00, 701.91it/s]\nLoading weights:  74%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e  | 293/398 [00:00<00:00, 650.07it/s]\nLoading weights:  90%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588 | 359/398 [00:00<00:00, 597.92it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 398/398 [00:00<00:00, 643.62it/s]\n"
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/fahlevirinto09/main/ap-PITW7jNEBaUmhGQJOlO5jB

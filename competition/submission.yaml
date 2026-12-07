@@ -155,7 +155,7 @@ writeup: "https://huggingface.co/spaces/jalesfeva/qwen3-gsm8k-wc"  # address of 
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/ft_qwen/artifacts/train_run6.log", "competition/ft_qwen/artifacts/eval_smoke.log", "competition/ft_qwen/artifacts/eval_repeats_summary.json"]
+artifacts: ["competition/ft_qwen/artifacts/train_run6.txt", "competition/ft_qwen/artifacts/eval_smoke.txt", "competition/ft_qwen/artifacts/eval_repeats_summary.json"]
 agents: [{name: "Hermes Agent", model: "deepseek-ai/DeepSeek-V4.1-Flash-1017"}]
 notes: "Eval scorer normalises plain numbers (42.0 == 42, 1e3 == 1000); the training accuracy term is strict text equality, so the two differ on rare formatting cases. Three repeats are separate Modal runs with byte-identical greedy outputs. No trajectory archive is attached; the work was done with a Hermes Agent session that also contains private judging material."
 limitations: "GSM8K is saturated for this model: only 36 of 200 prompts had any reward spread across eight completions, so the measured gain is small (0.864 -> 0.880, McNemar p = 0.096, not significant). Online GRPO was not used because the Halo training image has no vLLM and the official docs publish no online-GRPO recipe for Modal. The policy set was not tuned beyond four math-quality rules."

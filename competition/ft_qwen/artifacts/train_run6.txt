@@ -1,0 +1,44 @@
+✓ Initialized. View run at 
+https://modal.com/apps/fahlevirinto09/main/ap-Y5qmEFPJSLbiqt9aqElLHj
+✓ Created objects.
+├── ✓ Uploaded /root/halo-competition-study/modal-pilot/p28/train_gsm8k.py
+├── ✓ Uploaded /root/halo-ft-qwen
+└── ✓ Created Function train.
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.03 (build 286725635)
+PyTorch Version 2.11.0a0+a6c236b
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+{
+ "rc": 0,
+ "stdout": "a\": 5000000,\n    \"rope_type\": \"default\"\n  },\n  \"sliding_window\": null,\n  \"tie_word_embeddings\": true,\n  \"transformers_version\": \"5.24.1\",\n  \"use_cache\": true,\n  \"use_sliding_window\": false,\n  \"vocab_size\": 151936\n}\n\n12/07/2026 00:43:26 - INFO - halo.checkpoint.parallel.adapters - Saved PEFT adapters to /out/gsm8k/ckpt3/checkpoint-396\n12/07/2026 00:43:26 - INFO - halo.checkpoint.parallel.sidecars - \u2713 Persisted LR scheduler to /out/gsm8k/ckpt3/checkpoint-396\n[INFO|trainer.py:2003] 2026-12-07 00:43:26,787 >> \n\nTraining completed. Do not forget to share your model on huggingface.co/models =)\n\n\n\n                                                 \n{'train_runtime': '487.3', 'train_samples_per_second': '6.501', 'train_steps_per_second': '0.813', 'train_loss': '0.01153', 'negative/logps_mean': '-0.1822', 'negative/logps_std': '0', 'negative/logps_min': '-0.1822', 'negative/logps_max': '-0.1822', 'negative/logps_range': '0', 'negative/logps_unclamped_mean': '-0.296', 'negative/logps_unclamped_std': '0', 'negative/logps_unclamped_min': '-0.296', 'negative/logps_unclamped_max': '-0.296', 'negative/logps_unclamped_range': '0', 'negative/pg_objective_mean': '-1.029', 'negative/pg_objective_std': '0', 'negative/pg_objective_min': '-1.029', 'negative/pg_objective_max': '-1.029', 'negative/pg_objective_range': '0', 'positive/logps_mean': '-0.2269', 'positive/logps_std': '0.06285', 'positive/logps_min': '-0.3174', 'positive/logps_max': '-0.1477', 'positive/logps_range': '0.1697', 'positive/pg_objective_mean': '0.0622', 'positive/pg_objective_std': '0.1049', 'positive/pg_objective_min': '0', 'positive/pg_objective_max': '0.286', 'positive/pg_objective_range': '0.286', 'min_log_prob_restriction': '-2.994', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 930444, 'epoch': '2'}\n\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 396/396 [08:07<00:00,  1.10s/it]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 396/396 [08:07<00:00,  1.23s/it]\n12/07/2026 00:43:26 - INFO - halo.entrypoints.script - Offline GRPO training completed successfully!\n",
+ "stderr": "/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.\n  warnings.warn(f\"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.\", FutureWarning)\n[INFO|training_args.py:1845] 2026-12-07 00:35:00,977 >> PyTorch: setting up devices\n"
+}
+Stopping app - local entrypoint completed.
+[modal-client] 2026-12-07T07:43:46+0700 Timed out waiting for final app logs.
+✓ App completed. View run at 
+https://modal.com/apps/fahlevirinto09/main/ap-Y5qmEFPJSLbiqt9aqElLHj
+rc=0

@@ -9,6 +9,7 @@
 - Best-use tracks: modal, white-circle
 - Team lead: @jalesfevas
 - Branch of the public fork that holds the final code: `ft-hf`
+- Writeup: <https://huggingface.co/spaces/jalesfeva/qwen3-gsm8k-wc>
 
 ## What changed and why
 
