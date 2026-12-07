@@ -56,8 +56,8 @@ python competition/ft_qwen/eval_gsm8k.py \
 
 ## Limits
 
-Only 107 of the 1,000 training questions had reward spread; 836 were all-correct, so most groups
-gave GRPO nothing to separate. The adapter loses six questions the base answered correctly. The
+Only 107 of the 1,000 training questions had accuracy spread (139 had any reward spread); 836 were
+all-correct on accuracy, so most groups gave GRPO nothing to separate. The adapter loses six questions the base answered correctly. The
 evaluation is one 500-item GSM8K set; no second held-out set was measured. Online GRPO was not used
 because the training image has no vLLM and the official docs publish no online-GRPO recipe for
 Modal.

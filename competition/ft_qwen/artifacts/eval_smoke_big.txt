@@ -1,6 +1,8 @@
-base 4/4, adapter 4/4 on the 4-item smoke set, with the adapter pulled from
-https://huggingface.co/jalesfeva/qwen3-4b-gsm8k-wc-lora
-(sha256 of adapter_model.safetensors: 33ec128209510a8b343ab32f...).
+Modal log excerpt (big_smoke.log):
 
-Modal app: ap-SBYl5qIFR0NJHVL6MnkeTS, exit 0.
-Command: modal run eval_smoke.py
+{
+ "rc": 0,
+ "stdout": "{\n \"base\": {\n  \"correct\": 4,\n  \"total\": 4,\n  \"exact_match\": 1.0\n },\n \"adapter\": {\n  \"correct\": 4,\n  \"total\": 4,\n  \"exact_match\": 1.0\n }\n}\n",
+ "stderr": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n\nFetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]\nFetching 3 files:  33%|\u2588\u2588\u2588\u258e      | 1/3 [00:00<00:01,  1.06it/s]\nFetching 3 files:  67%|\u2588\u2588\u2588\u2588\u2588\u2588\u258b   | 2/3 [00:06<00:03,  3.69s/it]\nFetching 3 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3/3 [00:11<00:00,  4.22s/it]\nFetching 3 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 3/3 [00:11<00:00,  3.80s/it]\n\nLoading weights:   0%|          | 0/398 [00:00<?, ?it/s]\nLoading weights:  18%|\u2588\u258a        | 71/398 [00:00<00:00, 709.57it/s]\nLoading weights:  36%|\u2588\u2588\u2588\u258c      | 142/398 [00:00<00:00, 696.43it/s]\nLoading weights:  53%|\u2588\u2588\u2588\u2588\u2588\u258e    | 212/398 [00:00<00:00, 584.17it/s]\nLoading weights:  73%|\u2588\u2588\u2588\u2588\u2588\u25
+
+App: https://modal.com/apps/fahlevirinto09/main/ap-SBYl5qIFR0NJHVL6MnkeTS

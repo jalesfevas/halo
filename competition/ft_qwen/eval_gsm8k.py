@@ -5,7 +5,7 @@ Runs on the evaluation node: one GPU, the public Halo image, no installs, no tok
 `--adapter-path` (the checkpoint folder that holds `adapter_config.json`). Generation is greedy with the
 model's own chat template, and the scorer is `extract_answer` / `answers_match` in this file, the same
 strict rule as the trainer's `accuracy` term: the last balanced `\\boxed{...}`, `$`, `,` and spaces
-dropped, numbers compared as decimals and everything else as text.
+dropped, then exact string equality (no numeric tolerance).
 
 Each input row is `{"prompt": <text or [{"role", "content"}, ...]>, "answer": <text>}`, with an
 optional `id`; a GSM8K answer keeps only its text after `####`.
@@ -170,18 +170,23 @@ def attach_adapter(model, path: Path):
     return model
 
 
-def run(rows: list[dict], tok, model, max_new: int) -> dict:
+def run(rows: list[dict], tok, model, max_new: int, batch: int = 8) -> dict:
+    """Greedy generation in padded batches; order is preserved."""
     import torch
 
-    def generate(row: dict) -> str:
-        text = tok.apply_chat_template(row['prompt'], tokenize=False, add_generation_prompt=True)
-        enc = tok(text, add_special_tokens=False, return_tensors='pt').to('cuda:0')
+    texts = [tok.apply_chat_template(row['prompt'], tokenize=False, add_generation_prompt=True) for row in rows]
+    texts_out: list[str] = []
+    for i in range(0, len(texts), batch):
+        chunk = texts[i:i + batch]
+        enc = tok(chunk, add_special_tokens=False, return_tensors='pt', padding=True, truncation=True,
+                  max_length=512).to('cuda:0')
         with torch.inference_mode():
             out = model.generate(**enc, do_sample=False, num_beams=1, max_new_tokens=max_new, use_cache=True,
                                  pad_token_id=tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id)
-        return tok.decode(out[0, enc['input_ids'].shape[1]:], skip_special_tokens=True)
-
-    return score(rows, generate)
+        cut = enc['input_ids'].shape[1]
+        texts_out.extend(tok.decode(seq[cut:], skip_special_tokens=True) for seq in out)
+    correct = sum(answers_match(extract_answer(text), row['answer']) for row, text in zip(rows, texts_out))
+    return {'correct': correct, 'total': len(rows), 'exact_match': correct / len(rows) if rows else 0.0}
 
 
 def main() -> None:
@@ -190,6 +195,7 @@ def main() -> None:
     ap.add_argument('--eval', type=str, required=True, help='JSONL rows of {prompt, answer}, local path or https URL')
     ap.add_argument('--adapter-path', type=str, default=None, help='local PEFT adapter directory or public Hub repo id')
     ap.add_argument('--max-new', type=int, default=MAX_NEW, help='new-token cap; greedy decoding ignores any seed')
+    ap.add_argument('--batch', type=int, default=8, help='generation batch size (default 8)')
     args = ap.parse_args()
     if args.max_new < 1:
         raise SystemExit(f'--max-new {args.max_new}: must be at least 1.')
@@ -202,10 +208,10 @@ def main() -> None:
     tok, model = load()
     out = {}
     if args.model in ('base', 'both'):
-        out['base'] = run(rows, tok, model, args.max_new)
+        out['base'] = run(rows, tok, model, args.max_new, args.batch)
     if args.model in ('adapter', 'both'):
         model = attach_adapter(model, args.adapter_path)
-        out['adapter'] = run(rows, tok, model, args.max_new)
+        out['adapter'] = run(rows, tok, model, args.max_new, args.batch)
     print(json.dumps(out, indent=1))
 
 

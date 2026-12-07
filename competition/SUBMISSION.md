@@ -58,8 +58,8 @@ One B200, about 45 minutes for both models on 500 questions. Training:
 
 ## Limits
 
-107 of the 1,000 training questions had any reward spread across eight samples; 836 were
-all-correct, so most groups still gave GRPO nothing to separate. The adapter loses six questions the
+107 of the 1,000 training questions had accuracy spread and 139 had any reward spread across eight
+samples; 836 were all-correct on accuracy, so most groups still gave GRPO nothing to separate. The adapter loses six questions the
 base answered correctly. The evaluation is one 500-item GSM8K set; I did not measure a second
 held-out set. I did not run online GRPO: the training image has no vLLM and the official docs give
 no online-GRPO recipe for Modal. No trajectory archive is attached; the session that produced this

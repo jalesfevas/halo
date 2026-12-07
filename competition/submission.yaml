@@ -34,7 +34,7 @@ partner_tracks: ["modal", "white-circle"]
 title: "Offline GRPO on Qwen3-4B with White Circle policy checks: 0.844 -> 0.916 on 500 GSM8K items"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "I trained a LoRA on Qwen/Qwen3-4B-Instruct-2507 with Halo's offline GRPO. Each of 8,000 sampled completions was scored on exact string match of the boxed value plus 0.5 x the fraction of four White Circle math_quality policies it does not violate. 1,000 steps on one B200 (2,375 s). On 500 held-out GSM8K test items the base scored 0.844 (422/500) and the adapter 0.916 (458/500); 42 items flipped to correct and 6 away (McNemar p = 1.0e-7). The gain is larger than the first run because training used 1,000 prompts instead of 200: 107 of 1,000 prompt groups had reward spread across eight samples, still a minority, but enough to move 36 net items."
+description: "I trained a LoRA on Qwen/Qwen3-4B-Instruct-2507 with Halo's offline GRPO. Each of 8,000 sampled completions was scored on exact string match of the boxed value plus 0.5 x the fraction of four White Circle math_quality policies it does not violate. 1,000 steps on one B200 (2,375 s). On 500 held-out GSM8K test items the base scored 0.844 (422/500) and the adapter 0.916 (458/500); 42 items flipped to correct and 6 away (McNemar p = 1.0e-7). The gain is larger than the first run because training used 1,000 prompts instead of 200: 107 groups had accuracy spread and 139 had any reward spread, still a minority, but enough to move 36 net items."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -107,7 +107,7 @@ finetune:
   recipe: "competition/ft_qwen/grpo_qwen3_4b_gsm8k_offline.yaml"
   command: "bash competition/ft_qwen/train.sh"
   dataset: "https://huggingface.co/datasets/jalesfeva/gsm8k-halo-wc"
-  dataset_code: "competition/ft_qwen/build_gsm8k.py"
+  dataset_code: "competition/ft_qwen/data_pipeline.sh"
   generated_with: ["Modal: Qwen/Qwen3-4B-Instruct-2507", "White Circle: math_quality policies"]
   eval_command: "python competition/ft_qwen/eval_gsm8k.py --eval https://huggingface.co/datasets/jalesfeva/gsm8k-halo-wc/resolve/main/test500.jsonl --model both --adapter-path jalesfeva/qwen3-4b-gsm8k-wc-lora --max-new 512"
   eval_data: "https://huggingface.co/datasets/jalesfeva/gsm8k-halo-wc/resolve/main/test500.jsonl"
@@ -157,8 +157,8 @@ writeup: "https://huggingface.co/spaces/jalesfeva/qwen3-gsm8k-wc"  # address of 
                     # a "Platforms used" section.
 artifacts: ["competition/ft_qwen/artifacts/train_big_clean.txt", "competition/ft_qwen/artifacts/eval_big_repeats_summary.json", "competition/ft_qwen/artifacts/eval_smoke_big.txt", "competition/ft_qwen/artifacts/eval_clean_big.txt"]
 agents: [{name: "Hermes Agent", model: "deepseek-ai/DeepSeek-V4.1-Flash-1017"}]
-notes: "Halo's offline-GRPO recipe exposes no seed option; training used the trainer defaults, while seed 42 is the deterministic data/selection seed. The adapter is checkpoint-1000 from a 1,000-step run trained from a clean clone of the public branch ft-hf-big; training took 2,375 s. Three repeats are separate Modal passes with byte-identical greedy outputs. X @jalesfevaz is the same person as GitHub @jalesfevas. No trajectory archive is attached; the work was done with a Hermes Agent session that also contains private judging material."
-limitations: "The gain is 36 net items (0.844 -> 0.916, McNemar p = 1.0e-7), but the adapter still loses 6 questions the base had right. Only 107 of 1,000 training prompt groups had any reward spread across eight samples; 836 were all-correct. Online GRPO was not used because the training image has no vLLM and the official docs publish no online-GRPO recipe for Modal. The policy set was not tuned beyond four math-quality rules. The evaluation is one 500-item GSM8K set; no second held-out set was measured. No trajectory archive is attached."
+notes: "Halo's offline-GRPO recipe exposes no seed option; training used the trainer defaults, while seed 42 is the deterministic data/selection seed. The adapter is checkpoint-1000 from a 1,000-step run trained from a clean clone of the public branch ft-hf-big; training took 2,375 s. Three repeats ran in one Modal job and produced byte-identical greedy outputs. X @jalesfevaz is the same person as GitHub @jalesfevas. No trajectory archive is attached; the work was done with a Hermes Agent session that also contains private judging material."
+limitations: "The gain is 36 net items (0.844 -> 0.916, McNemar p = 1.0e-7), but the adapter still loses 6 questions the base had right. 107 groups had accuracy spread and 139 had any reward spread across eight samples; 836 were all-correct on accuracy. Online GRPO was not used because the training image has no vLLM and the official docs publish no online-GRPO recipe for Modal. The policy set was not tuned beyond four math-quality rules. The evaluation is one 500-item GSM8K set; no second held-out set was measured. No trajectory archive is attached."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

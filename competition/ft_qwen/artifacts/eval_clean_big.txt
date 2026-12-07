@@ -1,10 +1,9 @@
-Clean-clone evaluation from the public fork at commit f78e131a265982e437618a6e385dfbe44a0667be
-(branch ft-hf-big), with the adapter pulled from the Hub:
+Modal log excerpt (big_clean_eval.log):
 
-https://github.com/jalesfevas/halo/tree/ft-hf-big
+{
+ "rc": 0,
+ "stdout": "{\n \"base\": {\n  \"correct\": 4,\n  \"total\": 4,\n  \"exact_match\": 1.0\n },\n \"adapter\": {\n  \"correct\": 4,\n  \"total\": 4,\n  \"exact_match\": 1.0\n }\n}\n",
+ "stderr": " weights:  15%|\u2588\u258d        | 58/398 [00:00<00:00, 570.76it/s]\nLoading weights:  37%|\u2588\u2588\u2588\u258b      | 146/398 [00:00<00:00, 735.25it/s]\nLoading weights:  56%|\u2588\u2588\u2588\u2588\u2588\u258c    | 221/398 [00:00<00:00, 741.71it/s]\nLoading weights:  76%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c  | 301/398 [00:00<00:00, 761.87it/s]\nLoading weights:  99%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 396/398 [00:00<00:00, 828.20it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 398/398 [00:00<00:00, 784.96it/s]\n"
+}
 
-Result on the 4-item smoke set: base 4/4, adapter 4/4.
-Command: python competition/ft_qwen/eval_gsm8k.py --eval /tmp/test4.jsonl --model both \
-  --adapter-path jalesfeva/qwen3-4b-gsm8k-wc-lora --max-new 512
-
-Modal app ap-JI0WWLuyHnkv4miJ3tCXKI, exit 0.
+App: https://modal.com/apps/fahlevirinto09/main/ap-JI0WWLuyHnkv4miJ3tCXKI
