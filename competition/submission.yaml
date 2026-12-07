@@ -104,7 +104,7 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: "jalesfeva/gpt-oss-20b-invoice-id-lora@12855cd9dab4328db7448101fd2424c96cc688cd"
+  checkpoint: "jalesfeva/gpt-oss-20b-invoice-id-lora@c04f8668399f7fb03f0f360e1555b52f5534ac37"
                         # make it public for your final submission.
   recipe: "competition/ft_invoice_id/sft_lora.yaml"
   command: "bash competition/ft_invoice_id/train_lora.sh"
@@ -113,7 +113,7 @@ finetune:
   generated_with: []    # template-generated from a hand-written ledger; no model generated any row
   eval_command: "python competition/ft_invoice_id/eval_submission.py --model both"
   eval_data: "competition/ft_invoice_id/eval_large.jsonl (160 held-out items, the headline score), eval_new.jsonl (the first 40-item held-out set), eval_fewshot.jsonl (the same 40 questions with three worked examples) and dev.inputs.jsonl with dev.gold.jsonl (8 tuning items)"
-  post: "https://x.com/jalesfevaz/status/2129036202439582040"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/jalesfevaz/status/2129999939497500854"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------

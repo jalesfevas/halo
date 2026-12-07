@@ -20,7 +20,7 @@ Every file here backs a number in the White Circle Halo Competition submission f
 adapter [`jalesfeva/gpt-oss-20b-invoice-id-lora`](https://huggingface.co/jalesfeva/gpt-oss-20b-invoice-id-lora), the
 writeup [invoice-reconciliation](https://huggingface.co/spaces/jalesfeva/invoice-reconciliation), and the code in the
 `ft-gpt-oss` branch of [`jalesfevas/halo`](https://github.com/jalesfevas/halo); the
-[X post](https://x.com/jalesfevaz/status/2129036202439582040) links the writeup.
+[X post](https://x.com/jalesfevaz/status/2129999939497500854) links the writeup.
 
 All of it is **synthetic**, written for this submission by the submitter. No third-party dataset, model output or
 scraped invoice is reused.
