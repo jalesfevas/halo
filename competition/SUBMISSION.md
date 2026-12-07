@@ -21,7 +21,7 @@ tokens, completion-only loss. Base weights, Halo source and benchmark kit are un
 Exact match, all four fields, no repair, greedy decoding, reasoning effort low, template date frozen to 2026-12-02:
 
 - **held out, 160 unseen invoices — headline:** base **108/160 = 0.675**, adapter **138/160 = 0.8625**; three repeated
-  runs of the same command (seeds 42, 43, 44) gave byte-identical predictions on both sides.
+  runs of the same command (seeds 42, 43, 44) gave the same score; two produced byte-identical prediction files.
 - first held-out set, 40 items: base 27/40, adapter 35/40; development set, 8 items (tuned against): 6/8 and 8/8.
 - **fresh set, 160 items generated after training at seed 777, used once as sweep validation, never trained on:** base
   **80/160 = 0.500**, adapter **128/160 = 0.800**.

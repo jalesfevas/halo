@@ -104,7 +104,7 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: "jalesfeva/gpt-oss-20b-invoice-id-lora@3867a6d1944248c681306059b5b91e1aed2ea492"
+  checkpoint: "jalesfeva/gpt-oss-20b-invoice-id-lora@55c13176b8be209fce56d17070e958d1303f7ee6"
                         # make it public for your final submission.
   recipe: "competition/ft_invoice_id/sft_lora.yaml"
   command: "bash competition/ft_invoice_id/train_lora.sh"
