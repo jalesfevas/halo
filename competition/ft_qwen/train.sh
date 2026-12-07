@@ -3,8 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
-DATA="competition/ft_qwen/data/train_scored_s8.jsonl"
-mkdir -p competition/ft_qwen/data
+DATA="/tmp/halo-ft-qwen-data/train_scored_s8.jsonl"
+mkdir -p /tmp/halo-ft-qwen-data
 if [ ! -f "$DATA" ]; then
   curl -fL --retry 3 -o "$DATA" \
     https://huggingface.co/datasets/jalesfeva/gsm8k-halo-wc/resolve/main/train_scored_s8.jsonl

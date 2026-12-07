@@ -20,7 +20,7 @@ model, priced by two terms:
   `3840e681-4434-4bdd-b368-507574ca0bdc`.
 
 Training: LoRA r=32 α=64 on q/k/v/o + gate/up/down, lr 1e-5, 396 steps (two epochs), max 512
-prompt / 512 completion tokens, DAPO loss, one B200 on Modal.
+prompt / 768 completion tokens, DAPO loss, one B200 on Modal.
 
 ## Result
 
@@ -41,6 +41,8 @@ McNemar p = 0.096 (+13 / −5). Small and not significant; reported as such.
 - `competition/ft_qwen/gen_gsm8k.py` — Modal script that sampled the completions.
 - `competition/ft_qwen/build_gsm8k.py` — builds the 200/500 JSONL files from `openai/gsm8k`.
 - `competition/ft_qwen/train.sh` — downloads the scored data and launches training.
+
+Halo: <https://github.com/whitecircle/halo> · Writeup: <https://huggingface.co/spaces/jalesfeva/qwen3-gsm8k-wc>
 
 ## Reproduce
 

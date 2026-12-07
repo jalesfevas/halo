@@ -11,7 +11,7 @@ lora_alpha: 64
 lora_target_modules: '.*(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)'
 
 dataset:
-- competition/ft_qwen/data/train_scored_s8.jsonl
+- /tmp/halo-ft-qwen-data/train_scored_s8.jsonl
 test_size: 0.01
 
 loss_type: dapo
@@ -31,7 +31,7 @@ warmup_steps: 5
 max_prompt_length: 512
 max_completion_length: 768
 
-output_dir: competition/ft_qwen/out
+output_dir: /tmp/halo-ft-qwen-out
 save_strategy: steps
 save_steps: 100
 save_total_limit: 1

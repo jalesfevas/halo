@@ -74,7 +74,7 @@ result:
   value: 0.88
   repeats: 3
   seed: 42
-  conditions: "500 held-out GSM8K test items, greedy decoding (do_sample=False), identical prompt template; three separate greedy passes per model"
+  conditions: "500 held-out GSM8K test items, greedy decoding (do_sample=False), identical prompt template; three separate passes are byte-identical because greedy is deterministic; seed 42 is the data/selection seed"
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -109,8 +109,8 @@ finetune:
   dataset: "https://huggingface.co/datasets/jalesfeva/gsm8k-halo-wc"
   dataset_code: "competition/ft_qwen/build_gsm8k.py"
   generated_with: ["Modal: Qwen/Qwen3-4B-Instruct-2507", "White Circle: math_quality policies"]
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: "https://huggingface.co/datasets/jalesfeva/gsm8k-halo-wc/blob/main/test500.jsonl"
+  eval_command: "python competition/ft_qwen/eval_gsm8k.py --eval https://huggingface.co/datasets/jalesfeva/gsm8k-halo-wc/resolve/main/test500.jsonl --model both --adapter-path jalesfeva/qwen3-4b-gsm8k-wc-lora --max-new 512"
+  eval_data: "https://huggingface.co/datasets/jalesfeva/gsm8k-halo-wc/resolve/main/test500.jsonl"
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -155,9 +155,9 @@ writeup: "https://huggingface.co/spaces/jalesfeva/qwen3-gsm8k-wc"  # address of 
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
+artifacts: ["competition/ft_qwen/artifacts/train_run6.log", "competition/ft_qwen/artifacts/eval_smoke.log", "competition/ft_qwen/artifacts/eval_repeats_summary.json"]
+agents: [{name: "Hermes Agent", model: "deepseek-ai/DeepSeek-V4.1-Flash-1017"}]
+notes: "Eval scorer normalises plain numbers (42.0 == 42, 1e3 == 1000); the training accuracy term is strict text equality, so the two differ on rare formatting cases. Three repeats are separate Modal runs with byte-identical greedy outputs. No trajectory archive is attached; the work was done with a Hermes Agent session that also contains private judging material."
 limitations: "GSM8K is saturated for this model: only 36 of 200 prompts had any reward spread across eight completions, so the measured gain is small (0.864 -> 0.880, McNemar p = 0.096, not significant). Online GRPO was not used because the Halo training image has no vLLM and the official docs publish no online-GRPO recipe for Modal. The policy set was not tuned beyond four math-quality rules."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
