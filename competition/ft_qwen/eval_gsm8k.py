@@ -148,7 +148,7 @@ def load():
 
     if not torch.cuda.is_available():
         raise SystemExit('no CUDA device: this evaluation needs one GPU that holds the whole model.')
-    tok = AutoTokenizer.from_pretrained(MODEL, token=False)
+    tok = AutoTokenizer.from_pretrained(MODEL, token=False, padding_side='left')
     model = AutoModelForCausalLM.from_pretrained(
         MODEL, token=False, dtype=torch.bfloat16, device_map={'': 0}, trust_remote_code=False)
     model.eval()
