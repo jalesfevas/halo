@@ -1,0 +1,43 @@
+✓ Initialized. View run at 
+https://modal.com/apps/fahlevirinto09/main/ap-gqVybb6NziWpZB44LtoQ6o
+✓ Created objects.
+├── ✓ Uploaded /root/halo-competition-study/modal-pilot/p28/eval_clean_0d2.py
+├── ✓ Uploaded /root/halo-competition-study/gsm8k/test4.jsonl
+├── ✓ Uploaded /tmp/halo-clean-0d2
+└── ✓ Created Function smoke.
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.03 (build 286725635)
+PyTorch Version 2.11.0a0+a6c236b
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+{
+ "rc": 0,
+ "stdout": "{\n \"base\": {\n  \"correct\": 4,\n  \"total\": 4,\n  \"exact_match\": 1.0\n },\n \"adapter\": {\n  \"correct\": 4,\n  \"total\": 4,\n  \"exact_match\": 1.0\n }\n}\n",
+ "stderr": "hts:  37%|\u2588\u2588\u2588\u258b      | 146/398 [00:00<00:00, 324.33it/s]\nLoading weights:  45%|\u2588\u2588\u2588\u2588\u258c     | 180/398 [00:00<00:00, 326.31it/s]\nLoading weights:  54%|\u2588\u2588\u2588\u2588\u2588\u258e    | 213/398 [00:00<00:00, 319.73it/s]\nLoading weights:  62%|\u2588\u2588\u2588\u2588\u2588\u2588\u258f   | 247/398 [00:00<00:00, 318.62it/s]\nLoading weights:  71%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588   | 281/398 [00:00<00:00, 325.01it/s]\nLoading weights:  80%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589  | 317/398 [00:01<00:00, 334.79it/s]\nLoading weights:  89%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589 | 355/398 [00:01<00:00, 344.37it/s]\nLoading weights:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 390/398 [00:01<00:00, 332.71it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 398/398 [00:01<00:00, 314.12it/s]\n"
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/fahlevirinto09/main/ap-gqVybb6NziWpZB44LtoQ6o

@@ -155,7 +155,7 @@ writeup: "https://huggingface.co/spaces/jalesfeva/qwen3-gsm8k-wc"  # address of 
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/ft_qwen/artifacts/train_run6.txt", "competition/ft_qwen/artifacts/eval_smoke.txt", "competition/ft_qwen/artifacts/eval_repeats_summary.json", "competition/ft_qwen/artifacts/train_clean.txt"]
+artifacts: ["competition/ft_qwen/artifacts/train_run6.txt", "competition/ft_qwen/artifacts/eval_smoke.txt", "competition/ft_qwen/artifacts/eval_repeats_summary.json", "competition/ft_qwen/artifacts/train_clean.txt", "competition/ft_qwen/artifacts/eval_clean_strict.txt"]
 agents: [{name: "Hermes Agent", model: "deepseek-ai/DeepSeek-V4.1-Flash-1017"}]
 notes: "Halo's offline-GRPO recipe exposes no seed option; training used the trainer defaults, while seed 42 is the deterministic data/selection seed. Three repeats are separate Modal runs with byte-identical greedy outputs. No trajectory archive is attached; the work was done with a Hermes Agent session that also contains private judging material."
 limitations: "GSM8K is close to ceiling for this model: only 36 of 200 prompts had any reward spread across eight completions, so the gain is ten items (0.844 -> 0.864, McNemar p = 0.064) and the adapter loses seven questions the base had right. Online GRPO was not used because the training image has no vLLM and the official docs publish no online-GRPO recipe for Modal. The policy set was not tuned beyond four math-quality rules. No trajectory archive is attached."
