@@ -1,0 +1,10 @@
+Clean-clone evaluation from the public fork at commit f78e131a265982e437618a6e385dfbe44a0667be
+(branch ft-hf-big), with the adapter pulled from the Hub:
+
+https://github.com/jalesfevas/halo/tree/ft-hf-big
+
+Result on the 4-item smoke set: base 4/4, adapter 4/4.
+Command: python competition/ft_qwen/eval_gsm8k.py --eval /tmp/test4.jsonl --model both \
+  --adapter-path jalesfeva/qwen3-4b-gsm8k-wc-lora --max-new 512
+
+Modal app ap-JI0WWLuyHnkv4miJ3tCXKI, exit 0.
