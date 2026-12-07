@@ -25,7 +25,7 @@ from baseline_core import DATE, MAX_NEW, MODEL, REV, SEED, TEMPLATE_SHA, freeze_
 HERE = Path(__file__).resolve().parent
 EVAL = HERE / 'eval_large.jsonl'
 ADAPTER_REPO = 'jalesfeva/gpt-oss-20b-invoice-id-lora'
-ADAPTER_REV = '3867a6d1944248c681306059b5b91e1aed2ea492'
+ADAPTER_REV = '12855cd9dab4328db7448101fd2424c96cc688cd'
 EVAL_SHAS = {
     'eval_large.jsonl': '7e6d16f9d63a6f2c2635e093871fd6e10f930b1fe93b2f0f13bc10f5c893218b',
     'eval_new.jsonl': 'b684fa429f9540de4cd0a66623d662b7615bdedeb892252f4e0a32b08c64d785',
