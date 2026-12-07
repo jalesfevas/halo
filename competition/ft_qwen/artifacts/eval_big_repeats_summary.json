@@ -1,0 +1,32 @@
+{
+  "base": {
+    "correct": 422,
+    "total": 500,
+    "exact_match": 0.844
+  },
+  "adapter": {
+    "correct": 458,
+    "total": 500,
+    "exact_match": 0.916
+  },
+  "gained": 42,
+  "lost": 6,
+  "mcnemar_p": 1.0087482138487758e-07,
+  "passes": [
+    {
+      "pass": 1,
+      "correct": 458
+    },
+    {
+      "pass": 2,
+      "correct": 458
+    },
+    {
+      "pass": 3,
+      "correct": 458
+    }
+  ],
+  "identical": true,
+  "scorer": "exact string match after removing commas and $",
+  "data": "500 held-out GSM8K test items, greedy, max_new 512"
+}

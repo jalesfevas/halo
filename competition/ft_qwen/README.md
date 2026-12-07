@@ -2,7 +2,7 @@
 
 Status: **trained and evaluated**. The adapter, the scored data and the evaluation are public.
 
-- Branch: `ft-hf` (worktree `/root/halo-ft-qwen`)
+- Branch: `ft-hf`
 - Base: `4a6c0a60420262c1da8de11b32277a0d1bc1581b` = `halo/competition`
 - Model: [`Qwen/Qwen3-4B-Instruct-2507`](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507)
 - Adapter: <https://huggingface.co/jalesfeva/qwen3-4b-gsm8k-wc-lora>
@@ -10,7 +10,7 @@ Status: **trained and evaluated**. The adapter, the scored data and the evaluati
 
 ## Method
 
-Offline GRPO (`grpo/offline`), 200 GSM8K training prompts × 8 completions sampled from the base
+Offline GRPO (`grpo/offline`), 1,000 GSM8K training prompts × 8 completions sampled from the base
 model, priced by two terms:
 
 - `accuracy` — exact match of the last `\boxed{...}` value against the gold answer;
@@ -19,8 +19,8 @@ model, priced by two terms:
   repetition). Policies were created with `halo run create-whitecircle-policies` in environment
   `3840e681-4434-4bdd-b368-507574ca0bdc`.
 
-Training: LoRA r=32 α=64 on q/k/v/o + gate/up/down, lr 1e-5, 396 steps (two epochs), max 512
-prompt / 768 completion tokens, DAPO loss, one B200 on Modal.
+Training: LoRA r=32 α=64 on q/k/v/o + gate/up/down, lr 1e-5, 1,000 steps (one pass over 8,000
+completions), max 512 prompt / 768 completion tokens, DAPO loss, one B200 on Modal (2,375 s).
 
 ## Result
 
@@ -29,9 +29,10 @@ prompt / 768 completion tokens, DAPO loss, one B200 on Modal.
 | model | correct | exact match |
 |---|---:|---:|
 | base | 422/500 | 0.844 |
-| adapter | 432/500 | 0.864 |
+| adapter | 458/500 | 0.916 |
 
-Exact string match, the same rule as the training reward. McNemar p = 0.064 (+17 / −7); the gain is ten items, and seven questions the base had right now fail.
+Exact string match, the same rule as the training reward. McNemar p = 1.0e-7 (+42 / −6); the adapter
+also loses six questions the base had right. Train and test questions do not overlap.
 
 ## Files
 
@@ -40,7 +41,7 @@ Exact string match, the same rule as the training reward. McNemar p = 0.064 (+17
 - `competition/ft_qwen/eval_gsm8k.py` — token-free evaluation (base and adapter, greedy).
 - `competition/ft_qwen/gen_gsm8k.py` — Modal script that sampled the completions.
 - `competition/ft_qwen/score_gsm8k.py` — Modal CPU script that priced every completion with `halo run score-offline-grpo`.
-- `competition/ft_qwen/build_gsm8k.py` — builds the 200/500 JSONL files from `openai/gsm8k`.
+- `competition/ft_qwen/build_gsm8k.py` — builds the 1,000/500 JSONL files from `openai/gsm8k`.
 - `competition/ft_qwen/train.sh` — downloads the scored data and launches training.
 
 Halo: <https://github.com/whitecircle/halo> · Writeup: <https://huggingface.co/spaces/jalesfeva/qwen3-gsm8k-wc>
@@ -55,6 +56,8 @@ python competition/ft_qwen/eval_gsm8k.py \
 
 ## Limits
 
-GSM8K is close to ceiling for this model: only 36 of 200 training questions had reward spread, so
-most groups gave GRPO nothing to separate. Online GRPO was not used because the training image has
-no vLLM and the official docs publish no online-GRPO recipe for Modal.
+Only 107 of the 1,000 training questions had reward spread; 836 were all-correct, so most groups
+gave GRPO nothing to separate. The adapter loses six questions the base answered correctly. The
+evaluation is one 500-item GSM8K set; no second held-out set was measured. Online GRPO was not used
+because the training image has no vLLM and the official docs publish no online-GRPO recipe for
+Modal.

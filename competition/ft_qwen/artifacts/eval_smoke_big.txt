@@ -1,0 +1,6 @@
+base 4/4, adapter 4/4 on the 4-item smoke set, with the adapter pulled from
+https://huggingface.co/jalesfeva/qwen3-4b-gsm8k-wc-lora
+(sha256 of adapter_model.safetensors: 33ec128209510a8b343ab32f...).
+
+Modal app: ap-SBYl5qIFR0NJHVL6MnkeTS, exit 0.
+Command: modal run eval_smoke.py
