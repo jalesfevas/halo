@@ -24,7 +24,7 @@ completions), max 512 prompt / 768 completion tokens, DAPO loss, one B200 on Mod
 
 ## Result
 
-500 held-out GSM8K test items, greedy, three passes:
+500 held-out GSM8K test items, greedy, three adapter passes and one base pass:
 
 | model | correct | exact match |
 |---|---:|---:|
