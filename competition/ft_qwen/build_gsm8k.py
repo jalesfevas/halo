@@ -10,7 +10,7 @@ import pyarrow.parquet as pq
 
 RAW = "gsm8k/_raw/main"
 INSTRUCTION = "\n\nSolve the problem step by step and put your final numeric answer in \\boxed{}."
-SIZES = {"train": 200, "test": 500}
+SIZES = {"train": 1000, "test": 500}
 
 
 def build(split: str) -> list[dict]:
